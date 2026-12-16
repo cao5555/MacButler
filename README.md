@@ -1,5 +1,7 @@
 # Mac管家（MacButler）
 
+[English](README.en.md) | 中文
+
 面向 **Alienware 系列游戏本及其它 Intel 黑苹果** 的 macOS 桌面监控与手机互联工具，原生 SwiftUI，硬件数据优先走 macOS 公开通道。
 
 ![version](https://img.shields.io/badge/version-2.3.294-green)
@@ -66,7 +68,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/yimaochem/MacButler/releases) 下载最新 `Mac管家-<版本>.dmg`。
+1. 从 [Releases](https://github.com/yimaochem/MacButler/releases) 下载最新 `MacButler-<版本>.dmg`。
 2. 打开 DMG，把 `Mac管家.app` 拖进「应用程序」。
 3. 首次打开若被 Gatekeeper 拦截：右键 App →「打开」→ 再点「打开」。安装包为开发者自签名、未做公证。
 4. 部分功能（风扇手动档、网络切换等）首次使用会按提示申请本机授权，规则只放行对应命令。
