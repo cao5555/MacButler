@@ -21,26 +21,6 @@ A native macOS control center for **Alienware gaming laptops and other Intel Hac
 - **AW610M mouse lighting, buttons & calibration completed** (2.3.296–2.3.297): all 7 effects (Color / Pulse / Morph / Breathe / Spectrum / Rainbow Wave / Static Default Blue) work; Rainbow Wave now runs frame-by-frame in software (the direction option is removed on the mouse page); zone bar covers Logo / Side wings / Wheel bar; key bindings can record custom ⌘ / ⌃ / ⇧ / ⌥ + any key as a firmware macro; Settings reads / writes polling rate, five DPI stages, LOD and calibration, and shows real firmware version and battery level.
 - **Top-bar GitHub icon** now opens this repository: <https://github.com/yimaochem/MacButler>.
 
-## New feature screenshots
-
-| Custom sidebar (unlocked edit mode) | Anomaly diagnostic reminder |
-|:--:|:--:|
-| ![Custom sidebar](sidebar-custom.png) | ![Anomaly diagnostic reminder](diagnosis-package.png) |
-| **Feedback (two tabs + automatic diagnostic summary)** | |
-| ![Feedback](feedback.png) | |
-
-## Screenshots
-
-| | |
-|:--:|:--:|
-| ![System Overview](overview.png) System Overview | ![Real-time Monitor](monitor.png) Real-time Monitor |
-| ![One-click Diagnosis](diagnosis.png) One-click Diagnosis | ![Performance Modes](performance.png) Performance Modes |
-| ![Lighting Control](lighting.png) Lighting Control | ![Control Panel](controlpanel.png) Control Panel |
-| ![Network Repair](network.png) Network Repair | ![Cleanup](cleanup.png) Cleanup |
-| ![App Management](apps.png) App Management | ![Driver Updates](drivers.png) Driver Updates |
-| ![Backup Center](backup.png) Backup Center | ![Phone Connection](phone.png) Phone Connection |
-| ![Advanced Features](advanced.png) Advanced Features | ![Settings](settings.png) Settings |
-
 ## Feature guide
 
 ### Monitor
