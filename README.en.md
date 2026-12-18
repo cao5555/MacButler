@@ -4,22 +4,23 @@ English | [中文](README.md)
 
 A native macOS control center for **Alienware gaming laptops and other Intel Hackintosh builds**: hardware monitoring, performance / fan / lighting tuning, system maintenance, backups, driver management and phone connection — all in one SwiftUI app.
 
-![version](https://img.shields.io/badge/version-2.3.297-green)
+![version](https://img.shields.io/badge/version-2.3.298-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-x86__64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
 
-![MacButler · System Overview](overview.png)
+![MacButler · System Overview](docs/images/overview.png)
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.297
+## What's new in 2.3.298
 
-- **Customizable sidebar**: a new lock button in the top-right corner starts locked. Click it to unlock (purple open-lock): every sidebar item reveals a toggle so you can hide unused pages (e.g. hide Lighting Control on a non-Alienware machine). Click the lock again or simply leave the mouse idle for 5 seconds to lock automatically — hidden items disappear from the sidebar. System Overview and Settings stay pinned; hidden choices persist across restarts.
-- **Redesigned Feedback with two tabs**: Settings → Help & Feedback now has "Send Feedback" (the original form plus automatic diagnostic summary chips that refresh once hardware / drivers load) and "Community / Known Issues" (read-only mirror of GitHub Issues with search, All / Open / Closed filters, 10-minute cache and manual refresh).
-- **Anomaly reminder card + diagnostic bundle**: when One-click Diagnosis finds abnormal or limited items, a separate card pops up over the main window (not inside the diagnosis page) offering Ignore once, Don't remind for this version, Generate diagnostic bundle or Report on GitHub — never forced, never uploaded automatically. The bundle collects read-only probes by anomaly category (IOAccelerator raw statistics, GPU PCI node, kext / sysctl / hardware decode, HID enumeration, SMC / backlight / fans, boot arguments & power, network driver state) and redacts the home directory, serials / UUIDs / MLB and MAC addresses before writing a zip to your Desktop.
-- **AW610M mouse lighting, buttons & calibration completed** (2.3.296–2.3.297): all 7 effects (Color / Pulse / Morph / Breathe / Spectrum / Rainbow Wave / Static Default Blue) work; Rainbow Wave now runs frame-by-frame in software (the direction option is removed on the mouse page); zone bar covers Logo / Side wings / Wheel bar; key bindings can record custom ⌘ / ⌃ / ⇧ / ⌥ + any key as a firmware macro; Settings reads / writes polling rate, five DPI stages, LOD and calibration, and shows real firmware version and battery level.
-- **Top-bar GitHub icon** now opens this repository: <https://github.com/yimaochem/MacButler>.
+- **More universal CPU temperature reading**: `TC1C–TC8C` and `TC0P/TC0E/TC0F` remain the preferred keys. If those fixed keys are unavailable, all `TC*` keys exposed by AppleSMC are scanned, filtered by a sane range and reduced to a median — covering key-name differences across motherboards, VirtualSMC and SMCAMDProcessor.
+- **Fan detection no longer depends on a placeholder `FNum`**: `F0Ac–F3Ac` are probed first to determine the real fan count and read RPM; `FNum` is only a fallback. If `F0Ac` is unavailable, other fan keys are tried in order, and placeholder values such as `0` / `10000` are rejected.
+- **Diagnostics and messages aligned**: CPU Temperature Monitoring is marked available based on an actual reading, and its source text reports the real backend; when the bundled Phone Connection runtime is missing, the prompt now asks you to reinstall Mac管家 instead of moving the app folder to the Desktop.
+- **Single-app, self-contained**: `adb` / `scrcpy` / `scrcpy-server`, `com.macbutler.cpuhelper` and `AlienwareFanEC.kext` ship inside the app — no Homebrew, Android SDK, iStat or other third-party tools required.
+
+> The 2.3.297 highlights (customizable sidebar, two-tab feedback, anomaly card + diagnostic bundle, full AW610M mouse support) remain documented in the feature guide below and in the v2.3.297 release.
 
 ## Feature guide
 
@@ -27,7 +28,7 @@ A native macOS control center for **Alienware gaming laptops and other Intel Hac
 
 #### System Overview
 
-![System Overview](overview.png)
+![System Overview](docs/images/overview.png)
 
 A one-screen summary of the machine's live state and capability limits.
 
@@ -42,7 +43,7 @@ A one-screen summary of the machine's live state and capability limits.
 
 #### Real-time Monitor
 
-![Real-time Monitor](monitor.png)
+![Real-time Monitor](docs/images/monitor.png)
 
 A live panel for sensor curves, network throughput and process usage.
 
@@ -54,7 +55,7 @@ A live panel for sensor curves, network throughput and process usage.
 
 #### One-click Diagnosis
 
-![One-click Diagnosis](diagnosis.png)
+![One-click Diagnosis](docs/images/diagnosis.png)
 
 A read-only probe of whether each data channel works and why not.
 
@@ -67,7 +68,7 @@ A read-only probe of whether each data channel works and why not.
 
 #### Performance Modes
 
-![Performance Modes](performance.png)
+![Performance Modes](docs/images/performance.png)
 
 Thermal profiles, fan speed control and the automatic mapping table.
 
@@ -79,7 +80,7 @@ Thermal profiles, fan speed control and the automatic mapping table.
 
 #### Lighting Control
 
-![Lighting Control](lighting.png)
+![Lighting Control](docs/images/lighting.png)
 
 AlienFX lighting zones and brightness.
 
@@ -91,7 +92,7 @@ AlienFX lighting zones and brightness.
 
 #### Control Panel
 
-![Control Panel](controlpanel.png)
+![Control Panel](docs/images/controlpanel.png)
 
 Menu-bar icon style and which metrics are displayed.
 
@@ -102,7 +103,7 @@ Menu-bar icon style and which metrics are displayed.
 
 #### Network Repair
 
-![Network Repair](network.png)
+![Network Repair](docs/images/network.png)
 
 Bandwidth test plus network diagnosis and item-by-item reversible fixes.
 
@@ -112,7 +113,7 @@ Bandwidth test plus network diagnosis and item-by-item reversible fixes.
 
 #### Cleanup
 
-![Cleanup](cleanup.png)
+![Cleanup](docs/images/cleanup.png)
 
 Cache, log and memory cleanup.
 
@@ -123,7 +124,7 @@ Cache, log and memory cleanup.
 
 #### App Management
 
-![App Management](apps.png)
+![App Management](docs/images/apps.png)
 
 App size, locating and uninstalling.
 
@@ -134,7 +135,7 @@ App size, locating and uninstalling.
 
 #### Driver Updates
 
-![Driver Updates](drivers.png)
+![Driver Updates](docs/images/drivers.png)
 
 Driver version detection and download.
 
@@ -145,7 +146,7 @@ Driver version detection and download.
 
 #### Backup Center
 
-![Backup Center](backup.png)
+![Backup Center](docs/images/backup.png)
 
 Boot-partition and system image backups.
 
@@ -158,7 +159,7 @@ Boot-partition and system image backups.
 
 #### Phone Connection
 
-![Phone Connection](phone.png)
+![Phone Connection](docs/images/phone.png)
 
 Mirror and control a phone on the Mac, over cable or wireless.
 
@@ -170,7 +171,7 @@ Mirror and control a phone on the Mac, over cable or wireless.
 
 #### Advanced Features
 
-![Advanced Features](advanced.png)
+![Advanced Features](docs/images/advanced.png)
 
 Hands-on fixes — how to fix and how to roll back.
 
@@ -181,7 +182,7 @@ Hands-on fixes — how to fix and how to roll back.
 
 #### Settings
 
-![Settings](settings.png)
+![Settings](docs/images/settings.png)
 
 Version info, launch at login, sampling and alert thresholds, help & feedback.
 

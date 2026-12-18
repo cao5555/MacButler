@@ -4,22 +4,23 @@
 
 面向 **Alienware 系列游戏本及其他 Intel 黑苹果** 的 macOS 桌面控制中心：硬件监控、性能 / 风扇 / 灯效调节、系统维护、备份、驱动管理与手机互联，全部集中在一个原生 SwiftUI 应用里。
 
-![version](https://img.shields.io/badge/version-2.3.297-green)
+![version](https://img.shields.io/badge/version-2.3.298-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-x86__64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
 
-![Mac管家 · 系统概览](overview.png)
+![Mac管家 · 系统概览](docs/images/overview.png)
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.297
+## 本版更新 · 2.3.298
 
-- **左侧功能栏自定义显示**：右上角新增锁形按钮，默认闭锁；点一下变紫色开锁，侧栏每一项后出现开关，可隐藏不用的功能（如非 Alienware 机器隐藏「灯光控制」）。再点锁或鼠标 5 秒无操作自动上锁，隐藏项从侧栏消失；「系统概览」「设置」固定保留；隐藏选择重启后保持。
-- **问题反馈改版为双页**：设置 → 帮助与反馈分为「我要反馈」（原表单 + 自动诊断摘要 chips，随机型 / 驱动加载自动刷新）与「社区反馈 / 已知问题」（只读同步 GitHub Issues，支持搜索、全部 / 未解决 / 已解决筛选、10 分钟缓存与手动刷新）。
-- **异常提醒卡片 + 问题诊断包**：一键诊断发现异常或受限项时，在主窗口弹出独立提醒卡片（不在诊断页内显示），可选择忽略本次、本版本不再提示、生成问题诊断包或反馈到 GitHub；不强制、不自动上传。诊断包按异常类别采集只读探针（IOAccelerator 原始统计、GPU PCI 节点、kext / sysctl / 硬解、HID 枚举、SMC / 背光 / 风扇、启动参数与电源、网络驱动状态），并脱敏用户目录、序列号 / UUID / MLB、MAC 地址，只写入本机桌面 zip。
-- **鼠标灯效 / 按键 / 校准全面接通**（2.3.296–2.3.297）：AW610M 颜色 / 脉冲 / 变形 / 呼吸 / 频谱 / 彩虹波浪 / 静态默认蓝 7 种灯效可用；彩虹波浪改为软件逐帧（鼠标页去掉方向选项）；分区条支持 Logo / 侧翼 / 滚轮灯条；按键绑定支持录制 ⌘ / ⌃ / ⇧ / ⌥ + 任意键写入固件宏；设置页读取 / 写入轮询速率、DPI 五档、LOD 与校准、真实固件版本与电量。
-- **顶栏 GitHub 图标**：直达本项目仓库 <https://github.com/yimaochem/MacButler>。
+- **CPU 温度读取更通用**：优先读取核心二极管 `TC1C–TC8C` 与 `TC0P/TC0E/TC0F`；固定键不存在时，自动扫描 AppleSMC 全部 `TC*` 温度键，按合理范围过滤后取中值，适配不同主板 / VirtualSMC / SMCAMDProcessor 的键名差异。
+- **风扇探测不再依赖占位 `FNum`**：优先探测 `F0Ac–F3Ac` 的真实转速判断风扇数量并回读 RPM；读不到时再回退 `FNum` 声明值；`F0Ac` 不可用时按顺序回退其他风扇键，并排除 `0` / `10000` 这类占位读数。
+- **诊断与提示同步更新**：「CPU 温度监控」按实际读数判定，可读到任意通用温度键即显示可用并标明真实来源；手机互联内置运行环境缺失时提示重新安装 Mac管家，不再要求桌面文件夹。
+- **单 App 自包含**：`adb` / `scrcpy` / `scrcpy-server`、`com.macbutler.cpuhelper`、`AlienwareFanEC.kext` 随 App 内置，不要求另装 Homebrew、Android SDK、iStat 等第三方工具。
+
+> 上一版 2.3.297 的侧栏自定义显示、双页问题反馈、异常提醒卡片 + 问题诊断包、AW610M 鼠标灯效 / 按键 / 校准已随本版保留，详见下方功能详解与 v2.3.297 Release。
 
 ## 功能详解
 
@@ -27,7 +28,7 @@
 
 #### 系统概览
 
-![系统概览](overview.png)
+![系统概览](docs/images/overview.png)
 
 整机实时状态与能力边界的一屏总览。
 
@@ -42,7 +43,7 @@
 
 #### 实时监控
 
-![实时监控](monitor.png)
+![实时监控](docs/images/monitor.png)
 
 传感器曲线、网络速率与进程占用的实时面板。
 
@@ -54,7 +55,7 @@
 
 #### 一键诊断
 
-![一键诊断](diagnosis.png)
+![一键诊断](docs/images/diagnosis.png)
 
 只读探测各数据通道能不能用、为什么不可用。
 
@@ -67,7 +68,7 @@
 
 #### 性能模式
 
-![性能模式](performance.png)
+![性能模式](docs/images/performance.png)
 
 散热档位、风扇调速与自动档映射。
 
@@ -79,7 +80,7 @@
 
 #### 灯光控制
 
-![灯光控制](lighting.png)
+![灯光控制](docs/images/lighting.png)
 
 AlienFX 灯效分区与亮度调节。
 
@@ -91,7 +92,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 控制面板
 
-![控制面板](controlpanel.png)
+![控制面板](docs/images/controlpanel.png)
 
 系统菜单栏图标的样式与显示指标配置。
 
@@ -102,7 +103,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 网络修复
 
-![网络修复](network.png)
+![网络修复](docs/images/network.png)
 
 带宽测速与网络诊断、逐项可回退的修复动作。
 
@@ -112,7 +113,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 清理垃圾
 
-![清理垃圾](cleanup.png)
+![清理垃圾](docs/images/cleanup.png)
 
 缓存、日志与内存清理。
 
@@ -123,7 +124,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 应用管理
 
-![应用管理](apps.png)
+![应用管理](docs/images/apps.png)
 
 应用体积、定位与卸载。
 
@@ -134,7 +135,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 驱动更新
 
-![驱动更新](drivers.png)
+![驱动更新](docs/images/drivers.png)
 
 驱动版本检测与下载。
 
@@ -145,7 +146,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 备份中心
 
-![备份中心](backup.png)
+![备份中心](docs/images/backup.png)
 
 引导分区与系统镜像备份。
 
@@ -158,7 +159,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 手机互联
 
-![手机互联](phone.png)
+![手机互联](docs/images/phone.png)
 
 在 Mac 上投屏并控制手机，支持有线与无线。
 
@@ -170,7 +171,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 高级功能
 
-![高级功能](advanced.png)
+![高级功能](docs/images/advanced.png)
 
 动手修 —— 怎么修、怎么退。
 
@@ -181,7 +182,7 @@ AlienFX 灯效分区与亮度调节。
 
 #### 设置
 
-![设置](settings.png)
+![设置](docs/images/settings.png)
 
 版本信息、开机自启、采样与告警阈值、帮助与反馈。
 
