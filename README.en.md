@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds. It started wi
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.306-green)
+![version](https://img.shields.io/badge/version-2.3.307-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,12 +15,15 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.306
+## What's new in 2.3.307
 
-- **Key page screenshots in diagnostic bundles**: enabled by default; 9 PNGs at 1180×812 (System Overview, Real-time Monitor, Control Panel, Performance, App Manager, Driver Updates, Backup Center, Advanced, Diagnostics).
-- **Faster export**: skips Settings / Lighting / Network / Junk Cleanup / Phone Link; measured 12.1 s (7.47 s without screenshots).
-- **Offscreen rendering**: no page switching, no screen-recording permission; lists that load asynchronously may show default state, noted in `页面截图/00-说明.txt`.
-- **QQ group button opens the group directly**: fetches authKey from the official qm.qq.com share page and opens a `tencent://groupwpa` link to the feedback group card; falls back to copying the group number with a prompt.
+No new features — this release is a 14-page visual pass that aligns information that was laid out inconsistently from page to page.
+
+- **Monitor**: tighter metric-card padding in Live Monitor, sparklines moved inline with the value (page height 1571→1485pt); Overview's "refresh every 5s" moved into the System Load card's right column.
+- **Tuning**: Performance five-tier table rows fixed at 19pt with a divider before the footnote; Control Panel top text wrapped in a shared tip bar, footer separator shadow, metric value column widened so it no longer truncates; Lighting field spacing unified at 14pt.
+- **Maintenance**: Diagnostics rows share a 78pt right action column with the chevron inside it; Network Repair's "Cloudflare node" now sits on the value's baseline; Junk Cleaner uses 30pt rows and 14pt card padding; App Manager sort state uses the accent tint, 36pt toolbar and 18pt trailing inset; Driver Update prints "Not installed" instead of a floating dash so both version blocks share a baseline.
+- **System**: Backup Center version tiles equal height and padding; Phone Link right column 12/10 padding with 8pt card gaps; Advanced status pills min-width 68pt aligned with their buttons; Settings disclaimer width-limited and alarm threshold box fixed at 96pt.
+- **Diagnostics package**: fixed the Control Panel page rendering blank in off-screen snapshots.
 
 ## Feature guide
 
