@@ -4,23 +4,21 @@
 
 面向 **Alienware 系列游戏本及其他 Intel 黑苹果** 的 macOS 桌面控制中心：硬件监控、性能 / 风扇 / 灯效调节、系统维护、备份、驱动管理与手机互联，全部集中在一个原生 SwiftUI 应用里。
 
-![version](https://img.shields.io/badge/version-2.3.298-green)
+![version](https://img.shields.io/badge/version-2.3.299-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
-![arch](https://img.shields.io/badge/arch-x86__64-blue)
+![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
 
 ![Mac管家 · 系统概览](docs/images/overview.png)
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.298
+## 本版更新 · 2.3.299
 
-- **CPU 温度读取更通用**：优先读取核心二极管 `TC1C–TC8C` 与 `TC0P/TC0E/TC0F`；固定键不存在时，自动扫描 AppleSMC 全部 `TC*` 温度键，按合理范围过滤后取中值，适配不同主板 / VirtualSMC / SMCAMDProcessor 的键名差异。
-- **风扇探测不再依赖占位 `FNum`**：优先探测 `F0Ac–F3Ac` 的真实转速判断风扇数量并回读 RPM；读不到时再回退 `FNum` 声明值；`F0Ac` 不可用时按顺序回退其他风扇键，并排除 `0` / `10000` 这类占位读数。
-- **诊断与提示同步更新**：「CPU 温度监控」按实际读数判定，可读到任意通用温度键即显示可用并标明真实来源；手机互联内置运行环境缺失时提示重新安装 Mac管家，不再要求桌面文件夹。
-- **单 App 自包含**：`adb` / `scrcpy` / `scrcpy-server`、`com.macbutler.cpuhelper`、`AlienwareFanEC.kext` 随 App 内置，不要求另装 Homebrew、Android SDK、iStat 等第三方工具。
-
-> 上一版 2.3.297 的侧栏自定义显示、双页问题反馈、异常提醒卡片 + 问题诊断包、AW610M 鼠标灯效 / 按键 / 校准已随本版保留，详见下方功能详解与 v2.3.297 Release。
+- **QQ 用户反馈修复**：原生 Intel 核显不再被误判为「核显未加载 / 需要修复」，驱动页不再出现「一键修复 / 更新到 0.9.0」，安装与驱动更新会拦截并说明原因；WhateverXe 下载与 SHA256SUMS 获取增加重试与 GitHub API 回退；诊断异常项降噪，无电池、无内屏、非 Alienware 背光、无 NVIDIA 独显、原生核显、原生 / 其他 Wi-Fi、USB HID 键鼠等改为「不适用」，不再弹异常或显示修复按钮。
+- **高级功能 → WiFi 网络纠正**：不再按「有 Wi-Fi 硬件」判定已安装。Broadcom 原生卡 / 无无线网卡显示「不适用」并隐藏按钮；只有 Intel BE200/BE201 缺驱动才显示「安装」，已加载 AirportItlwm 显示「已安装 / 重新安装」；失败原因直接显示到卡片。
+- **通用二进制**：主程序、CPU helper、MBCapture 均为 `x86_64 + arm64` 通用二进制；Alienware 灯光、Intel Power Gadget、黑苹果 kext 仍仅 x86_64 黑苹果可用。
+- **QQ 群反馈入口**：顶栏新增 QQ 图标，点击直接打开 QQ 群 `721157317`；反馈页头部新增「QQ 群反馈」按钮与群号；未装 QQ 时复制群号并打开 QQ 官网。
 
 ## 功能详解
 

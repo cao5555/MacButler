@@ -4,23 +4,21 @@ English | [中文](README.md)
 
 A native macOS control center for **Alienware gaming laptops and other Intel Hackintosh builds**: hardware monitoring, performance / fan / lighting tuning, system maintenance, backups, driver management and phone connection — all in one SwiftUI app.
 
-![version](https://img.shields.io/badge/version-2.3.298-green)
+![version](https://img.shields.io/badge/version-2.3.299-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
-![arch](https://img.shields.io/badge/arch-x86__64-blue)
+![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
 
 ![MacButler · System Overview](docs/images/overview.png)
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.298
+## What's new in 2.3.299
 
-- **More universal CPU temperature reading**: `TC1C–TC8C` and `TC0P/TC0E/TC0F` remain the preferred keys. If those fixed keys are unavailable, all `TC*` keys exposed by AppleSMC are scanned, filtered by a sane range and reduced to a median — covering key-name differences across motherboards, VirtualSMC and SMCAMDProcessor.
-- **Fan detection no longer depends on a placeholder `FNum`**: `F0Ac–F3Ac` are probed first to determine the real fan count and read RPM; `FNum` is only a fallback. If `F0Ac` is unavailable, other fan keys are tried in order, and placeholder values such as `0` / `10000` are rejected.
-- **Diagnostics and messages aligned**: CPU Temperature Monitoring is marked available based on an actual reading, and its source text reports the real backend; when the bundled Phone Connection runtime is missing, the prompt now asks you to reinstall Mac管家 instead of moving the app folder to the Desktop.
-- **Single-app, self-contained**: `adb` / `scrcpy` / `scrcpy-server`, `com.macbutler.cpuhelper` and `AlienwareFanEC.kext` ship inside the app — no Homebrew, Android SDK, iStat or other third-party tools required.
-
-> The 2.3.297 highlights (customizable sidebar, two-tab feedback, anomaly card + diagnostic bundle, full AW610M mouse support) remain documented in the feature guide below and in the v2.3.297 release.
+- **QQ user feedback fixes**: native Intel iGPUs are no longer misdetected as "iGPU not loaded / needs repair"; the driver page no longer shows "One-click repair / update to 0.9.0", and install / driver update actions block with a clear reason. WhateverXe downloads and SHA256SUMS fetching now retry and fall back to the GitHub API; diagnosis noise is reduced (no battery, no internal display, non-Alienware backlight, no NVIDIA dGPU, native iGPU, native / other Wi-Fi, USB HID keyboard / mouse become "Not applicable").
+- **Advanced → Wi-Fi network corrected**: it no longer treats "any Wi-Fi hardware" as installed. Broadcom native cards / no wireless adapter show "Not applicable" and hide the button; only Intel BE200/BE201 without a driver shows "Install"; a loaded AirportItlwm shows "Installed / Reinstall"; failures are shown directly on the card.
+- **Universal binary**: main app, CPU helper and MBCapture are universal `x86_64 + arm64`; Alienware lighting, Intel Power Gadget and Hackintosh kexts remain x86_64 Hackintosh-only.
+- **QQ group feedback entry**: a new QQ icon in the top bar opens QQ group `721157317` directly; the feedback page header adds a "QQ Group Feedback" button and group number; without QQ installed it copies the group number and opens the QQ website.
 
 ## Feature guide
 
