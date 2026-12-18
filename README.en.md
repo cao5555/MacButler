@@ -2,9 +2,11 @@
 
 English | [中文](README.md)
 
-A native macOS control center for **Alienware gaming laptops and other Intel Hackintosh builds**: hardware monitoring, performance / fan / lighting tuning, system maintenance, backups, driver management and phone connection — all in one SwiftUI app.
+MacButler is a macOS system management tool for Hackintosh builds. It started with deep adaptation and real-hardware validation on Alienware laptops, covering performance modes, fan control, keyboard lighting, driver management and advanced system features.
 
-![version](https://img.shields.io/badge/version-2.3.299-green)
+We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
+
+![version](https://img.shields.io/badge/version-2.3.306-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -13,12 +15,12 @@ A native macOS control center for **Alienware gaming laptops and other Intel Hac
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.299
+## What's new in 2.3.306
 
-- **QQ user feedback fixes**: native Intel iGPUs are no longer misdetected as "iGPU not loaded / needs repair"; the driver page no longer shows "One-click repair / update to 0.9.0", and install / driver update actions block with a clear reason. WhateverXe downloads and SHA256SUMS fetching now retry and fall back to the GitHub API; diagnosis noise is reduced (no battery, no internal display, non-Alienware backlight, no NVIDIA dGPU, native iGPU, native / other Wi-Fi, USB HID keyboard / mouse become "Not applicable").
-- **Advanced → Wi-Fi network corrected**: it no longer treats "any Wi-Fi hardware" as installed. Broadcom native cards / no wireless adapter show "Not applicable" and hide the button; only Intel BE200/BE201 without a driver shows "Install"; a loaded AirportItlwm shows "Installed / Reinstall"; failures are shown directly on the card.
-- **Universal binary**: main app, CPU helper and MBCapture are universal `x86_64 + arm64`; Alienware lighting, Intel Power Gadget and Hackintosh kexts remain x86_64 Hackintosh-only.
-- **QQ group feedback entry**: a new QQ icon in the top bar opens QQ group `721157317` directly; the feedback page header adds a "QQ Group Feedback" button and group number; without QQ installed it copies the group number and opens the QQ website.
+- **Key page screenshots in diagnostic bundles**: enabled by default; 9 PNGs at 1180×812 (System Overview, Real-time Monitor, Control Panel, Performance, App Manager, Driver Updates, Backup Center, Advanced, Diagnostics).
+- **Faster export**: skips Settings / Lighting / Network / Junk Cleanup / Phone Link; measured 12.1 s (7.47 s without screenshots).
+- **Offscreen rendering**: no page switching, no screen-recording permission; lists that load asynchronously may show default state, noted in `页面截图/00-说明.txt`.
+- **QQ group button opens the group directly**: fetches authKey from the official qm.qq.com share page and opens a `tencent://groupwpa` link to the feedback group card; falls back to copying the group number with a prompt.
 
 ## Feature guide
 
@@ -60,7 +62,8 @@ A read-only probe of whether each data channel works and why not.
 - **System self-check**: CPU temperature monitor, app-level monitoring & recording, discrete GPU acceleration (NullMoth), driver updates, Intel iGPU driver updates (WhateverXe), hybrid mode (iGPU + dGPU online together), iGPU hardware decoding (VA Driver), etc.
 - **Performance tuning checks**: CPU load / thermal pressure, memory monitoring & cache release, battery health, fan reading, fan curve / manual speed, performance modes, Alienware RGB lighting control, etc.
 - **Hardware & drivers**: model / board id, CPU and thread count, memory, OS, GPUs, loaded kernel extensions, SMC key count, refresh rate, current user.
-- When abnormal or limited items are found, a separate reminder card pops up over the main window (see screenshot above) to generate a redacted diagnostic bundle or open a GitHub report; this page only reports state and never changes configuration.
+- "Not applicable" means this machine has no matching hardware or uses a native system path (e.g. AMD GPUs do not install NullMoth, no Intel iGPU means no WhateverXe, non-Alienware machines do not enable EC fan control); these items are not treated as abnormal and are not counted as pending work.
+- For troubleshooting, click "Export diagnostics" in Settings → Help & Feedback to manually export a redacted bundle; the app no longer shows an anomaly card automatically at launch. This page only reports state and never changes configuration.
 
 ### Tune
 
@@ -188,7 +191,7 @@ Version info, launch at login, sampling and alert thresholds, help & feedback.
 - **General**: launch at login (starts in the menu bar without opening the main window).
 - **Sampling & refresh**: 1 s / 2 s / 3 s / 5 s interval; shows the actual effective refresh interval and sampling state.
 - **Alerts**: banner / sound toggles (same rule not repeated within 10 minutes); adjustable thresholds for CPU / GPU / fan / sustained high load / memory / disk, each with a "Try it" button.
-- **Help & feedback**: Feedback with two tabs (Send Feedback / Community & Known Issues), automatic diagnostic summary, anomaly reminder toggle; also cleans locally cached cross-device timelines, photo thumbnails and transfer history.
+- **Help & feedback**: Feedback with two tabs (Send Feedback / Community & Known Issues), manual "Export diagnostics"; also cleans locally cached cross-device timelines, photo thumbnails and transfer history.
 - **Sidebar customization**: the top-right lock button toggles edit mode; 5 seconds of inactivity locks automatically.
 - Update checks only read GitHub Releases; offline or not-found never blocks startup. All local data stays on this Mac and is not uploaded or shared.
 
