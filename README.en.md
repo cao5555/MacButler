@@ -43,20 +43,10 @@ Hardware varies widely across brands and models — fans, keyboard backlights, s
 
 | Group | Feature | What it does |
 |---|---|---|
-| **Monitor** | System Overview | One-screen view of the model, CPU / GPU, fans, battery, disk and sampling-chain status. |
-| **Monitor** | Real-time Monitor | 15-minute temperature curves, live network throughput and process ranking; sampling stops after leaving the page. |
-| **Monitor** | One-click Diagnosis | Read-only check of system, tuning and driver channels, with reasons when a channel is unavailable. |
-| **Tune** | Performance Modes | Five thermal modes, smart automatic shifting, and manual / max fan control. |
-| **Tune** | Lighting Control | AlienFX zones for laptop, keyboard and mouse, brightness, mouse bindings and DPI. |
-| **Tune** | Control Panel | Configure the menu-bar item, displayed metrics, ordering and live preview. |
-| **Tune** | Network Repair | Cloudflare bandwidth test, read-only network diagnosis and item-by-item reversible fixes. |
-| **Maintain** | Cleanup | Scan system / browser / developer caches and logs, and release file cache. |
-| **Maintain** | App Management | Browse apps by size, reveal or uninstall them, and check available updates. |
-| **Maintain** | Driver Updates | Check and update NullMoth / WhateverXe, and inspect AMD drivers plus NootedRed / NootRX state. |
-| **Maintain** | Backup Center | Read-only OC-ESP EFI backup, plus folder / APFS container imaging. |
-| **System** | Phone Connection | Wired or wireless mirroring and control, desktop mode, screenshots and clipboard. |
-| **System** | Advanced Features | Display, boot, performance and input fixes with current state and rollback guidance. |
-| **System** | Settings | Launch at login, sampling interval, alert thresholds, sidebar customization and diagnostics export. |
+| **Monitor** | **System Overview**<br>**Real-time Monitor**<br>**One-click Diagnosis** | One-screen view of the model, CPU / GPU, fans, battery, disk and sampling-chain status.<br>15-minute temperature curves, live network throughput and process ranking; sampling stops after leaving the page.<br>Read-only check of system, tuning and driver channels, with reasons when a channel is unavailable. |
+| **Tune** | **Performance Modes**<br>**Lighting Control**<br>**Control Panel**<br>**Network Repair** | Five thermal modes, smart automatic shifting, and manual / max fan control.<br>AlienFX zones for laptop, keyboard and mouse, brightness, mouse bindings and DPI.<br>Configure the menu-bar item, displayed metrics, ordering and live preview.<br>Cloudflare bandwidth test, read-only network diagnosis and item-by-item reversible fixes. |
+| **Maintain** | **Cleanup**<br>**App Management**<br>**Driver Updates**<br>**Backup Center** | Scan system / browser / developer caches and logs, and release file cache.<br>Browse apps by size, reveal or uninstall them, and check available updates.<br>Check and update NullMoth / WhateverXe, and inspect AMD drivers plus NootedRed / NootRX state.<br>Read-only OC-ESP EFI backup, plus folder / APFS container imaging. |
+| **System** | **Phone Connection**<br>**Advanced Features**<br>**Settings** | Wired or wireless mirroring and control, desktop mode, screenshots and clipboard.<br>Display, boot, performance and input fixes with current state and rollback guidance.<br>Launch at login, sampling interval, alert thresholds, sidebar customization and diagnostics export. |
 
 ## Compatibility at a glance
 
