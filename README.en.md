@@ -2,11 +2,11 @@
 
 English | [中文](README.md)
 
-MacButler is a macOS system management tool for Hackintosh builds. It started with deep adaptation and real-hardware validation on Alienware laptops, covering performance modes, fan control, keyboard lighting, driver management and advanced system features.
+MacButler is a macOS system management tool for Hackintosh builds and genuine Apple Macs (Intel Mac / Apple Silicon). It started with deep adaptation and real-hardware validation on Alienware laptops, covering performance modes, fan control, keyboard lighting, driver management and advanced system features.
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.307-green)
+![version](https://img.shields.io/badge/version-2.3.310-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,15 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.307
+## What's new in 2.3.310
 
-No new features — this release is a 14-page visual pass that aligns information that was laid out inconsistently from page to page.
+Genuine-Mac compatibility release (includes 2.3.308 generic fan channel, 2.3.309 genuine-Mac support, 2.3.310 public-documentation verification):
 
-- **Monitor**: tighter metric-card padding in Live Monitor, sparklines moved inline with the value (page height 1571→1485pt); Overview's "refresh every 5s" moved into the System Load card's right column.
-- **Tuning**: Performance five-tier table rows fixed at 19pt with a divider before the footnote; Control Panel top text wrapped in a shared tip bar, footer separator shadow, metric value column widened so it no longer truncates; Lighting field spacing unified at 14pt.
-- **Maintenance**: Diagnostics rows share a 78pt right action column with the chevron inside it; Network Repair's "Cloudflare node" now sits on the value's baseline; Junk Cleaner uses 30pt rows and 14pt card padding; App Manager sort state uses the accent tint, 36pt toolbar and 18pt trailing inset; Driver Update prints "Not installed" instead of a floating dash so both version blocks share a baseline.
-- **System**: Backup Center version tiles equal height and padding; Phone Link right column 12/10 padding with 8pt card gaps; Advanced status pills min-width 68pt aligned with their buttons; Settings disclaimer width-limited and alarm threshold box fixed at 96pt.
-- **Diagnostics package**: fixed the Control Panel page rendering blank in off-screen snapshots.
+- **Automatic platform detection**: distinguishes Hackintosh / genuine Intel Mac / Apple Silicon at launch. Genuine Macs automatically skip Hackintosh-only entries (kext loading, EFI sync, Alienware EC fan control, AlienFX lighting, driver update), and Hackintosh-only capability items are marked "Not applicable".
+- **Sensors and power on genuine Macs**: Apple Silicon reads SMC `Tp*/Te*` CPU temperature (15–120°C, dropping the 40.0 sentinel) and `Tg*` GPU temperature, plus `PDTR/PSTR` adapter input and system power; genuine Intel Macs keep `TC*` and AppleSmartBattery; the battery card on Overview shows voltage / current / adapter rating.
+- **Standard SMC fan control**: on genuine Macs the Performance page shows a standard SMC fan panel that writes target RPM encoded by the key's actual type (`fpe2` big-endian / `flt` little-endian), supports both `F*Md` (M1–M4) and `F*md` (M5), writes `Ftst=1` first on M3/M4 Pro/Max to unlock the mode key, and restores mode=0 plus `Ftst=0` on read-back mismatch or "Restore automatic".
+- **Generic fan channels for Hackintosh (2.3.308)**: the fan driver now detects its channel at boot (Nuvoton NCT / ThinkPad EC / Dell-Alienware EC); unrecognized channels are read-only, with no model whitelist.
+- **Public documentation check (2.3.310)**: Apple does not publish SMC keys or a fan-control API (only `ProcessInfo.thermalState`, `pmset -g thermlog`, `powermetrics`); this release's implementation is checked item by item against community reverse-engineering sources (Asahi, macos-smc, go-smc, FreeBSD asmc, stats, iSMC). See `docs/更新说明-2.3.310.md` for the table and limits.
 
 ## Feature guide
 
@@ -200,9 +200,9 @@ Version info, launch at login, sampling and alert thresholds, help & feedback.
 
 ## Compatibility
 
-- ✅ **General features** (CPU / memory / disk / battery / load / network monitoring, and phone connection): usable directly on Intel Hackintosh models.
-- 🟡 **Alienware-specific features** (AlienFX lighting, performance modes, fan EC curve, discrete GPU telemetry, etc.): tuned for Alienware laptops (validation baseline: Alienware m15 R6 / i7-11800H + RTX 30 series) and shown according to local hardware and driver capabilities; unsupported items display the reason in the UI.
-- ⛔ **Not supported**: Apple Silicon (M-series) and features exclusive to genuine Apple machines. The bundled kernel extensions / power stubs are x86_64 and cannot run on Apple Silicon.
+- ✅ **General features** (CPU / memory / disk / battery / load / network monitoring, and phone connection): usable on Intel Hackintosh, genuine Intel Macs and Apple Silicon. The genuine-Mac branch has not yet been verified on real hardware; feedback with diagnostic bundles is welcome.
+- 🟡 **Hackintosh-only features** (AlienFX lighting, Alienware EC curve, discrete GPU private telemetry, driver update, etc.): tuned for Alienware laptops (validation baseline: Alienware m15 R6 / i7-11800H + RTX 30 series); fan control is enabled for the channel detected by the driver (NCT / ThinkPad EC / Dell-Alienware EC). On genuine Macs these entries are hidden or marked "Not applicable".
+- 🟡 **Standard SMC fan control on genuine Macs**: genuine Intel Macs and Apple Silicon read/write through standard AppleSMC; requires administrator authorization and may be refused by the system thermal daemon (read-back mismatch hands control back automatically with a notice). CPU frequency is not shown on Apple Silicon.
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics; when unavailable, the UI marks "Unavailable" or "No reading" with the reason instead of showing invented numbers.
 
@@ -229,4 +229,4 @@ See [`docs/操作说明书.en.md`](docs/操作说明书.en.md) (English) or [`do
 
 ## Disclaimer
 
-This tool is intended for hardware monitoring and device connection in a Hackintosh environment. For writes that touch low-level hardware (fan / EC / driver), the app states the required permissions, impact and rollback in the UI. Please use it according to your local hardware; the author is not responsible for system issues caused by low-level operations.
+This tool is intended for hardware monitoring and device connection in Hackintosh and genuine Mac environments. For writes that touch low-level hardware (fan / EC / driver), the app states the required permissions, impact and rollback in the UI. Please use it according to your local hardware; the author is not responsible for system issues caused by low-level operations.
