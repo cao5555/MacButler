@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.316-green)
+![version](https://img.shields.io/badge/version-2.3.317-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,10 +15,13 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.316
+## What's new in 2.3.317
 
-- **Startup compatibility prompt**: on first launch of each version, a small dialog asks whether to adapt MacButler to your machine, with "Generate Diagnostics" and "Join feedback QQ group (721157317)" buttons; the "Don't show again in this version" checkbox is unchecked by default.
-- **Menu bar animated icons trimmed**: removed rabbit / turtle / fan / little devil; only "Alien breathing light" and "5GA" remain.
+- **Single-fan machines show only the fan they have**: System Overview and Performance Mode render only existing fan channels (e.g. ThinkCentre M720q shows CPU fan only) — no more "GPU fan — rpm" placeholder or extra divider.
+- **Desktop power card redesigned**: non-MacBook models no longer show "No battery / Desktop"; the card now reads "Power · AC connected" with the model name and "Running on AC power".
+- **Fan kext can now be injected into OpenCore EFI**: for macOS rejecting unapproved third-party extensions (e.g. the NCT6686D channel on M720q), Performance Mode and Drivers → Sensor kext add "Write EFI injection": auto-detects the OpenCore partition (no longer hard-coded to the OC-ESP volume name), writes Kexts/AlienwareFanEC.kext and enables its Kernel → Add entry in config.plist; backs up to EFI/OC/Backups/ first, writes through with fsync, reads back to verify, rolls back on failure, and loads via OpenCore after reboot.
+- **Backup Center auto-detects any OpenCore EFI partition**: no longer limited to the OC-ESP volume name; supports ESPs named NO NAME / EFI and any other name; detected OpenCore partitions are listed first and labelled "OpenCore boot partition".
+- **2.3.316**: startup compatibility prompt; menu bar animated icons reduced to Alien breathing light and 5GA.
 - **2.3.315**: Advanced features require the passcode again every time the page is opened (get it from the QQ group via the top-right QQ icon).
 
 
