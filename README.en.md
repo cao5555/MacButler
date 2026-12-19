@@ -4,9 +4,9 @@
 
 # MacButler
 
-**A macOS system management tool for Hackintosh builds and genuine Apple Macs (Intel Mac / Apple Silicon)**
+**A macOS system management and hardware control toolkit for Hackintosh and genuine Macs (Intel / Apple Silicon)**
 
-System Monitor · Fan Control · Light Control · Driver Manager · Advanced Tools
+System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
 ![version](https://img.shields.io/badge/version-2.3.329-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
@@ -22,18 +22,20 @@ System Monitor · Fan Control · Light Control · Driver Manager · Advanced Too
 
 ---
 
-MacButler is a macOS system management tool for Hackintosh builds and genuine Apple Macs (Intel Mac / Apple Silicon). It started with deep adaptation and real-hardware validation on Alienware laptops, covering performance modes, fan control, keyboard lighting, driver management and advanced system features.
+MacButler brings system monitoring, fan and performance control, AlienFX lighting, driver updates, phone mirroring and advanced system fixes into one app. It started with real-hardware tuning on Alienware laptops and is now available for Intel Hackintosh, genuine Intel Macs and Apple Silicon.
 
-We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
+Hardware varies widely across brands and models — fans, keyboard backlights, sensors, Wi-Fi cards, GPUs. Feature availability follows the machine and its driver stack: readings come from real channels, and unsupported items say why instead of pretending to work or filling in fake values. Feedback with device details and diagnostic bundles is welcome to help extend compatibility.
 
 **14** feature pages · **12** model profiles · **x86_64 + arm64** universal binary · **263** unit checks passing
+
+> **Install tip**: if Gatekeeper blocks the first launch, right-click `Mac管家.app` → Open. The build is developer self-signed and not notarized. Full steps are in "Installation & first run" below.
 
 ## Interface preview
 
 | System Overview | Performance Modes | Lighting Control |
 |:---:|:---:|:---:|
 | ![System Overview](docs/images/overview.png) | ![Performance Modes](docs/images/performance.png) | ![Lighting Control](docs/images/lighting.png) |
-| CPU / GPU / fans / battery at a glance | Five thermal modes and smart auto control | AlienFX zone lighting and mouse settings |
+| Whole-machine status at a glance | Five thermal modes with smart auto | AlienFX zone lighting and mouse settings |
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
@@ -48,10 +50,10 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 | **Tune** | Lighting Control | AlienFX zones for laptop, keyboard and mouse, brightness, mouse bindings and DPI. |
 | **Tune** | Control Panel | Configure the menu-bar item, displayed metrics, ordering and live preview. |
 | **Tune** | Network Repair | Cloudflare bandwidth test, read-only network diagnosis and item-by-item reversible fixes. |
-| **Tune** | Cleanup | Scan system / browser / developer caches and logs, and release file cache. |
-| **Tune** | App Management | Browse apps by size, reveal or uninstall them, and check available updates. |
-| **Tune** | Driver Updates | Check and update NullMoth / WhateverXe drivers, with component versions and load state. |
-| **Tune** | Backup Center | Read-only OC-ESP EFI backup, plus folder / APFS container imaging. |
+| **Maintain** | Cleanup | Scan system / browser / developer caches and logs, and release file cache. |
+| **Maintain** | App Management | Browse apps by size, reveal or uninstall them, and check available updates. |
+| **Maintain** | Driver Updates | Check and update NullMoth / WhateverXe, and inspect AMD drivers plus NootedRed / NootRX state. |
+| **Maintain** | Backup Center | Read-only OC-ESP EFI backup, plus folder / APFS container imaging. |
 | **System** | Phone Connection | Wired or wireless mirroring and control, desktop mode, screenshots and clipboard. |
 | **System** | Advanced Features | Display, boot, performance and input fixes with current state and rollback guidance. |
 | **System** | Settings | Launch at login, sampling interval, alert thresholds, sidebar customization and diagnostics export. |
@@ -60,10 +62,10 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 | Platform / model | Availability | Notes |
 |---|---|---|
-| **Intel Hackintosh** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; validated Alienware models also expose the hackintosh-only features below. |
-| **Genuine Intel Mac** | General features | General features are available; the genuine-Mac branch has not yet been verified on real hardware, and diagnostic bundles are welcome. |
-| **Apple Silicon** | General features | General features are available; CPU frequency is not shown. |
-| **Alienware series** | Hackintosh-only features | AlienFX lighting, EC fan curves, discrete-GPU private telemetry and driver updates; validation baseline: Alienware m15 R6 / i7-11800H + RTX 30 series. |
+| **Intel Hackintosh** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; validated Alienware models also expose the hackintosh-only features. |
+| **Genuine Intel Mac** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; the genuine-Mac branch has not yet been verified on real hardware — diagnostic bundles are welcome. |
+| **Apple Silicon** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; CPU frequency is not shown. |
+| **Alienware series** | General + exclusive | General features are available, plus AlienFX lighting, EC fan curves, discrete-GPU private telemetry and driver updates; baseline model: Alienware m15 R6 (i7-11800H + RTX 30 series). |
 | **Other models** | Progressive adaptation | Fan control uses the channel detected from the driver (NCT / ThinkPad EC / Dell-Alienware EC); unknown models stay in safe read-only mode and never show invented values. |
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
@@ -166,6 +168,8 @@ Bandwidth test plus network diagnosis and item-by-item reversible fixes.
 - **Read-only diagnosis**: gateway reachability, internet reachability, DNS resolution and current DNS settings, without changing any configuration.
 - **Repair actions**: flush DNS cache, renew IP (DHCP), restore DNS to automatic, apply Chinese public DNS (Alibaba + Tencent), restart the Wi-Fi interface; each is confirmed individually and reversible.
 
+### Maintain
+
 #### Cleanup
 
 ![Cleanup](docs/images/cleanup.png)
@@ -196,6 +200,7 @@ Driver version detection and download.
 
 - **NVIDIA Driver Updates** (NullMoth): installed vs latest version, release date, release notes; check now, open release page; auto-checks every 6 hours.
 - **Intel iGPU Driver Updates** (WhateverXe): installed / latest version, graphics component pairing, skip-gputicks patch, hybrid mode state.
+- **AMD graphics status**: detects native drivers, NootRX (RX 6700 / 6750) or NootedRed (APU iGPU) requirements by GPU model, showing load and acceleration state; NootedRed offers update checks and NootRX shows injection guidance (never modifies EFI automatically).
 - **Driver components**: lists NullMoth kexts and WhateverXe components with versions and load state, plus "loaded n / total".
 - Installing requires administrator authorization: compile first, then write, roll back automatically on failure; supports resume and one-click repair of missing components.
 
@@ -222,7 +227,7 @@ Mirror and control a phone on the Mac, over cable or wireless.
 - **Cast & connect**: phone mirroring / desktop mode (16:9 virtual desktop); USB / Wi-Fi connect, showing the current Wi-Fi address and port.
 - **Screen & quick actions**: cast window, screenshot, copy, record, multiple windows, keep screen awake / window on top; send clipboard, clipboard history, phone as camera, sync clipboard, restart casting.
 - **Open & cleanup**: apps, gallery, file manager, window manager shortcuts; restore phone on disconnect and clear photo thumbnails and local cache.
-- Wired requires allowing USB debugging on the phone; wireless requires the same Wi-Fi and completed pairing. With no device attached, buttons stay available and honestly say "Not connected".
+- Wired requires allowing USB debugging on the phone; wireless requires the same Wi-Fi, completed pairing, and Local Network permission for MacButler on first use (Xiaomi / Redmi phones also need "USB debugging (Security settings)" enabled). With no device attached, buttons stay available and honestly say "Not connected".
 
 #### Advanced Features
 
