@@ -6,7 +6,7 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 目前我们正在逐步扩展对其他机型的适配。不同品牌、型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异较大，功能可用性会因机型和驱动环境而异；已适配的功能会明确显示真实状态，暂不支持的功能不会伪装成可用。欢迎其他机型用户反馈设备信息与测试结果，共同完善兼容性。
 
-![version](https://img.shields.io/badge/version-2.3.320-green)
+![version](https://img.shields.io/badge/version-2.3.321-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,13 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.320
+## 本版更新 · 2.3.321
 
-- **M720q 风扇五档修复（AlienwareFanEC 4.5）**：按 Linux `nct6683` / 社区 `nct6687d` 同款时序补全 NCT 风扇配置期握手（`0xCF8` PHASE/LOCK/CHECK_DONE/INVALID），修复旧实现盲写导致 `0xA00` 手动模式位被忽略、`FanError` 回退自动的问题；新增 `0x160` 实际 PWM 回读与 `FanFailNCT` 诊断记录。
-- **不再假成功**：NCT 后端写入后等待 kext 下一拍确认 `kern.mbfanapplied == 1`；EC 拒绝时明确提示并自动交还固件，不再显示「已切到 xx%」。
-- **窗口锁定尺寸、消除白边**：去掉主窗口 `.resizable` 并禁用缩放按钮，高度固定 812、宽度只允许 1180/1044 两档由侧栏开关切换，看门狗按右缘锚定收回被外部拉宽的窗口；根视图铺满窗口，避免拉大后两侧露出窗口底色。
-- **AMD 显卡 0%**：空闲态 214/300 MHz、61–62°C、22 W 与利用率 0% 一致，本版未改；重载下是否跟随需重启后复测，恒 0 再按不可用处理。
+- **显卡按 PCI ID 匹配**：新增 `PCIIDMatch`，优先按 `vendor-id / device-id` 识别显卡。A2X 台式机被 NullMoth / A2X 改写成 `Apple M2 Ultra` 的 `10DE:2504` 现正确显示为 **NVIDIA GeForce RTX 3060**，并归入 NVIDIA 厂商，驱动更新页不再显示「没有检测到可管理的显卡」；未知 `10DE` 回退为 `NVIDIA GPU (10DE:xxxx)`，AMD / Intel 同理带 PCI ID 回退。
+- **CPU 真实名称还原**：A2X 伪装成 Apple M2 时，从 OpenCore NVRAM `revcpuname` 还原真实 CPU 名（如 `13th Gen Intel(R) Core(TM) i7-13700K`），真实 Apple Silicon 不受影响。
+- **2.3.320**：M720q 风扇五档修复（AlienwareFanEC 4.5 配置期握手）、NCT 写入确认不再假成功、主窗口锁定尺寸消除白边。
 - **2.3.319**：概览显卡名（AMD Radeon 不再误显示 NVIDIA GPU）、单风扇只显示一路、非 N 卡传感器卡片不误报、高级功能 M15 R6 专属项标「不适用」、一键诊断移除三项机型专属项。
 - **2.3.318**：驱动更新显卡双栏对齐、怎么更新左右对称；高级功能受限访问页改版与验证码框光标动态闪烁。
-- **2.3.317**：单风扇显示、台式机交流电电源卡、风扇驱动 EFI 注入、备份中心自动识别 OpenCore EFI。
 
 ## 功能详解
 

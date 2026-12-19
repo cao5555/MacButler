@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.320-green)
+![version](https://img.shields.io/badge/version-2.3.321-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,13 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.320
+## What's new in 2.3.321
 
-- **M720q fan 5-mode fix (AlienwareFanEC 4.5)**: implements the full NCT fan configuration handshake (`0xCF8` PHASE/LOCK/CHECK_DONE/INVALID) following Linux `nct6683` / community `nct6687d`, fixing the blind write that left `0xA00` manual mode ignored and `FanError` falling back to auto; adds `0x160` actual PWM readback and `FanFailNCT` diagnostics.
-- **No more false success**: on NCT backends the app waits for the kext's next tick and requires `kern.mbfanapplied == 1`; if the EC rejects the write it shows a clear message and releases back to firmware auto instead of saying "switched to xx%".
-- **Fixed window size, no white borders**: removes `.resizable` and disables the zoom button; height is locked to 812 and width only switches between 1180/1044 via the sidebar toggle, with a watchdog snapping externally widened windows back anchored to the right edge; the root view fills the window so no window background is exposed.
-- **AMD GPU 0%**: idle 214/300 MHz, 61–62°C, 22 W matches 0% utilization; unchanged in this release. Load behavior needs a post-reboot retest; if it stays 0 under load it will be marked unavailable.
+- **GPU matched by PCI ID**: new `PCIIDMatch` prioritizes `vendor-id / device-id`. On A2X desktops where NullMoth / A2X rewrites `model` to `Apple M2 Ultra`, `10DE:2504` now correctly shows as **NVIDIA GeForce RTX 3060** with NVIDIA vendor classification, so Driver Update no longer reports "no manageable GPU"; unknown `10DE` devices fall back to `NVIDIA GPU (10DE:xxxx)`, and AMD / Intel fall back with their PCI ID too.
+- **Real CPU name restored**: when A2X spoofs Apple M2, the app reads OpenCore NVRAM `revcpuname` to restore the actual CPU name (e.g. `13th Gen Intel(R) Core(TM) i7-13700K`); genuine Apple Silicon is unaffected.
+- **2.3.320**: M720q fan 5-mode fix (AlienwareFanEC 4.5 configuration handshake), no more false success on NCT writes, locked window size without white borders.
 - **2.3.319**: overview GPU name (AMD Radeon instead of a wrong NVIDIA GPU), single-fan machines show one fan, non-NVIDIA sensor card no longer false-alarms, M15 R6-only advanced features marked "Not applicable", three model-specific one-click diagnostics entries removed.
 - **2.3.318**: aligned GPU two-column table, symmetric "How to update" columns; redesigned Advanced gate page with blinking passcode caret.
-- **2.3.317**: single fan display, desktop AC power card, fan kext EFI injection, automatic OpenCore EFI detection in Backup Center.
 
 ## Feature guide
 
