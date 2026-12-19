@@ -16,6 +16,8 @@ System Monitor · Fan Control · Light Control · Driver Manager · Advanced Too
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
+[**⬇️ Download 2.3.329**](https://github.com/yimaochem/MacButler/releases/download/v2.3.329/MacButler-2.3.329.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.329) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+
 </div>
 
 ---
@@ -24,7 +26,14 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![MacButler · System Overview](docs/images/overview.png)
+**14** feature pages · **12** model profiles · **x86_64 + arm64** universal binary · **263** unit checks passing
+
+## Interface preview
+
+| System Overview | Performance Modes | Lighting Control |
+|:---:|:---:|:---:|
+| ![System Overview](docs/images/overview.png) | ![Performance Modes](docs/images/performance.png) | ![Lighting Control](docs/images/lighting.png) |
+| CPU / GPU / fans / battery at a glance | Five thermal modes and smart auto control | AlienFX zone lighting and mouse settings |
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 

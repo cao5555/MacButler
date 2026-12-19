@@ -16,6 +16,8 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
+[**⬇️ 下载最新版 2.3.329**](https://github.com/yimaochem/MacButler/releases/download/v2.3.329/MacButler-2.3.329.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.329) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+
 </div>
 
 ---
@@ -24,7 +26,14 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 目前我们正在逐步扩展对其他机型的适配。不同品牌、型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异较大，功能可用性会因机型和驱动环境而异；已适配的功能会明确显示真实状态，暂不支持的功能不会伪装成可用。欢迎其他机型用户反馈设备信息与测试结果，共同完善兼容性。
 
-![Mac管家 · 系统概览](docs/images/overview.png)
+**14** 个功能页 · **12** 个机型档案 · **x86_64 + arm64** 通用二进制 · **263** 项单测通过
+
+## 界面预览
+
+| 系统概览 | 性能模式 | 灯光控制 |
+|:---:|:---:|:---:|
+| ![系统概览](docs/images/overview.png) | ![性能模式](docs/images/performance.png) | ![灯光控制](docs/images/lighting.png) |
+| CPU / GPU / 风扇 / 电池一屏总览 | 五档散热与智能自动升降 | AlienFX 分区灯效与鼠标设置 |
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
