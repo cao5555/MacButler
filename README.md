@@ -1,30 +1,71 @@
-# Mac管家（MacButler）
+<div align="center">
 
-[English](README.en.md) | 简体中文
+![MacButler 横幅](docs/images/banner.png)
+
+# Mac管家 · MacButler
+
+**面向黑苹果与白苹果（Intel 原装 Mac / Apple Silicon）的 macOS 系统管理工具**
+
+系统监控 · 风扇调速 · 灯光控制 · 驱动管理 · 高级功能
+
+![version](https://img.shields.io/badge/version-2.3.329-green)
+![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
+![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
+![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
+![OpenCore](https://img.shields.io/badge/OpenCore-Hackintosh-777)
+
+[English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
+
+</div>
+
+---
 
 Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac / Apple Silicon）设备的 macOS 系统管理工具。项目最初针对 Alienware（外星人）系列笔记本进行深度适配与实机验证，覆盖性能模式、风扇调速、键盘灯光、驱动管理、高级系统功能等场景。
 
 目前我们正在逐步扩展对其他机型的适配。不同品牌、型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异较大，功能可用性会因机型和驱动环境而异；已适配的功能会明确显示真实状态，暂不支持的功能不会伪装成可用。欢迎其他机型用户反馈设备信息与测试结果，共同完善兼容性。
 
-![version](https://img.shields.io/badge/version-2.3.328-green)
-![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
-![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
-![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
-
 ![Mac管家 · 系统概览](docs/images/overview.png)
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.328
+## 功能一览
 
-- **强制更新弹窗改版**：标题改为「需要更新到最新版本」，新增「选择更新方式」双卡片——**GitHub 仓库更新**（猫形图标，推荐，自动下载 DMG 并校验 SHA-256）和 **QQ 群内下载**（企鹅图标，群号 721157317，点击直接跳转 QQ 群聊在群文件下载）；底部提示改为「继续使用前需完成更新」。
-- **手机互联 Wi‑Fi 本地网络权限修复**：`Info.plist` 补充 `NSLocalNetworkUsageDescription` 与 `NSBonjourServices`（`_adb._tcp` / `_adb-tls-connect._tcp` / `_adb-tls-pairing._tcp` / `_http._tcp`），解决 macOS 15+ / 26 上 mDNS 与局域网 adb 被系统拦截导致的「USB 能连、Wi‑Fi 连不上」；升级后首次使用请允许「本地网络」权限。
-- **手机 Wi‑Fi 取 IP / 连接兜底**：`wlan0` → `ip route get` 的 `src` → 全部 `ip -4 addr` 三级兜底；有线 `tcpip 5555` 失败后继续尝试 mDNS / 上次地址 / 局域网扫描；失败提示补充小米/红米「USB 调试（安全设置）」与本地网络授权指引。
-- **原装 Mac + OCLP 平台修正**：识别 Apple T1（USB `05AC:8600`），带 T1 的 OpenCore 机器仍按「白苹果 · Intel」处理，不再显示黑苹果专属「加载风扇驱动 / 写入 EFI 注入」；新增 `MacBookPro13,3 → MacBook Pro 15-inch, 2016` 机型识别。
-- **AMD Radeon Pro 460 适配**：Pro 450/455/460 识别为 AMDRadeonX4000 老款 Mac 驱动（OCLP 旧版 4.0.8 场景不再报「未识别型号，等待适配」或误报待重启）。
-- **左右双风扇命名**：解析 `F0ID` / `F1ID`，左右两把系统风扇显示「左侧风扇 / 右侧风扇」；只读说明改为「F*Tg 可写但缺少 F*Md 模式键」。
-- **诊断包**：`16-网络与驱动状态.txt` 新增手机互联只读现场（权限声明、adb 设备、mDNS 地址，序列号已脱敏）；全量单测 8 组 244 项通过。
-- **上一版 2.3.326**：Dell Inspiron 15-5568 只读档案、F0–F6 风扇采集、SMCSuperIO 只读芯片识别。
+| 分组 | 功能 | 说明 |
+|---|---|---|
+| **监控** | 系统概览 | 一屏查看机型、CPU / GPU、风扇、电池、磁盘与采样链状态。 |
+| **监控** | 实时监控 | 15 分钟温度曲线、实时网速与进程排行，离开页面后自动停采省电。 |
+| **监控** | 一键诊断 | 只读检查系统、性能与驱动通道是否可用，并说明不可用原因。 |
+| **调节** | 性能模式 | 五档散热档位、智能自动升降，以及风扇手动 / 全速控制。 |
+| **调节** | 灯光控制 | AlienFX 机身 / 键盘 / 鼠标分区灯效、亮度，以及鼠标按键与 DPI。 |
+| **调节** | 控制面板 | 配置菜单栏常驻图标、可显示监控项、排序与实时预览。 |
+| **调节** | 网络修复 | Cloudflare 带宽测速、只读网络诊断与逐项可回退的修复动作。 |
+| **调节** | 清理垃圾 | 扫描系统 / 浏览器 / 开发工具缓存与日志，释放内存文件缓存。 |
+| **调节** | 应用管理 | 按体积查看、定位与卸载应用，并检查可用更新。 |
+| **调节** | 驱动更新 | 检测并更新 NullMoth / WhateverXe 驱动，查看组件版本与加载状态。 |
+| **调节** | 备份中心 | 只读备份 OC-ESP EFI，或将目录 / APFS 容器打包为系统镜像。 |
+| **系统** | 手机互联 | 有线 / 无线投屏并控制手机，支持电脑模式、截屏与剪贴板。 |
+| **系统** | 高级功能 | 显示、启动、性能与输入等修复项集中管理，标明当前状态与回退方式。 |
+| **系统** | 设置 | 开机自启、采样间隔、告警阈值、侧栏自定义与诊断包导出。 |
+
+## 兼容范围一览
+
+| 平台 / 机型 | 可用范围 | 说明 |
+|---|---|---|
+| **Intel 黑苹果** | 通用功能 | CPU / 内存 / 磁盘 / 电池 / 负载 / 网络监控与手机互联可用；已验证的 Alienware 机型另开放下方黑苹果专属功能。 |
+| **白苹果 Intel** | 通用功能 | 通用功能可用；白苹果分支尚未真机验证，欢迎导出诊断包反馈。 |
+| **Apple Silicon** | 通用功能 | 通用功能可用；CPU 频率不显示。 |
+| **Alienware 系列** | 黑苹果专属功能 | AlienFX 灯光、EC 风扇曲线、独显私有遥测、驱动更新；验证基准为 Alienware m15 R6 / i7-11800H + RTX 30 系。 |
+| **其他机型** | 逐步适配 | 风扇通道按驱动自动识别（NCT / ThinkPad EC / Dell-Alienware EC）；未识别机型保持安全只读，不用假数据填充。 |
+
+> **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
+
+## 本版更新 · 2.3.329
+
+- **机型档案扩到 12 个**：新增 Alienware M15 R5、M17 R4、M17 R5、M16 R1、M18 R1、X17 R1、X17 R2、Area-51m 共 8 个官方档案，CPU / GPU / 风扇数量均按 Dell 官方规格页与服务手册收录。
+- **内建屏尺寸消歧**：采集内建屏物理对角尺寸，作为机型指纹的辅助加分项，用来区分 16/18 英寸与 15.6/17.3 英寸的同平台机型；最高分并列时直接落到未识别安全只读，不再按目录顺序误认。
+- **新机型保守只读**：官方资料只确认规格与风扇数量，尚未实机验证的机型，其风扇转速、风扇调速与灯控通道暂显示不可用，等待对应机型的诊断反馈包后再放开。
+- **暂不收录重叠机型**：X15 R1 / X15 R2 / M15 R7 / X16 R1 因现有指纹无法区分而暂不收录，避免误判。
+- **上一版 2.3.328**：强制更新弹窗改版（GitHub 仓库更新 + QQ 群内下载双渠道）；全量单测现为 9 组 263 项通过。
 
 ## 功能详解
 

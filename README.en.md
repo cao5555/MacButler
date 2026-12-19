@@ -1,30 +1,71 @@
-# Mac管家 (MacButler)
+<div align="center">
 
-English | [简体中文](README.md)
+![MacButler banner](docs/images/banner.png)
+
+# MacButler
+
+**A macOS system management tool for Hackintosh builds and genuine Apple Macs (Intel Mac / Apple Silicon)**
+
+System Monitor · Fan Control · Light Control · Driver Manager · Advanced Tools
+
+![version](https://img.shields.io/badge/version-2.3.329-green)
+![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
+![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
+![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
+![OpenCore](https://img.shields.io/badge/OpenCore-Hackintosh-777)
+
+[简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
+
+</div>
+
+---
 
 MacButler is a macOS system management tool for Hackintosh builds and genuine Apple Macs (Intel Mac / Apple Silicon). It started with deep adaptation and real-hardware validation on Alienware laptops, covering performance modes, fan control, keyboard lighting, driver management and advanced system features.
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.328-green)
-![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
-![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
-![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
-
 ![MacButler · System Overview](docs/images/overview.png)
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.328
+## Feature overview
 
-- **Force-update dialog redesign**: the title now reads "Update to the latest version", with a new "Choose how to update" pair of cards — **GitHub repository update** (GitHub cat icon, recommended, auto-downloads the DMG and verifies SHA-256) and **QQ group download** (QQ penguin icon, group 721157317, jumps straight to the official QQ group chat to download from group files); the footer now says "Complete the update before continuing".
-- **Phone Link Wi‑Fi local network permission fix**: `Info.plist` now declares `NSLocalNetworkUsageDescription` and `NSBonjourServices` (`_adb._tcp`, `_adb-tls-connect._tcp`, `_adb-tls-pairing._tcp`, `_http._tcp`), fixing macOS 15+ / 26 blocking mDNS and LAN adb so USB worked while Wi‑Fi failed; allow Local Network access on first use after upgrading.
-- **Phone Wi‑Fi IP / connection fallbacks**: phone IP lookup now falls back from `wlan0` to `ip route get` `src` and all `ip -4 addr` entries; when wired `tcpip 5555` fails, mDNS / last address / LAN scan are still tried; failure hints now mention Xiaomi/Redmi "USB debugging (Security settings)" and Local Network permission.
-- **Genuine Mac + OCLP platform fix**: Apple T1 (USB `05AC:8600`) is detected so OpenCore-equipped genuine Macs stay "White Mac · Intel" and no longer show Hackintosh-only "Load fan driver / Write EFI injection" entries; added `MacBookPro13,3 → MacBook Pro 15-inch, 2016` model identification.
-- **AMD Radeon Pro 460 support**: Pro 450/455/460 are recognized as legacy Mac AMDRadeonX4000 drivers (no more "Unknown model, awaiting adaptation" or false pending-reboot notice on OCLP 4.0.8 drivers).
-- **Left/right dual-fan naming**: `F0ID` / `F1ID` are decoded so the two system fans are labelled "Left fan / Right fan"; read-only wording now says `F*Tg` is writable but the `F*Md` mode key is missing.
-- **Diagnostics**: `16-网络与驱动状态.txt` adds a read-only Phone Link section (permission declarations, adb devices, mDNS endpoints; serials redacted); all 8 unit-test groups / 244 checks pass.
-- **Previous 2.3.326**: Dell Inspiron 15-5568 read-only profile, F0–F6 fan capture, SMCSuperIO chip identification.
+| Group | Feature | What it does |
+|---|---|---|
+| **Monitor** | System Overview | One-screen view of the model, CPU / GPU, fans, battery, disk and sampling-chain status. |
+| **Monitor** | Real-time Monitor | 15-minute temperature curves, live network throughput and process ranking; sampling stops after leaving the page. |
+| **Monitor** | One-click Diagnosis | Read-only check of system, tuning and driver channels, with reasons when a channel is unavailable. |
+| **Tune** | Performance Modes | Five thermal modes, smart automatic shifting, and manual / max fan control. |
+| **Tune** | Lighting Control | AlienFX zones for laptop, keyboard and mouse, brightness, mouse bindings and DPI. |
+| **Tune** | Control Panel | Configure the menu-bar item, displayed metrics, ordering and live preview. |
+| **Tune** | Network Repair | Cloudflare bandwidth test, read-only network diagnosis and item-by-item reversible fixes. |
+| **Tune** | Cleanup | Scan system / browser / developer caches and logs, and release file cache. |
+| **Tune** | App Management | Browse apps by size, reveal or uninstall them, and check available updates. |
+| **Tune** | Driver Updates | Check and update NullMoth / WhateverXe drivers, with component versions and load state. |
+| **Tune** | Backup Center | Read-only OC-ESP EFI backup, plus folder / APFS container imaging. |
+| **System** | Phone Connection | Wired or wireless mirroring and control, desktop mode, screenshots and clipboard. |
+| **System** | Advanced Features | Display, boot, performance and input fixes with current state and rollback guidance. |
+| **System** | Settings | Launch at login, sampling interval, alert thresholds, sidebar customization and diagnostics export. |
+
+## Compatibility at a glance
+
+| Platform / model | Availability | Notes |
+|---|---|---|
+| **Intel Hackintosh** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; validated Alienware models also expose the hackintosh-only features below. |
+| **Genuine Intel Mac** | General features | General features are available; the genuine-Mac branch has not yet been verified on real hardware, and diagnostic bundles are welcome. |
+| **Apple Silicon** | General features | General features are available; CPU frequency is not shown. |
+| **Alienware series** | Hackintosh-only features | AlienFX lighting, EC fan curves, discrete-GPU private telemetry and driver updates; validation baseline: Alienware m15 R6 / i7-11800H + RTX 30 series. |
+| **Other models** | Progressive adaptation | Fan control uses the channel detected from the driver (NCT / ThinkPad EC / Dell-Alienware EC); unknown models stay in safe read-only mode and never show invented values. |
+
+> **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
+
+## What's new in 2.3.329
+
+- **Model library expanded to 12 profiles**: added 8 official Alienware profiles — M15 R5, M17 R4, M17 R5, M16 R1, M18 R1, X17 R1, X17 R2 and Area-51m — with CPU, GPU and fan counts based on Dell official specifications and service manuals.
+- **Built-in display size disambiguation**: physical display diagonal is now collected as an auxiliary fingerprint signal to distinguish 16/18-inch and 15.6/17.3-inch models sharing the same CPU/GPU; tied top scores now fall back to unknown read-only instead of picking the first catalog entry.
+- **Conservative read-only for new models**: official documents confirm hardware specifications and fan counts only; fan RPM, fan control and lighting channels are shown as unavailable until verified by real diagnostic feedback packs.
+- **Overlapping models intentionally omitted**: X15 R1 / X15 R2 / M15 R7 / X16 R1 are not added yet because current fingerprints cannot distinguish them reliably.
+- **Previous 2.3.328**: force-update dialog redesign (GitHub repository update + QQ group download); the full test suite now has 9 groups / 263 checks passing.
 
 ## Feature guide
 
