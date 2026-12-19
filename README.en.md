@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.319-green)
+![version](https://img.shields.io/badge/version-2.3.320-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,16 +15,15 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.319
+## What's new in 2.3.320
 
-- **Overview GPU name fix**: no longer trusts the existence of `kern.mbg*` sysctls alone; NVIDIA presence is now decided by an actual PCI device (vendor-id `0x10de`). ThinkCentre M720q (Intel iGPU + AMD RX 560) now shows "AMD Radeon" instead of the wrong "NVIDIA GPU".
-- **Single-fan machines show one fan**: the fan probe now trusts the driver's `kern.mbfancount`, so placeholder F1/F2 keys no longer produce a phantom GPU fan; dual-fan Alienware machines are unchanged.
-- **Sensor driver card no longer false-alarms**: on NCT6686D / ThinkPad EC backends without an NVIDIA GPU, the NVIDIA private telemetry is marked "Not applicable" instead of a yellow "channel has no data"; a ready fan channel is reported healthy.
-- **Advanced features gated by model**: Screen brightness, Microphone & audio and Native keyboard backlight are marked "Not applicable" and disabled on non-Alienware M15 R6 machines; brightness write failures no longer show as "Pending reboot".
-- **One-click diagnostics slimmed**: removed Alienware RGB lighting, Keyboard backlight and Screen brightness entries (the features remain on their own pages).
+- **M720q fan 5-mode fix (AlienwareFanEC 4.5)**: implements the full NCT fan configuration handshake (`0xCF8` PHASE/LOCK/CHECK_DONE/INVALID) following Linux `nct6683` / community `nct6687d`, fixing the blind write that left `0xA00` manual mode ignored and `FanError` falling back to auto; adds `0x160` actual PWM readback and `FanFailNCT` diagnostics.
+- **No more false success**: on NCT backends the app waits for the kext's next tick and requires `kern.mbfanapplied == 1`; if the EC rejects the write it shows a clear message and releases back to firmware auto instead of saying "switched to xx%".
+- **Fixed window size, no white borders**: removes `.resizable` and disables the zoom button; height is locked to 812 and width only switches between 1180/1044 via the sidebar toggle, with a watchdog snapping externally widened windows back anchored to the right edge; the root view fills the window so no window background is exposed.
+- **AMD GPU 0%**: idle 214/300 MHz, 61–62°C, 22 W matches 0% utilization; unchanged in this release. Load behavior needs a post-reboot retest; if it stays 0 under load it will be marked unavailable.
+- **2.3.319**: overview GPU name (AMD Radeon instead of a wrong NVIDIA GPU), single-fan machines show one fan, non-NVIDIA sensor card no longer false-alarms, M15 R6-only advanced features marked "Not applicable", three model-specific one-click diagnostics entries removed.
 - **2.3.318**: aligned GPU two-column table, symmetric "How to update" columns; redesigned Advanced gate page with blinking passcode caret.
 - **2.3.317**: single fan display, desktop AC power card, fan kext EFI injection, automatic OpenCore EFI detection in Backup Center.
-- **2.3.316**: startup compatibility prompt; menu bar animated icons reduced to Alien breathing light and 5GA.
 
 ## Feature guide
 
