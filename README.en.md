@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.318-green)
+![version](https://img.shields.io/badge/version-2.3.319-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,16 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.318
+## What's new in 2.3.319
 
-- **Drivers → GPU table alignment**: two GPUs (integrated + discrete) now render as equal-width columns with row-by-row alignment for Model / Driver / Update method / PCI path / Metal acceleration, so long PCI paths no longer push Metal status out of line.
-- **Drivers → How to update symmetry**: the boot-args note moved from the NVIDIA-only footnote to a shared footer below both columns, keeping column bottoms aligned; when both NVIDIA and WhateverXe are shown, the note is merged into one line.
-- **Advanced features gate redesigned**: keeps the lock badge, four-box passcode input, QQ group hint, unlock button and re-verification on every visit; the badge is shortened to "Experimental · Exclusive" and the long paragraph is replaced by three structured rows — Machine adaptation / System risk / Restricted access — with unified bilingual spacing and type scale.
-- **Blinking caret in passcode boxes**: only the active empty box shows the caret, blinking on/off every ~0.55 s; typing hides it and advances to the next box.
-- **2.3.317**: single-fan machines show only the fan they have; desktop power card reads "Power · AC connected"; fan kext can be written into OpenCore EFI; Backup Center auto-detects any OpenCore EFI partition.
+- **Overview GPU name fix**: no longer trusts the existence of `kern.mbg*` sysctls alone; NVIDIA presence is now decided by an actual PCI device (vendor-id `0x10de`). ThinkCentre M720q (Intel iGPU + AMD RX 560) now shows "AMD Radeon" instead of the wrong "NVIDIA GPU".
+- **Single-fan machines show one fan**: the fan probe now trusts the driver's `kern.mbfancount`, so placeholder F1/F2 keys no longer produce a phantom GPU fan; dual-fan Alienware machines are unchanged.
+- **Sensor driver card no longer false-alarms**: on NCT6686D / ThinkPad EC backends without an NVIDIA GPU, the NVIDIA private telemetry is marked "Not applicable" instead of a yellow "channel has no data"; a ready fan channel is reported healthy.
+- **Advanced features gated by model**: Screen brightness, Microphone & audio and Native keyboard backlight are marked "Not applicable" and disabled on non-Alienware M15 R6 machines; brightness write failures no longer show as "Pending reboot".
+- **One-click diagnostics slimmed**: removed Alienware RGB lighting, Keyboard backlight and Screen brightness entries (the features remain on their own pages).
+- **2.3.318**: aligned GPU two-column table, symmetric "How to update" columns; redesigned Advanced gate page with blinking passcode caret.
+- **2.3.317**: single fan display, desktop AC power card, fan kext EFI injection, automatic OpenCore EFI detection in Backup Center.
 - **2.3.316**: startup compatibility prompt; menu bar animated icons reduced to Alien breathing light and 5GA.
-- **2.3.315**: Advanced features require the passcode again every time the page is opened (get it from the QQ group via the top-right QQ icon).
 
 ## Feature guide
 
