@@ -6,7 +6,7 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 目前我们正在逐步扩展对其他机型的适配。不同品牌、型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异较大，功能可用性会因机型和驱动环境而异；已适配的功能会明确显示真实状态，暂不支持的功能不会伪装成可用。欢迎其他机型用户反馈设备信息与测试结果，共同完善兼容性。
 
-![version](https://img.shields.io/badge/version-2.3.321-green)
+![version](https://img.shields.io/badge/version-2.3.328-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,13 +15,16 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.321
+## 本版更新 · 2.3.328
 
-- **显卡按 PCI ID 匹配**：新增 `PCIIDMatch`，优先按 `vendor-id / device-id` 识别显卡。A2X 台式机被 NullMoth / A2X 改写成 `Apple M2 Ultra` 的 `10DE:2504` 现正确显示为 **NVIDIA GeForce RTX 3060**，并归入 NVIDIA 厂商，驱动更新页不再显示「没有检测到可管理的显卡」；未知 `10DE` 回退为 `NVIDIA GPU (10DE:xxxx)`，AMD / Intel 同理带 PCI ID 回退。
-- **CPU 真实名称还原**：A2X 伪装成 Apple M2 时，从 OpenCore NVRAM `revcpuname` 还原真实 CPU 名（如 `13th Gen Intel(R) Core(TM) i7-13700K`），真实 Apple Silicon 不受影响。
-- **2.3.320**：M720q 风扇五档修复（AlienwareFanEC 4.5 配置期握手）、NCT 写入确认不再假成功、主窗口锁定尺寸消除白边。
-- **2.3.319**：概览显卡名（AMD Radeon 不再误显示 NVIDIA GPU）、单风扇只显示一路、非 N 卡传感器卡片不误报、高级功能 M15 R6 专属项标「不适用」、一键诊断移除三项机型专属项。
-- **2.3.318**：驱动更新显卡双栏对齐、怎么更新左右对称；高级功能受限访问页改版与验证码框光标动态闪烁。
+- **强制更新弹窗改版**：标题改为「需要更新到最新版本」，新增「选择更新方式」双卡片——**GitHub 仓库更新**（猫形图标，推荐，自动下载 DMG 并校验 SHA-256）和 **QQ 群内下载**（企鹅图标，群号 721157317，点击直接跳转 QQ 群聊在群文件下载）；底部提示改为「继续使用前需完成更新」。
+- **手机互联 Wi‑Fi 本地网络权限修复**：`Info.plist` 补充 `NSLocalNetworkUsageDescription` 与 `NSBonjourServices`（`_adb._tcp` / `_adb-tls-connect._tcp` / `_adb-tls-pairing._tcp` / `_http._tcp`），解决 macOS 15+ / 26 上 mDNS 与局域网 adb 被系统拦截导致的「USB 能连、Wi‑Fi 连不上」；升级后首次使用请允许「本地网络」权限。
+- **手机 Wi‑Fi 取 IP / 连接兜底**：`wlan0` → `ip route get` 的 `src` → 全部 `ip -4 addr` 三级兜底；有线 `tcpip 5555` 失败后继续尝试 mDNS / 上次地址 / 局域网扫描；失败提示补充小米/红米「USB 调试（安全设置）」与本地网络授权指引。
+- **原装 Mac + OCLP 平台修正**：识别 Apple T1（USB `05AC:8600`），带 T1 的 OpenCore 机器仍按「白苹果 · Intel」处理，不再显示黑苹果专属「加载风扇驱动 / 写入 EFI 注入」；新增 `MacBookPro13,3 → MacBook Pro 15-inch, 2016` 机型识别。
+- **AMD Radeon Pro 460 适配**：Pro 450/455/460 识别为 AMDRadeonX4000 老款 Mac 驱动（OCLP 旧版 4.0.8 场景不再报「未识别型号，等待适配」或误报待重启）。
+- **左右双风扇命名**：解析 `F0ID` / `F1ID`，左右两把系统风扇显示「左侧风扇 / 右侧风扇」；只读说明改为「F*Tg 可写但缺少 F*Md 模式键」。
+- **诊断包**：`16-网络与驱动状态.txt` 新增手机互联只读现场（权限声明、adb 设备、mDNS 地址，序列号已脱敏）；全量单测 8 组 244 项通过。
+- **上一版 2.3.326**：Dell Inspiron 15-5568 只读档案、F0–F6 风扇采集、SMCSuperIO 只读芯片识别。
 
 ## 功能详解
 

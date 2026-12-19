@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.321-green)
+![version](https://img.shields.io/badge/version-2.3.328-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,13 +15,16 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.321
+## What's new in 2.3.328
 
-- **GPU matched by PCI ID**: new `PCIIDMatch` prioritizes `vendor-id / device-id`. On A2X desktops where NullMoth / A2X rewrites `model` to `Apple M2 Ultra`, `10DE:2504` now correctly shows as **NVIDIA GeForce RTX 3060** with NVIDIA vendor classification, so Driver Update no longer reports "no manageable GPU"; unknown `10DE` devices fall back to `NVIDIA GPU (10DE:xxxx)`, and AMD / Intel fall back with their PCI ID too.
-- **Real CPU name restored**: when A2X spoofs Apple M2, the app reads OpenCore NVRAM `revcpuname` to restore the actual CPU name (e.g. `13th Gen Intel(R) Core(TM) i7-13700K`); genuine Apple Silicon is unaffected.
-- **2.3.320**: M720q fan 5-mode fix (AlienwareFanEC 4.5 configuration handshake), no more false success on NCT writes, locked window size without white borders.
-- **2.3.319**: overview GPU name (AMD Radeon instead of a wrong NVIDIA GPU), single-fan machines show one fan, non-NVIDIA sensor card no longer false-alarms, M15 R6-only advanced features marked "Not applicable", three model-specific one-click diagnostics entries removed.
-- **2.3.318**: aligned GPU two-column table, symmetric "How to update" columns; redesigned Advanced gate page with blinking passcode caret.
+- **Force-update dialog redesign**: the title now reads "Update to the latest version", with a new "Choose how to update" pair of cards — **GitHub repository update** (GitHub cat icon, recommended, auto-downloads the DMG and verifies SHA-256) and **QQ group download** (QQ penguin icon, group 721157317, jumps straight to the official QQ group chat to download from group files); the footer now says "Complete the update before continuing".
+- **Phone Link Wi‑Fi local network permission fix**: `Info.plist` now declares `NSLocalNetworkUsageDescription` and `NSBonjourServices` (`_adb._tcp`, `_adb-tls-connect._tcp`, `_adb-tls-pairing._tcp`, `_http._tcp`), fixing macOS 15+ / 26 blocking mDNS and LAN adb so USB worked while Wi‑Fi failed; allow Local Network access on first use after upgrading.
+- **Phone Wi‑Fi IP / connection fallbacks**: phone IP lookup now falls back from `wlan0` to `ip route get` `src` and all `ip -4 addr` entries; when wired `tcpip 5555` fails, mDNS / last address / LAN scan are still tried; failure hints now mention Xiaomi/Redmi "USB debugging (Security settings)" and Local Network permission.
+- **Genuine Mac + OCLP platform fix**: Apple T1 (USB `05AC:8600`) is detected so OpenCore-equipped genuine Macs stay "White Mac · Intel" and no longer show Hackintosh-only "Load fan driver / Write EFI injection" entries; added `MacBookPro13,3 → MacBook Pro 15-inch, 2016` model identification.
+- **AMD Radeon Pro 460 support**: Pro 450/455/460 are recognized as legacy Mac AMDRadeonX4000 drivers (no more "Unknown model, awaiting adaptation" or false pending-reboot notice on OCLP 4.0.8 drivers).
+- **Left/right dual-fan naming**: `F0ID` / `F1ID` are decoded so the two system fans are labelled "Left fan / Right fan"; read-only wording now says `F*Tg` is writable but the `F*Md` mode key is missing.
+- **Diagnostics**: `16-网络与驱动状态.txt` adds a read-only Phone Link section (permission declarations, adb devices, mDNS endpoints; serials redacted); all 8 unit-test groups / 244 checks pass.
+- **Previous 2.3.326**: Dell Inspiron 15-5568 read-only profile, F0–F6 fan capture, SMCSuperIO chip identification.
 
 ## Feature guide
 
