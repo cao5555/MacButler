@@ -6,7 +6,7 @@ MacButler is a macOS system management tool for Hackintosh builds and genuine Ap
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.314-green)
+![version](https://img.shields.io/badge/version-2.3.316-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,12 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.314
+## What's new in 2.3.316
 
-Model adaptation and driver-logic fixes:
+- **Startup compatibility prompt**: on first launch of each version, a small dialog asks whether to adapt MacButler to your machine, with "Generate Diagnostics" and "Join feedback QQ group (721157317)" buttons; the "Don't show again in this version" checkbox is unchecked by default.
+- **Menu bar animated icons trimmed**: removed rabbit / turtle / fan / little devil; only "Alien breathing light" and "5GA" remain.
+- **2.3.315**: Advanced features require the passcode again every time the page is opened (get it from the QQ group via the top-right QQ icon).
 
-- **Driver Update page follows the machine's actual GPU roles**: no more hard-coded "NVIDIA 0/4 missing" or "iGPU WhateverXe 0/4 missing" on AMD machines. The NullMoth group only appears with an NVIDIA GPU, the WhateverXe group only with Intel iGPUs that need it, and AMD dGPUs only show the AMD native driver group; a natively driven Intel iGPU becomes a single info card ("native macOS driver · WhateverXe not needed") instead of an "not installed → not installed" comparison.
-- **Per-GPU driver source and upgrade path**: new pure-logic GPU driver plan; each GPU card shows an "Upgrade path" row; discrete-only machines (MUX switch / iGPU disabled) show only the dGPU logic and are labelled "discrete only (MUX)".
-- **AMD APU iGPU driver NootedRed**: AMD APUs (Ryzen Vega / 660M / 780M …) can now check updates (git.chefkiss.dev releases) and install into EFI/OC/Kexts with the config.plist Kernel → Add entry enabled from this page; backup before writing, write-through read-back verification, refuses when Lilu is missing, rolls back on failure. NootRX (RX 6700/6750) has no prebuilt release, so only status and project link are shown.
-- **Diagnostics export**: feedback summary adds "GPU driver plan" and NootedRed status; new CLI `macbutler amdextra status|check|install`.
-- **Advanced features access gate**: an experimental / restricted-access warning screen with four passcode boxes; enter `8888` to unlock (remembered on this Mac); the passcode is shown directly in the lock-screen hint.
 
 ## Feature guide
 

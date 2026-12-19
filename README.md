@@ -6,7 +6,7 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 目前我们正在逐步扩展对其他机型的适配。不同品牌、型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异较大，功能可用性会因机型和驱动环境而异；已适配的功能会明确显示真实状态，暂不支持的功能不会伪装成可用。欢迎其他机型用户反馈设备信息与测试结果，共同完善兼容性。
 
-![version](https://img.shields.io/badge/version-2.3.314-green)
+![version](https://img.shields.io/badge/version-2.3.316-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,12 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.314
+## 本版更新 · 2.3.316
 
-机型适配与驱动逻辑修复版：
+- **启动适配提醒弹窗**：每次打开软件在本版首次弹出「让 Mac管家 适配你的机型」小弹窗，提供「生成诊断包」与「加入反馈 QQ 群（群号 721157317）」两个按钮；底部「本版本不再出现」默认不勾选，勾选后当前版本不再弹出。
+- **状态栏动画图标精简**：去掉兔子跳动 / 乌龟爬动 / 风扇转动 / 小恶魔，只保留「外星人呼吸灯」与「5GA」。
+- **2.3.315**：高级功能每次进入都需重新输入验证码（点击右上角 QQ 图标进群获取）。
 
-- **驱动更新页按本机显卡角色显示**：不再固定列出「NVIDIA 0/4 缺失」「核显 WhateverXe 0/4 缺失」；只有 NVIDIA 卡才显示 NullMoth 组，只有需要 WhateverXe 的 Intel 核显才显示 WhateverXe 组，AMD 独显只显示 AMD 原生驱动组；原生 Intel 核显改为一行说明卡「由 macOS 原生驱动加速 · 无需 WhateverXe」，不再出现「未安装 → 未安装」。
-- **每张显卡的驱动来源与升级方式**：新增纯逻辑「显卡驱动方案」，显卡卡写明「升级方式」；独显直连（仅检测到一张独显）只按独显逻辑显示，标注「· 仅独显（独显直连）」。
-- **AMD 核显驱动 NootedRed 接入**：AMD APU 核显（Ryzen Vega / 660M / 780M 等）支持在本页检查更新（git.chefkiss.dev 发布源）、一键下载安装到 EFI/OC/Kexts 并启用 config.plist Kernel → Add；写入前备份并回读校验，缺 Lilu 拒绝写入，失败自动回滚；NootRX（RX 6700/6750）无预编译包，只显示状态与项目页。
-- **诊断包增强**：反馈摘要新增「显卡驱动方案」与 NootedRed 状态；新增 `macbutler amdextra status|check|install`。
-- **高级功能访问闸门**：进入高级功能前显示实验性/专属性/风险说明页，四个验证码方块输入 `8888` 后解锁并本机记住；验证码提示「点击右上角 QQ 图标进群获取」。
 
 ## 功能详解
 
