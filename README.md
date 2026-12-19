@@ -1,12 +1,12 @@
 # Mac管家（MacButler）
 
-[English](README.en.md) | 中文
+[English](README.en.md) | 简体中文
 
 Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac / Apple Silicon）设备的 macOS 系统管理工具。项目最初针对 Alienware（外星人）系列笔记本进行深度适配与实机验证，覆盖性能模式、风扇调速、键盘灯光、驱动管理、高级系统功能等场景。
 
 目前我们正在逐步扩展对其他机型的适配。不同品牌、型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异较大，功能可用性会因机型和驱动环境而异；已适配的功能会明确显示真实状态，暂不支持的功能不会伪装成可用。欢迎其他机型用户反馈设备信息与测试结果，共同完善兼容性。
 
-![version](https://img.shields.io/badge/version-2.3.310-green)
+![version](https://img.shields.io/badge/version-2.3.314-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,15 @@ Mac 管家（MacButler）是一款面向黑苹果与白苹果（Intel 原装 Mac
 
 > 左侧导航分为 **监控 / 调节 / 维护 / 系统** 四组，共 14 个功能页；不需要的功能可以在右上角解锁后一键隐藏。所有截图均来自真机浅色界面（1200×826）。
 
-## 本版更新 · 2.3.310
+## 本版更新 · 2.3.314
 
-白苹果兼容版（含 2.3.308 风扇通用通道、2.3.309 白苹果适配、2.3.310 公开资料核对）：
+机型适配与驱动逻辑修复版：
 
-- **平台自动判定**：启动时区分「黑苹果 / 白苹果 Intel / Apple Silicon」。白苹果自动跳过黑苹果专属入口（kext 装载、EFI 同步、Alienware EC 调速、AlienFX 灯光、驱动更新），能力矩阵里的黑苹果专属项统一标「不适用」。
-- **白苹果传感器与供电**：Apple Silicon 读 SMC `Tp*/Te*` 温度（15–120°C，丢弃 40.0 哨兵）与 `Tg*` GPU 温度、`PDTR/PSTR` 适配器输入与整机功耗；Intel 原装 Mac 沿用 `TC*` 与 AppleSmartBattery；概览页电池卡显示电压 / 电流 / 适配器额定。
-- **标准 SMC 风扇调速**：性能模式页在白苹果显示标准 SMC 风扇面板，按目标键实际类型（`fpe2` 大端 / `flt` 小端）写目标转速，模式键兼容 `F*Md`（M1–M4）与 `F*md`（M5）；M3/M4 Pro/Max 先写 `Ftst=1` 解锁模式键；回读校验失败或点「恢复自动」时写回模式键=0 并复位 `Ftst`。
-- **黑苹果风扇通用通道（2.3.308）**：风扇驱动改为启动时按通道自动识别（Nuvoton NCT / ThinkPad EC / Dell-Alienware EC），未识别通道只读，不再依赖机型白名单。
-- **公开资料核对（2.3.310）**：Apple 不公开 SMC 键位与风扇控制 API（官方只有 `ProcessInfo.thermalState`、`pmset -g thermlog`、`powermetrics`）；本版实现已与社区公开逆向资料（Asahi、macos-smc、go-smc、FreeBSD asmc、stats、iSMC 等）逐项核对，详细对照与边界见 `docs/更新说明-2.3.310.md`。
+- **驱动更新页按本机显卡角色显示**：不再固定列出「NVIDIA 0/4 缺失」「核显 WhateverXe 0/4 缺失」；只有 NVIDIA 卡才显示 NullMoth 组，只有需要 WhateverXe 的 Intel 核显才显示 WhateverXe 组，AMD 独显只显示 AMD 原生驱动组；原生 Intel 核显改为一行说明卡「由 macOS 原生驱动加速 · 无需 WhateverXe」，不再出现「未安装 → 未安装」。
+- **每张显卡的驱动来源与升级方式**：新增纯逻辑「显卡驱动方案」，显卡卡写明「升级方式」；独显直连（仅检测到一张独显）只按独显逻辑显示，标注「· 仅独显（独显直连）」。
+- **AMD 核显驱动 NootedRed 接入**：AMD APU 核显（Ryzen Vega / 660M / 780M 等）支持在本页检查更新（git.chefkiss.dev 发布源）、一键下载安装到 EFI/OC/Kexts 并启用 config.plist Kernel → Add；写入前备份并回读校验，缺 Lilu 拒绝写入，失败自动回滚；NootRX（RX 6700/6750）无预编译包，只显示状态与项目页。
+- **诊断包增强**：反馈摘要新增「显卡驱动方案」与 NootedRed 状态；新增 `macbutler amdextra status|check|install`。
+- **高级功能访问闸门**：进入高级功能前显示实验性/专属性/风险说明页，四个验证码方块输入 `8888` 后解锁并本机记住；验证码提示「点击右上角 QQ 图标进群获取」。
 
 ## 功能详解
 

@@ -1,12 +1,12 @@
 # Mac管家 (MacButler)
 
-English | [中文](README.md)
+English | [简体中文](README.md)
 
 MacButler is a macOS system management tool for Hackintosh builds and genuine Apple Macs (Intel Mac / Apple Silicon). It started with deep adaptation and real-hardware validation on Alienware laptops, covering performance modes, fan control, keyboard lighting, driver management and advanced system features.
 
 We are gradually extending support to more models. Hardware such as fans, keyboard backlight, sensors, Wi-Fi cards and GPUs varies by brand and model, so feature availability depends on the machine and driver environment; adapted features report their real status, and unsupported features are never disguised as available. Feedback with device details and test results from other models is welcome to help improve compatibility.
 
-![version](https://img.shields.io/badge/version-2.3.310-green)
+![version](https://img.shields.io/badge/version-2.3.314-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -15,15 +15,15 @@ We are gradually extending support to more models. Hardware such as fans, keyboa
 
 > The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
 
-## What's new in 2.3.310
+## What's new in 2.3.314
 
-Genuine-Mac compatibility release (includes 2.3.308 generic fan channel, 2.3.309 genuine-Mac support, 2.3.310 public-documentation verification):
+Model adaptation and driver-logic fixes:
 
-- **Automatic platform detection**: distinguishes Hackintosh / genuine Intel Mac / Apple Silicon at launch. Genuine Macs automatically skip Hackintosh-only entries (kext loading, EFI sync, Alienware EC fan control, AlienFX lighting, driver update), and Hackintosh-only capability items are marked "Not applicable".
-- **Sensors and power on genuine Macs**: Apple Silicon reads SMC `Tp*/Te*` CPU temperature (15–120°C, dropping the 40.0 sentinel) and `Tg*` GPU temperature, plus `PDTR/PSTR` adapter input and system power; genuine Intel Macs keep `TC*` and AppleSmartBattery; the battery card on Overview shows voltage / current / adapter rating.
-- **Standard SMC fan control**: on genuine Macs the Performance page shows a standard SMC fan panel that writes target RPM encoded by the key's actual type (`fpe2` big-endian / `flt` little-endian), supports both `F*Md` (M1–M4) and `F*md` (M5), writes `Ftst=1` first on M3/M4 Pro/Max to unlock the mode key, and restores mode=0 plus `Ftst=0` on read-back mismatch or "Restore automatic".
-- **Generic fan channels for Hackintosh (2.3.308)**: the fan driver now detects its channel at boot (Nuvoton NCT / ThinkPad EC / Dell-Alienware EC); unrecognized channels are read-only, with no model whitelist.
-- **Public documentation check (2.3.310)**: Apple does not publish SMC keys or a fan-control API (only `ProcessInfo.thermalState`, `pmset -g thermlog`, `powermetrics`); this release's implementation is checked item by item against community reverse-engineering sources (Asahi, macos-smc, go-smc, FreeBSD asmc, stats, iSMC). See `docs/更新说明-2.3.310.md` for the table and limits.
+- **Driver Update page follows the machine's actual GPU roles**: no more hard-coded "NVIDIA 0/4 missing" or "iGPU WhateverXe 0/4 missing" on AMD machines. The NullMoth group only appears with an NVIDIA GPU, the WhateverXe group only with Intel iGPUs that need it, and AMD dGPUs only show the AMD native driver group; a natively driven Intel iGPU becomes a single info card ("native macOS driver · WhateverXe not needed") instead of an "not installed → not installed" comparison.
+- **Per-GPU driver source and upgrade path**: new pure-logic GPU driver plan; each GPU card shows an "Upgrade path" row; discrete-only machines (MUX switch / iGPU disabled) show only the dGPU logic and are labelled "discrete only (MUX)".
+- **AMD APU iGPU driver NootedRed**: AMD APUs (Ryzen Vega / 660M / 780M …) can now check updates (git.chefkiss.dev releases) and install into EFI/OC/Kexts with the config.plist Kernel → Add entry enabled from this page; backup before writing, write-through read-back verification, refuses when Lilu is missing, rolls back on failure. NootRX (RX 6700/6750) has no prebuilt release, so only status and project link are shown.
+- **Diagnostics export**: feedback summary adds "GPU driver plan" and NootedRed status; new CLI `macbutler amdextra status|check|install`.
+- **Advanced features access gate**: an experimental / restricted-access warning screen with four passcode boxes; enter `8888` to unlock (remembered on this Mac); the passcode is shown directly in the lock-screen hint.
 
 ## Feature guide
 
