@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.334-green)
+![version](https://img.shields.io/badge/version-2.3.338-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.334**](https://github.com/yimaochem/MacButler/releases/download/v2.3.334/MacButler-2.3.334.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.334) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.338**](https://github.com/yimaochem/MacButler/releases/download/v2.3.338/MacButler-2.3.338.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.338) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -26,7 +26,7 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 不同品牌和型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异很大，功能可用性会随机型与驱动环境而变化。能用什么就显示什么：读数来自真实通道，暂不支持的项目会标明原因，不伪装、不填假数据。欢迎其他机型用户反馈设备信息与诊断包，一起完善适配。
 
-**14** 个功能页 · **14** 个机型档案 · **x86_64 + arm64** 通用二进制 · **318** 项单元测试通过
+**14** 个功能页 · **15** 个机型档案 · **x86_64 + arm64** 通用二进制 · **374** 项单元测试通过
 
 > **安装提示**：首次打开若被 Gatekeeper 拦截，右键 `Mac管家.app` →「打开」即可；安装包为开发者自签名、未公证。详细步骤见下方「安装与首次使用」。
 
@@ -60,13 +60,15 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.334
+## 本版更新 · 2.3.338
 
-- **T5810 五档风扇曲线**：戴尔 Precision T5810 标准 AppleSMC 恢复静音 / 冷静 / 均衡 / 性能 / 全速五档，四路真实风扇（F0/F2/F3/F4）全部参与，过滤 F1/F5 占位通道；修复固件自动时目标转速显示 0 的问题。
-- **T5810 机型识别**：新增戴尔 Precision Tower 5810 档案，诊断页不再显示「通用机型 / UNKNOWN」。
-- **监控数据新鲜度**：CPU 温度、GPU 各项指标、CPU 负载、内存占用统一超窗清理，采样中断显示「— / 采样中断」；历史曲线断点、录制 CSV 留空，录制摘要只统计有效样本。
-- **界面刷新优化**：显卡详情字段纳入刷新判断，趋势图当前频率/功耗使用新鲜度读数；过期清理只在过期瞬间通知一次，减少空闲重绘。
-- **仍包含 2.3.330 的全部改进**：标准 SMC 手动调速、占位通道过滤、一键诊断去卡顿等。
+- **一键诊断包适配增强**：新增 `machine.json` 结构化清单，补齐 23–31 号诊断章节——硬件详单、USB 设备、驱动一致性、ACPI/EC 拓扑、PCI 驱动绑定、内核异常、音频布局 ID、无线蓝牙、睡眠唤醒与电源；反馈摘要与适配建议统一汇总这些证据。
+- **机型档案工具链**：`doctor profile` 可从诊断包生成 schema=2 机型档案草案；新增 `doctor profile --merge`，默认预览，`--apply` 先备份再原子写入并回读校验，支持重复代码检测与 `--replace`。
+- **Dell Inspiron 15-5568 适配**：只读风扇通道不再伪装五档 / 自动调速，改为只读说明卡并在高温 0 rpm 时提示确认硬件；`BatteryInstalled=No` 显示「未检测到电池」而不是「读数中断」；Intel 核显显存 `inUseVidMemoryBytes=0` 时回退 GART 占用，显存总量从 IOAccelerator 读取。
+- **CLI 文案同步**：只读风扇通道 `fan telemetry` 明确标注「只读通道，未接管风扇」，不再输出伪档位与「与当前档位一致」。
+- **测试**：新增 `GPUVRAMPolicyTests` 7 项；全量 374 项单测通过。
+- **未改动**：控制面板与网络修复保持原样。
+- **仍包含 2.3.337 的全部改进**：白苹果默认隐藏驱动更新页、手机互联无线连接修复、顶栏 QQ 群与 GitHub 标志、MSI GE66 11UE 识别等。
 
 ## 功能详解
 
@@ -82,7 +84,7 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 - **CPU**：温度、负载、频率、功耗，带近时曲线与最高 / 最低、热压力判断。
 - **显卡**：GPU 占用率、温度、核心 / 显存频率、显存与功耗。
 - **风扇 / 电池 / 磁盘**：CPU / GPU 双路转速；电量、电源状态、健康度与循环次数；已用 / 总量与可用空间。
-- **系统负载**：16 线程内核计数器柱状图、负载均值、内存占用。
+- **系统负载**：16 逻辑核心内核计数器柱状图、负载均值、内存占用。
 - 左下角显示 SMC 连接状态与可用能力数（如「AppleSMC 已连接 · 36/36 项能力可用」）；顶栏胶囊给出整条采样链结论（采样正常 / 启动中 / 部分中断 / 不可用）。
 
 > 硬件数据来自 SMC、IOReport、NVMe、IOKit 等公开通道；驱动通道不可用时显示「不可用 / 无读数」并写明原因，不用假 0% 填充。

@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.334-green)
+![version](https://img.shields.io/badge/version-2.3.338-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.334**](https://github.com/yimaochem/MacButler/releases/download/v2.3.334/MacButler-2.3.334.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.334) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.338**](https://github.com/yimaochem/MacButler/releases/download/v2.3.338/MacButler-2.3.338.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.338) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -26,7 +26,7 @@ MacButler brings system monitoring, fan and performance control, AlienFX lightin
 
 Hardware varies widely across brands and models — fans, keyboard backlights, sensors, Wi-Fi cards, GPUs. Feature availability follows the machine and its driver stack: readings come from real channels, and unsupported items say why instead of pretending to work or filling in fake values. Feedback with device details and diagnostic bundles is welcome to help extend compatibility.
 
-**14** feature pages · **14** model profiles · **x86_64 + arm64** universal binary · **318** unit checks passing
+**14** feature pages · **15** model profiles · **x86_64 + arm64** universal binary · **374** unit checks passing
 
 > **Install tip**: if Gatekeeper blocks the first launch, right-click `Mac管家.app` → Open. The build is developer self-signed and not notarized. Full steps are in "Installation & first run" below.
 
@@ -60,13 +60,15 @@ Hardware varies widely across brands and models — fans, keyboard backlights, s
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.334
+## What's new in 2.3.338
 
-- **Five-tier fan curves for T5810**: standard AppleSMC on Dell Precision T5810 regains Quiet / Cool / Balanced / Performance / Full Speed tiers, with all four real fans (F0 / F2 / F3 / F4) participating and placeholder channels F1 / F5 filtered out; fixed the target RPM showing 0 in firmware auto mode.
-- **T5810 model detection**: added a Dell Precision Tower 5810 profile, so diagnostics no longer show "generic model / UNKNOWN".
-- **Metric freshness**: CPU temperature, GPU metrics, CPU load and memory usage are cleared after their freshness window; interrupted sampling shows "— / sampling interrupted"; history curves break, recording CSV cells stay blank, and recording averages use valid samples only.
-- **Faster UI refresh**: GPU detail fields now participate in the redraw signature, and the trend chart's current frequency/power use fresh readings; expired metrics notify the UI only once to avoid idle redraws.
-- **Includes all 2.3.330 improvements**: standard SMC manual control, placeholder channel filtering and non-blocking one-click diagnosis.
+- **Smarter diagnostics bundle**: a new structured `machine.json` manifest plus diagnostic sections 23–31 — hardware details, USB devices, driver consistency, ACPI/EC topology, PCI driver binding, kernel log summary, audio layout IDs, Wi-Fi/Bluetooth adaptation, and sleep/wake power; the feedback summary and adaptation advice aggregate all of it.
+- **Model profile tooling**: `doctor profile` generates a schema=2 profile draft from a diagnostics bundle; the new `doctor profile --merge` defaults to a dry run, while `--apply` backs up first, writes atomically, and verifies the result by reading it back, with duplicate-code protection and `--replace`.
+- **Dell Inspiron 15-5568 adaptation**: read-only fan channels no longer pretend to offer five modes or automatic control — they show a read-only card and warn when CPU is hot with 0 rpm; `BatteryInstalled=No` now reports "No battery detected" instead of "reading interrupted"; Intel iGPU VRAM falls back to GART usage when `inUseVidMemoryBytes=0`, and total VRAM is read from IOAccelerator.
+- **CLI wording synced**: read-only `fan telemetry` clearly states "read-only channel, fan not controlled" and no longer reports a fake mode or "matches current mode".
+- **Tests**: 7 new `GPUVRAMPolicyTests` checks; all 374 unit checks pass.
+- **Unchanged**: Control Panel and Network Repair are untouched.
+- **Includes all 2.3.337 improvements**: Driver Update hidden by default on genuine Macs, Phone Link wireless fixes, QQ group / GitHub top-bar icons, MSI GE66 11UE detection, etc.
 
 ## Feature guide
 
