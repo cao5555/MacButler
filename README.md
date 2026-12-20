@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.330-green)
+![version](https://img.shields.io/badge/version-2.3.334-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.330**](https://github.com/yimaochem/MacButler/releases/download/v2.3.330/MacButler-2.3.330.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.330) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.334**](https://github.com/yimaochem/MacButler/releases/download/v2.3.334/MacButler-2.3.334.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.334) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -26,7 +26,7 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 不同品牌和型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异很大，功能可用性会随机型与驱动环境而变化。能用什么就显示什么：读数来自真实通道，暂不支持的项目会标明原因，不伪装、不填假数据。欢迎其他机型用户反馈设备信息与诊断包，一起完善适配。
 
-**14** 个功能页 · **13** 个机型档案 · **x86_64 + arm64** 通用二进制 · **288** 项单元测试通过
+**14** 个功能页 · **14** 个机型档案 · **x86_64 + arm64** 通用二进制 · **318** 项单元测试通过
 
 > **安装提示**：首次打开若被 Gatekeeper 拦截，右键 `Mac管家.app` →「打开」即可；安装包为开发者自签名、未公证。详细步骤见下方「安装与首次使用」。
 
@@ -60,13 +60,13 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.330
+## 本版更新 · 2.3.334
 
-- **标准 AppleSMC 风扇手动调速**：戴尔 T5810（Xeon E5-2698 v3 / X99）反馈适配。`F*Md / F*Tg` 可写的黑苹果不再被当成只读，性能模式页按风扇显示手动目标转速面板，可分别调节或交还自动。
-- **只显示真实风扇通道**：过滤全 0 占位通道；第二路优先选择在转且名称含 GPU 的通道，风扇上限按实际通道读取，修复 `CPU Fan` 重复与「上限未知」。
-- **不再误装 AlienwareFanEC**：标准 AppleSMC 可写机型自动跳过 EC 专用驱动，消除旧 `_cpu_number` 绑定报错与「驱动未安装」提示。
-- **一键诊断去卡顿**：能力探测与数据来源枚举移到后台队列并合并重复请求，打开页面先显示骨架，不再阻塞主线程。
-- **上一版 2.3.329**：新增 8 个 Alienware 官方机型档案与内建屏尺寸指纹消歧。
+- **T5810 五档风扇曲线**：戴尔 Precision T5810 标准 AppleSMC 恢复静音 / 冷静 / 均衡 / 性能 / 全速五档，四路真实风扇（F0/F2/F3/F4）全部参与，过滤 F1/F5 占位通道；修复固件自动时目标转速显示 0 的问题。
+- **T5810 机型识别**：新增戴尔 Precision Tower 5810 档案，诊断页不再显示「通用机型 / UNKNOWN」。
+- **监控数据新鲜度**：CPU 温度、GPU 各项指标、CPU 负载、内存占用统一超窗清理，采样中断显示「— / 采样中断」；历史曲线断点、录制 CSV 留空，录制摘要只统计有效样本。
+- **界面刷新优化**：显卡详情字段纳入刷新判断，趋势图当前频率/功耗使用新鲜度读数；过期清理只在过期瞬间通知一次，减少空闲重绘。
+- **仍包含 2.3.330 的全部改进**：标准 SMC 手动调速、占位通道过滤、一键诊断去卡顿等。
 
 ## 功能详解
 
