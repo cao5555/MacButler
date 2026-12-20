@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.329-green)
+![version](https://img.shields.io/badge/version-2.3.330-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.329**](https://github.com/yimaochem/MacButler/releases/download/v2.3.329/MacButler-2.3.329.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.329) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.330**](https://github.com/yimaochem/MacButler/releases/download/v2.3.330/MacButler-2.3.330.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.330) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -26,7 +26,7 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 不同品牌和型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异很大，功能可用性会随机型与驱动环境而变化。能用什么就显示什么：读数来自真实通道，暂不支持的项目会标明原因，不伪装、不填假数据。欢迎其他机型用户反馈设备信息与诊断包，一起完善适配。
 
-**14** 个功能页 · **12** 个机型档案 · **x86_64 + arm64** 通用二进制 · **263** 项单元测试通过
+**14** 个功能页 · **13** 个机型档案 · **x86_64 + arm64** 通用二进制 · **288** 项单元测试通过
 
 > **安装提示**：首次打开若被 Gatekeeper 拦截，右键 `Mac管家.app` →「打开」即可；安装包为开发者自签名、未公证。详细步骤见下方「安装与首次使用」。
 
@@ -60,13 +60,13 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.329
+## 本版更新 · 2.3.330
 
-- **机型档案扩到 12 个**：新增 Alienware M15 R5、M17 R4、M17 R5、M16 R1、M18 R1、X17 R1、X17 R2、Area-51m 共 8 个官方档案，CPU / GPU / 风扇数量均按 Dell 官方规格页与服务手册收录。
-- **内建屏尺寸消歧**：采集内建屏物理对角尺寸，作为机型指纹的辅助加分项，用来区分 16/18 英寸与 15.6/17.3 英寸的同平台机型；最高分并列时直接落到未识别安全只读，不再按目录顺序误认。
-- **新机型保守只读**：官方资料只确认规格与风扇数量，尚未实机验证的机型，其风扇转速、风扇调速与灯控通道暂显示不可用，等待对应机型的诊断反馈包后再放开。
-- **暂不收录重叠机型**：X15 R1 / X15 R2 / M15 R7 / X16 R1 因现有指纹无法区分而暂不收录，避免误判。
-- **上一版 2.3.328**：强制更新弹窗改版（GitHub 仓库更新 + QQ 群内下载双渠道）；全量单测现为 9 组 263 项通过。
+- **标准 AppleSMC 风扇手动调速**：戴尔 T5810（Xeon E5-2698 v3 / X99）反馈适配。`F*Md / F*Tg` 可写的黑苹果不再被当成只读，性能模式页按风扇显示手动目标转速面板，可分别调节或交还自动。
+- **只显示真实风扇通道**：过滤全 0 占位通道；第二路优先选择在转且名称含 GPU 的通道，风扇上限按实际通道读取，修复 `CPU Fan` 重复与「上限未知」。
+- **不再误装 AlienwareFanEC**：标准 AppleSMC 可写机型自动跳过 EC 专用驱动，消除旧 `_cpu_number` 绑定报错与「驱动未安装」提示。
+- **一键诊断去卡顿**：能力探测与数据来源枚举移到后台队列并合并重复请求，打开页面先显示骨架，不再阻塞主线程。
+- **上一版 2.3.329**：新增 8 个 Alienware 官方机型档案与内建屏尺寸指纹消歧。
 
 ## 功能详解
 

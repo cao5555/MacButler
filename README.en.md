@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.329-green)
+![version](https://img.shields.io/badge/version-2.3.330-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.329**](https://github.com/yimaochem/MacButler/releases/download/v2.3.329/MacButler-2.3.329.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.329) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.330**](https://github.com/yimaochem/MacButler/releases/download/v2.3.330/MacButler-2.3.330.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.330) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -26,7 +26,7 @@ MacButler brings system monitoring, fan and performance control, AlienFX lightin
 
 Hardware varies widely across brands and models — fans, keyboard backlights, sensors, Wi-Fi cards, GPUs. Feature availability follows the machine and its driver stack: readings come from real channels, and unsupported items say why instead of pretending to work or filling in fake values. Feedback with device details and diagnostic bundles is welcome to help extend compatibility.
 
-**14** feature pages · **12** model profiles · **x86_64 + arm64** universal binary · **263** unit checks passing
+**14** feature pages · **13** model profiles · **x86_64 + arm64** universal binary · **288** unit checks passing
 
 > **Install tip**: if Gatekeeper blocks the first launch, right-click `Mac管家.app` → Open. The build is developer self-signed and not notarized. Full steps are in "Installation & first run" below.
 
@@ -60,13 +60,13 @@ Hardware varies widely across brands and models — fans, keyboard backlights, s
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.329
+## What's new in 2.3.330
 
-- **Model library expanded to 12 profiles**: added 8 official Alienware profiles — M15 R5, M17 R4, M17 R5, M16 R1, M18 R1, X17 R1, X17 R2 and Area-51m — with CPU, GPU and fan counts based on Dell official specifications and service manuals.
-- **Built-in display size disambiguation**: physical display diagonal is now collected as an auxiliary fingerprint signal to distinguish 16/18-inch and 15.6/17.3-inch models sharing the same CPU/GPU; tied top scores now fall back to unknown read-only instead of picking the first catalog entry.
-- **Conservative read-only for new models**: official documents confirm hardware specifications and fan counts only; fan RPM, fan control and lighting channels are shown as unavailable until verified by real diagnostic feedback packs.
-- **Overlapping models intentionally omitted**: X15 R1 / X15 R2 / M15 R7 / X16 R1 are not added yet because current fingerprints cannot distinguish them reliably.
-- **Previous 2.3.328**: force-update dialog redesign (GitHub repository update + QQ group download); the full test suite now has 9 groups / 263 checks passing.
+- **Manual fan control on standard AppleSMC**: adapted from Dell T5810 (Xeon E5-2698 v3 / X99) feedback. Hackintosh systems with writable `F*Md / F*Tg` are no longer treated as read-only; the Performance page exposes a per-fan target RPM panel with individual control or handing back to auto.
+- **Only real fan channels are shown**: zero-filled placeholder channels are filtered out; the second channel prefers a spinning GPU-named fan, and RPM limits are read from the actual channel, fixing duplicate `CPU Fan` labels and "limit unknown".
+- **No more unintended AlienwareFanEC installation**: machines with writable standard AppleSMC skip the EC-only driver, removing the old `_cpu_number` binding error and "driver not installed" prompt.
+- **Faster one-click diagnosis**: capability probing and data-source enumeration moved to a background queue with request coalescing; the page shows a skeleton first instead of blocking the main thread.
+- **Previous 2.3.329**: added 8 official Alienware model profiles and built-in display size disambiguation.
 
 ## Feature guide
 
