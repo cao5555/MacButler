@@ -41,22 +41,24 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 ## Feature overview
 
-| Group | Feature | What it does |
-|---|---|---|
-| **Monitor** | **System Overview**<br>**Real-time Monitor**<br>**One-click Diagnosis** | One-screen view of the model, CPU / GPU, fans, battery, disk and sampling-chain status.<br>15-minute temperature curves, live network throughput and process ranking; sampling stops after leaving the page.<br>Read-only check of system, tuning and driver channels, with reasons when a channel is unavailable. |
-| **Tune** | **Performance Modes**<br>**Lighting Control**<br>**Control Panel**<br>**Network Repair** | Five thermal modes, smart automatic shifting, and manual / max fan control.<br>AlienFX zones for laptop, keyboard and mouse, brightness, mouse bindings and DPI.<br>Configure the menu-bar item, displayed metrics, ordering and live preview.<br>Cloudflare bandwidth test, read-only network diagnosis and item-by-item reversible fixes. |
-| **Maintain** | **Cleanup**<br>**App Management**<br>**Driver Updates**<br>**Backup Center** | Scan system / browser / developer caches and logs, and release file cache.<br>Browse apps by size, reveal or uninstall them, and check available updates.<br>Check and update NullMoth / WhateverXe, and inspect AMD drivers plus NootedRed / NootRX state.<br>Read-only OC-ESP EFI backup, plus folder / APFS container imaging. |
-| **System** | **Phone Connection**<br>**Advanced Features**<br>**Settings** | Wired or wireless mirroring and control, desktop mode, screenshots and clipboard.<br>Display, boot, performance and input fixes with current state and rollback guidance.<br>Launch at login, sampling interval, alert thresholds, sidebar customization and diagnostics export. |
+<table>
+<tr><th width="100">Group</th><th width="200">Feature</th><th width="560">What it does</th></tr>
+<tr><td width="100"><b>Monitor</b></td><td width="200"><b>System Overview</b><br><b>Real-time Monitor</b><br><b>One-click Diagnosis</b></td><td width="560">One-screen view of the model, CPU / GPU, fans, battery, disk and sampling-chain status.<br>15-minute temperature curves, live network throughput and process ranking; sampling stops after leaving the page.<br>Read-only check of system, tuning and driver channels, with reasons when a channel is unavailable.</td></tr>
+<tr><td width="100"><b>Tune</b></td><td width="200"><b>Performance Modes</b><br><b>Lighting Control</b><br><b>Control Panel</b><br><b>Network Repair</b></td><td width="560">Five thermal modes, smart automatic shifting, and manual / max fan control.<br>AlienFX zones for laptop, keyboard and mouse, brightness, mouse bindings and DPI.<br>Configure the menu-bar item, displayed metrics, ordering and live preview.<br>Cloudflare bandwidth test, read-only network diagnosis and item-by-item reversible fixes.</td></tr>
+<tr><td width="100"><b>Maintain</b></td><td width="200"><b>Cleanup</b><br><b>App Management</b><br><b>Driver Updates</b><br><b>Backup Center</b></td><td width="560">Scan system / browser / developer caches and logs, and release file cache.<br>Browse apps by size, reveal or uninstall them, and check available updates.<br>Check and update NullMoth / WhateverXe, and inspect AMD drivers plus NootedRed / NootRX state.<br>Read-only OC-ESP EFI backup, plus folder / APFS container imaging.</td></tr>
+<tr><td width="100"><b>System</b></td><td width="200"><b>Phone Connection</b><br><b>Advanced Features</b><br><b>Settings</b></td><td width="560">Wired or wireless mirroring and control, desktop mode, screenshots and clipboard.<br>Display, boot, performance and input fixes with current state and rollback guidance.<br>Launch at login, sampling interval, alert thresholds, sidebar customization and diagnostics export.</td></tr>
+</table>
 
 ## Compatibility at a glance
 
-| Platform / model | Availability | Notes |
-|---|---|---|
-| **Intel Hackintosh** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; validated Alienware models also expose the hackintosh-only features. |
-| **Genuine Intel Mac** | General features + native SMC fans | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; native SMC Macs expose five modes and per-fan manual control (`FS!` / `F*Tg`); more real-hardware reports are welcome. |
-| **Apple Silicon** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; CPU frequency is not shown. |
-| **Alienware series** | General + exclusive | General features are available, plus AlienFX lighting, EC fan curves, discrete-GPU private telemetry and driver updates; baseline model: Alienware m15 R6 (i7-11800H + RTX 30 series). |
-| **Other models** | Progressive adaptation | Fan channels are auto-detected (native AppleSMC / NCT6686D / ThinkPad EC / Dell SMM / Dell-Alienware EC / Lenovo Legion EC / Honor EC / ASUS WMI); adapted models expose five modes or per-fan manual control, while unknown models stay in safe read-only mode and never show invented values. |
+<table>
+<tr><th width="170">Platform / model</th><th width="200">Availability</th><th width="490">Notes</th></tr>
+<tr><td width="170"><b>Intel Hackintosh</b></td><td width="200">General features</td><td width="490">CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; validated Alienware models also expose the hackintosh-only features.</td></tr>
+<tr><td width="170"><b>Genuine Intel Mac</b></td><td width="200">General features + native SMC fans</td><td width="490">CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; native SMC Macs expose five modes and per-fan manual control (<code>FS!</code> / <code>F*Tg</code>); more real-hardware reports are welcome.</td></tr>
+<tr><td width="170"><b>Apple Silicon</b></td><td width="200">General features</td><td width="490">CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; CPU frequency is not shown.</td></tr>
+<tr><td width="170"><b>Alienware series</b></td><td width="200">General + exclusive</td><td width="490">General features are available, plus AlienFX lighting, EC fan curves, discrete-GPU private telemetry and driver updates; baseline model: Alienware m15 R6 (i7-11800H + RTX 30 series).</td></tr>
+<tr><td width="170"><b>Other models</b></td><td width="200">Progressive adaptation</td><td width="490">Fan channels are auto-detected (native AppleSMC / NCT6686D / ThinkPad EC / Dell SMM / Dell-Alienware EC / Lenovo Legion EC / Honor EC / ASUS WMI); adapted models expose five modes or per-fan manual control, while unknown models stay in safe read-only mode and never show invented values.</td></tr>
+</table>
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
