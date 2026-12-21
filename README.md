@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.364-green)
+![version](https://img.shields.io/badge/version-2.3.369-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.364**](https://github.com/yimaochem/MacButler/releases/download/v2.3.364/MacButler-2.3.364.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.364) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.369**](https://github.com/yimaochem/MacButler/releases/download/v2.3.369/MacButler-2.3.369.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.369) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,21 +62,13 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.368
+## 本版更新 · 2.3.369
 
-- **功耗命名回退**：概览 CPU 卡改回「功耗曲线」，实时监控副标题改为「CPU 整颗功耗 · 来源」，界面不再出现「封装功耗」术语。
-- **传感器驱动 5.9**：新增 Intel MSR 数字温度计（SMC 无温度键时兜底）；联想的 Legion 曲线放宽校验并在手动前解锁控制器锁；新增荣耀 HWMI（ACPI WMI）只读双风扇转速。
-- **新增机型档案**：联想拯救者 Y7000P 2022（修复被误判为 Alienware X17 R2）、MacBook Air (M1, 2020)（原装 Mac 直接采信 hw.model）；修复 Apple Silicon 电池健康度把百分比当 mAh 算成 2% 的问题（实测口径 85%）。
-- **界面**：概览顶部内存胶囊格式改为「DDR 代数 + 容量」（如 `DDR4 32G`）；状态栏胶囊默认单行，宽度不足时先隐 macOS 版本、再隐内存容量，最后才折行；一键诊断包按「型号诊断包-时间」保存到桌面，未识别机型先弹窗填型号。
-- **其他**：华擎 X99 Taichi 档案 + NCT6791D SuperIO 五路风扇；系统负载 44 线程编号不再重叠；侧栏分组计数改为形状；整页文案与交互细节修正（详见 CHANGELOG）。
-- **华擎 X99 Taichi（Xeon E5-2696 v4 + AMD Radeon VII）**：新增机型档案（按 Radeon VII + Xeon 2696 + 27 英寸级桌面屏指纹锁定）；kext 5.8 新增 **Nuvoton NCT6791D** SuperIO 风扇后端（5 路 RPM / 5 路 PWM 手动，写前备份、回读校验、失败整批还原、租约超时回自动），并新增 **Intel MSR** 遥测直读 CPU 实时频率（APERF/MPERF）与封装功耗（RAPL），不再依赖 powermetrics；显卡驱动恒报 0 的温度 / 功耗改为「不可用」，不再显示 0°C / 0.0 W。NCT6791D 寄存器与 MSR 路径依据 Linux nct6775 / Intel SDM 实现，尚未在 E5 实机验证。
-- **华硕天选 6 Pro 酷睿版（FX608JM，i7-14650HX + RTX 5060）**：新增机型档案与 **ASUS WMI** 风扇后端（kext 5.7）——经 ATKD 的 `WMxx` 方法读取 CPU / GPU 双风扇转速（×100 rpm），并下发双路 8 点曲线；五档与逐路手动沿用现有界面，切回自动 / 租约超时 / 卸载时恢复原性能模式，写入失败立即交还并停写。诊断包新增 `FanAsusProbe / FanAsusRegs / FanAsusCtl` 探针。协议依据 G-Helper / AsusSMC 公开实现，尚未在 FX608JM 实机验证。
-- **荣耀 MagicBook 14 Pro 2023**：kext 新增 **HonorEC** 后端（ITE IT5570 扩展 EC RAM 读取转速，自动探测五档 / 手动两套协议，写前备份、回读校验、切回自动还原）；机型档案同步改为可读可调（未实机验证）。
-- **原装 Intel Mac 风扇调速修复**：修正免密规则脚本里 `visudo` 路径（`/usr/bin/visudo` → `/usr/sbin/visudo`），解决点击应用报「未获得管理员授权」；单风扇手动、交还自动与五档不再被规则安装结果拦死，首次操作弹一次管理员授权即可完成。
-- **传感器驱动更新提示**：概览横幅与启动弹窗新增「忽略更新」（只忽略当前内置版本，App 升级后自动恢复）；点「更新」直接进入驱动更新页并定位到传感器驱动卡片。
-- **实时监控**：内存占用卡不再弹悬停浮层，内存规格以「DDR 代数 + 容量」显示在系统概览顶部胶囊，如「DDR4 32G」；概览机型状态栏默认单行，宽度不足时按「先 macOS 版本、再内存容量」隐藏，最后才折行；顶栏右上角按钮改为「复制当前页面截图到剪贴板」。
-- **适配与隔离**：新增机型只扩展对应机型配置，已上线机型的风扇参数与曲线由 `model_fan_snapshot.json` 快照单测锁定；诊断包持续输出各通道探针（`33-风扇适配.json`、`fan.kextDebug`）。
-- **验证**：全量单元测试通过；kext 5.7 合并构建签名通过；release 构建与 DMG 完整性校验通过。HonorEC、ASUS WMI 与白苹果授权修复待对应实机复测。
+- **MacBook Air M1 收口（参考 2016 白苹果修法）**：原装 Mac 直接采信原装 `hw.model` 命中机库档案（+130 高置信度），诊断摘要与 `machine.json` 不再走指纹推断 / 显示 UNKNOWN；来源与依据如实写「原装 Mac hw.model 直报」。
+- **电池健康度**：`BatteryCapacityRules` 把 `AppleSmartBattery` 满充 / 设计容量统一归一到 mAh（顶层 `MaxCapacity` 为百分比时改用 `AppleRawMaxCapacity` / `FccComp1/2`，电量优先 `StateOfCharge`）；诊断包实测 3725/4382 → **85%**（原 2%）。
+- **无风扇机型口径**：白苹果档案 `fanCount = 0` 统一标「不适用（无风扇 · 被动散热）」——概览风扇卡、性能模式页、能力矩阵、doctor / status / sensors 与诊断包 `machine.json` 不再显示「不可用 / 未发现风扇通道」。
+- **档案对齐实测**：`MacBookAir10,1` 的 `gpuHints` 改为 `Apple GPU / Apple M1`、`batteryWh` 60–75Wh、温度键说明按实测 38 个 `Tp*/Te*/Tg*` 修正。
+- **验证**：全量单测、字阶 / 字体 / 资源检查、双架构 release 构建与 DMG 校验通过；模拟白苹果 M1 路径回归 CLI / 诊断包 / 概览快照。M1 真机电池与温度实时读数待复测，Apple Silicon 频率 / 功耗曲线本次未改。
 
 ## 功能详解
 

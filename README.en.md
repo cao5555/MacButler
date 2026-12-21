@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.368-green)
+![version](https://img.shields.io/badge/version-2.3.369-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.368**](https://github.com/yimaochem/MacButler/releases/download/v2.3.368/MacButler-2.3.368.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.368) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.369**](https://github.com/yimaochem/MacButler/releases/download/v2.3.369/MacButler-2.3.369.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.369) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,21 +62,13 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.368
+## What's new in 2.3.369
 
-- **Power wording reverted**: the overview CPU card is back to "Power curve" (功耗曲线) and the Monitor subtitle is now "Total CPU package power · source" — the technical term "封装功耗" no longer appears in the UI.
-- **Sensor driver 5.9**: Intel MSR digital temperature (IA32_THERM_STATUS) as a fallback when SMC exposes no temperature keys; Lenovo Legion curve validation relaxed (aligned with LenovoLegionLinux) and the EC fan-controller lock (0xC4AB) is released during manual control and restored on auto; new HONOR HWMI ACPI (WMI) channel for read-only dual-fan RPM.
-- **New model profiles**: Lenovo Legion Y7000P 2022 (fixes mis-detection as Alienware X17 R2) and MacBook Air (M1, 2020) — genuine Macs now trust `hw.model` directly instead of fingerprint inference; Apple Silicon battery health fixed (top-level MaxCapacity is a percentage; now uses AppleRawMaxCapacity / DesignCapacity, 85% instead of 2%).
-- **UI**: overview memory chip simplified to "DDR generation + capacity" (e.g. `DDR4 32G`); model-status chips stay on one line and drop the macOS version first, then memory capacity, wrapping only when still too wide; one-click diagnostic bundle is saved to Desktop as "<model>诊断包-<time>.zip" (unknown models prompt for a model name first).
-- **Also**: ASRock X99 Taichi profile + NCT6791D SuperIO five-channel fan control; 44-thread CPU load numbering overlap fixed; sidebar group counts now use shapes; full-page copy and interaction polish (see CHANGELOG).
-
-- **ASUS TUF Gaming F16 / Tianxuan 6 Pro (FX608JM, i7-14650HX + RTX 5060)**: new model profile and **ASUS WMI** fan backend (kext 5.7) — reads CPU / GPU fan speeds (×100 rpm) through the ATKD `WMxx` methods and writes dual 8-point curves; five modes and per-fan manual control reuse the existing UI, restoring the original performance mode on auto / lease expiry / unload and releasing immediately if a write fails. Diagnostics add `FanAsusProbe / FanAsusRegs / FanAsusCtl`. Protocol follows the public G-Helper / AsusSMC implementations and is not yet verified on the FX608JM itself.
-- **HONOR MagicBook 14 Pro 2023**: new **HonorEC** backend in the kext (ITE IT5570 extended EC RAM RPM, auto-detects two five-mode / manual protocols, backs up before writing, verifies by read-back and restores on auto); the profile is now marked readable and controllable (not yet verified on hardware).
-- **Genuine Intel Mac fan control fix**: fixed the `visudo` path in the passwordless-rule installer (`/usr/bin/visudo` → `/usr/sbin/visudo`), which caused the "administrator authorization not granted" error; manual, auto and five-mode actions are no longer blocked by rule-install results and only need one admin prompt on first use.
-- **Sensor driver update prompts**: the overview banner and launch dialog gain "Ignore update" (ignores only the current bundled version until the app upgrades); clicking "Update" opens Driver Updates and scrolls straight to the sensor driver card.
-- **Real-time Monitor**: the memory card keeps its size and reveals a "Memory specs" hover popover (DDR generation, rated speed, running speed, dual-channel; shows "Unavailable" rather than 0), with the z-order fix so it stays on top; the top-right button is now "Copy current-page screenshot to clipboard".
-- **Adaptation & isolation**: new models only extend their own profile, while shipped models' fan parameters and curves are locked by the `model_fan_snapshot.json` fixture test; diagnostics keep adding per-channel probes (`33-风扇适配.json`, `fan.kextDebug`).
-- **Verification**: full unit test suite passes; kext 5.7 builds and signs; release build and DMG integrity verified. HonorEC, ASUS WMI and the genuine-Mac authorization fix still need real-hardware confirmation.
+- **MacBook Air M1 finalized (following the fixed MacBook Pro 15-inch, 2016 path)**: genuine Macs now trust the original `hw.model` to match a catalog profile directly (+130 high confidence) instead of fingerprint inference; diagnostic summary and `machine.json` report "Genuine Mac hw.model direct match" as both source and evidence, and unknown genuine models stay UNKNOWN with an explicit reason.
+- **Battery health**: new `BatteryCapacityRules` normalizes AppleSmartBattery max / design capacity to mAh (when the top-level `MaxCapacity` is a percentage, it falls back to `AppleRawMaxCapacity` → `BatteryData.FullChargeCapacity / FccComp1 / FccComp2`; charge prefers `StateOfCharge`, `CurrentCapacity` ≤ 100 is treated as a percentage). On the user's diagnostic bundle 3725/4382 now yields **85%** instead of 2%.
+- **Fanless Macs**: new `WhiteMacFanPolicy` — genuine Macs whose catalog profile has `fanCount == 0` consistently show "Not applicable (fanless · passive cooling)" in the overview fan card, Performance Mode page, capability matrix, doctor / status / sensors, and the diagnostic bundle (`00` summary, `machine.json`, fan adaptation checklist); no more "Unavailable" or "no writable fan channel".
+- **Profile aligned with measurements**: `MacBookAir10,1` `gpuHints` updated to `Apple GPU / Apple M1`, `batteryWh` to 60–75Wh, and the temperature-key note corrected to the measured 38 `Tp*/Te*/Tg*` keys.
+- **Verification**: full unit test suite, typography / font / resource checks, universal release build and DMG verification passed; the genuine-Mac M1 path was regression-tested via CLI, diagnostic bundle and overview snapshot with simulated platform/model hooks. Live battery and temperature readings on actual M1 hardware still need confirmation; Apple Silicon frequency / power curves are unchanged in this release.
 
 ## Feature guide
 

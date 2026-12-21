@@ -1,3 +1,11 @@
+## 2.3.369（2026-12-22）
+
+- 按已修好的 MacBook Pro 15-inch, 2016（MacBookPro13,3）白苹果路径收口 MacBook Air M1（MacBookAir10,1）：原装 Mac 直接采信原装 hw.model 命中机库档案（+130 高置信度），不再走硬件指纹推断；未收录白苹果保持 UNKNOWN 并注明原因；ModelDetection 来源 / 依据如实写「原装 Mac hw.model 直报」，诊断 21 号文件 SMBIOS 对白苹果标「可信」。
+- 新增 BatteryCapacityRules：AppleSmartBattery 满充 / 设计容量统一归一到 mAh（MaxCapacity ≤100 且 DesignCapacity >100 时改用 AppleRawMaxCapacity → BatteryData.FullChargeCapacity / FccComp1 / FccComp2；电量优先 StateOfCharge，CurrentCapacity ≤100 按百分比）；按诊断包实测 3725/4382 → 健康度 85%（原 2%）。
+- 新增 WhiteMacFanPolicy：白苹果 hw.model 命中档案且 fanCount=0 时统一「不适用（无风扇 · 被动散热）」——概览风扇卡、性能模式页、能力矩阵 / doctor、CLI status / sensors、诊断包 00 摘要 / machine.json / 33 风扇适配均不再显示「不可用 / 未发现风扇通道」。
+- MacBookAir10,1 档案对齐实测：gpuHints 改为 ["Apple GPU", "Apple M1"]、batteryWh [60, 75]、cpuTemp 说明按实测 38 个键修正。
+- 验证：全量单测（新增电池规则 17 项 + 机型档案 127 项断言）、字阶 / 字体 / 资源检查通过；双架构 release 构建 + DMG 校验；本机以 MACBUTLER_FAKE_PLATFORM=applesilicon / MACBUTLER_FAKE_HWMODEL=MacBookAir10,1 回归 CLI / 诊断包 / 概览快照。M1 真机电池与温度实时读数待机主复测；Apple Silicon 频率 / 功耗曲线本次未改。
+
 ## 2.3.368（2026-12-21）
 
 - 概览 CPU 卡「封装功耗」改回「功耗曲线」；实时监控副标题改为「CPU 整颗功耗 · 来源」，界面不再出现「封装功耗」术语；规范 3.2 同步（含数据源量纲、只读/可写文案条款）。
