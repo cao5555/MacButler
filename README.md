@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.338-green)
+![version](https://img.shields.io/badge/version-2.3.363-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.338**](https://github.com/yimaochem/MacButler/releases/download/v2.3.338/MacButler-2.3.338.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.338) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.363**](https://github.com/yimaochem/MacButler/releases/download/v2.3.363/MacButler-2.3.363.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.363) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -26,7 +26,7 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 
 不同品牌和型号的硬件（风扇、键盘背光、传感器、网卡、显卡等）差异很大，功能可用性会随机型与驱动环境而变化。能用什么就显示什么：读数来自真实通道，暂不支持的项目会标明原因，不伪装、不填假数据。欢迎其他机型用户反馈设备信息与诊断包，一起完善适配。
 
-**14** 个功能页 · **15** 个机型档案 · **x86_64 + arm64** 通用二进制 · **374** 项单元测试通过
+**14** 个功能页 · **18** 个机型档案 · **x86_64 + arm64** 通用二进制 · 全量单元测试通过
 
 > **安装提示**：首次打开若被 Gatekeeper 拦截，右键 `Mac管家.app` →「打开」即可；安装包为开发者自签名、未公证。详细步骤见下方「安装与首次使用」。
 
@@ -53,22 +53,26 @@ Mac 管家（MacButler）把系统监控、性能与风扇控制、AlienFX 灯�
 | 平台 / 机型 | 可用范围 | 说明 |
 |---|---|---|
 | **Intel 黑苹果** | 通用功能 | CPU / 内存 / 磁盘 / 电池 / 负载 / 网络监控与手机互联可用；已验证的 Alienware 机型另开放黑苹果专属功能。 |
-| **白苹果 Intel** | 通用功能 | CPU / 内存 / 磁盘 / 电池 / 负载 / 网络监控与手机互联可用；白苹果分支尚未真机验证，欢迎导出诊断包反馈。 |
+| **白苹果 Intel** | 通用功能 + 原装 SMC 风扇 | CPU / 内存 / 磁盘 / 电池 / 负载 / 网络监控与手机互联可用；原装 SMC 机型开放五档与逐路手动调速（`FS!` / `F*Tg`），更多机型欢迎导出诊断包复测。 |
 | **Apple Silicon** | 通用功能 | CPU / 内存 / 磁盘 / 电池 / 负载 / 网络监控与手机互联可用；CPU 频率不显示。 |
 | **Alienware 系列** | 通用 + 专属功能 | 通用功能可用，另开放 AlienFX 灯光、EC 风扇曲线、独显私有遥测、驱动更新；基准机型：Alienware m15 R6（i7-11800H + RTX 30 系）。 |
-| **其他机型** | 逐步适配 | 风扇通道按驱动自动识别（NCT / ThinkPad EC / Dell-Alienware EC）；未识别机型保持安全只读，不用假数据填充。 |
+| **其他机型** | 逐步适配 | 风扇通道按驱动自动识别（标准 AppleSMC / Dell SMM / Lenovo Legion EC / NCT6687D / ThinkPad EC / Dell-Alienware EC）；已适配机型开放五档或逐路手动，未识别机型保持安全只读，不用假数据填充。 |
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.338
+## 本版更新 · 2.3.363
 
-- **一键诊断包适配增强**：新增 `machine.json` 结构化清单，补齐 23–31 号诊断章节——硬件详单、USB 设备、驱动一致性、ACPI/EC 拓扑、PCI 驱动绑定、内核异常、音频布局 ID、无线蓝牙、睡眠唤醒与电源；反馈摘要与适配建议统一汇总这些证据。
-- **机型档案工具链**：`doctor profile` 可从诊断包生成 schema=2 机型档案草案；新增 `doctor profile --merge`，默认预览，`--apply` 先备份再原子写入并回读校验，支持重复代码检测与 `--replace`。
-- **Dell Inspiron 15-5568 适配**：只读风扇通道不再伪装五档 / 自动调速，改为只读说明卡并在高温 0 rpm 时提示确认硬件；`BatteryInstalled=No` 显示「未检测到电池」而不是「读数中断」；Intel 核显显存 `inUseVidMemoryBytes=0` 时回退 GART 占用，显存总量从 IOAccelerator 读取。
-- **CLI 文案同步**：只读风扇通道 `fan telemetry` 明确标注「只读通道，未接管风扇」，不再输出伪档位与「与当前档位一致」。
-- **测试**：新增 `GPUVRAMPolicyTests` 7 项；全量 374 项单测通过。
-- **未改动**：控制面板与网络修复保持原样。
-- **仍包含 2.3.337 的全部改进**：白苹果默认隐藏驱动更新页、手机互联无线连接修复、顶栏 QQ 群与 GitHub 标志、MSI GE66 11UE 识别等。
+- **联想拯救者 Y7000P 2020H（黑苹果）**：补入机型目录，不再显示「未收录机型」；kext 5.5 对 IT8227 EC 改用 LenovoLegionLinux 现行驱动同款的 `0x4E/0x4F` 端口窗口访问，写入后经 1–6 号转速寄存器回读；探测失败保持只读并标记 `LenovoLegionEC-unavailable`，不再回落旧 Alienware / MSI 通道制造假档位。
+- **荣耀 MagicBook 14 Pro 2023**：补入机型目录与显示名；风扇通道当前如实保持只读（IT5570 写入协议未公开，不盲写 EC）。
+- **实时监控 · 内存卡片悬停浮层**：卡片保持原尺寸，鼠标移入后弹出「内存规格」浮层——DDR 类型、标称频率、运行频率、通道（单通道 / 双通道 · N×容量），读不到显示「不可用」，不填 0；修正 SMBIOS Type17 Configured Memory Clock Speed 偏移为 `0x20`。
+- **配置隔离与诊断包**：新增机型只扩展对应机型配置，已上线机型的风扇参数与曲线纳入快照单测 `model_fan_snapshot.json`；诊断包新增 `33-风扇适配.json`，集中输出命中档案、通道探测、SMC 键证据与未适配检查项。
+- **2.3.339–2.3.362 主要改进**：
+  - 戴尔 Inspiron 15-5568：Dell SMM 五档（低 / 高 / 自动）+ 逐路手动，启动写入后回读校验；修复菜单栏弹窗字体变大与重影。
+  - 原装 Intel Mac：`FS!` 掩码 + `F*Tg` 打开五档与逐路手动，首次使用仅授权一次窄范围 sudoers 规则。
+  - 台式机：戴尔 T5810 四路、微星 Z690（NCT6687D）三路，均为五档自动曲线 + 逐路手动调速。
+  - 联想拯救者 Y7000P 2020H：Lenovo Legion EC 升级为可写五档 / 逐路手动（写后回读、租约到期与卸载恢复原曲线）。
+  - 界面：Apple 风格与 macOS 26 Liquid Glass 主题、经典 / 粉色 / 黑蓝主题包、侧栏收起与红绿灯对齐、菜单栏面板一屏显示；修复驱动更新页下滑周期性卡顿。
+- **测试**：全量单元测试通过；kext 5.5 编译签名通过；release 构建与 DMG 校验通过。
 
 ## 功能详解
 

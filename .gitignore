@@ -1,0 +1,45 @@
+# 构建产物（build.sh 每次重建，不入库）
+App/build/
+App/dist/
+kext/**/build*/
+kext/**/build-merged/
+*.o
+*.dSYM/
+*.dylib.tmp
+
+# 交付包：二进制大件，用 交付/*/SHA256.txt 管理，不入库
+交付/**/*.dmg
+
+# 系统垃圾
+.DS_Store
+._*
+*.swp
+
+# 本地临时
+*.log
+!docs/**/*.log
+/tmp-*
+
+# CLI 输出快照（重构验证用，随时可重建，不入库）
+App/Tests/.snapshots/
+
+# KBLightSMC 构建产物
+Components/KBLFix/src/KBLightSMC/build/
+Components/KBLFix/src/KBLightSMC/KBLightSMC.kext/
+
+# wex 运行期产物（build.sh 打包时整目录剔除，只在本机有意义，不随包）
+App/Resources/OneKey/wex/bin/
+App/Resources/OneKey/wex/logs/
+App/Resources/OneKey/wex/backup/
+App/Resources/OneKey/wex/cache/
+
+# 诊断抓包二进制（可现场重抓，不入仓库）
+docs/诊断数据/**/*.pcap
+
+# 可由脚本目录重建的压缩包
+tools/*.zip
+
+# Lilu 上游摘头遗留的断开符号链接（目标 hde/capstone 未随仓 vendored，源码未引用）
+Components/KBLFix/third_party/lilu/Lilu/Headers/hde32.h
+Components/KBLFix/third_party/lilu/Lilu/Headers/hde64.h
+Components/KBLFix/third_party/lilu/Lilu/Headers/capstone
