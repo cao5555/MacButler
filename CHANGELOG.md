@@ -1,3 +1,17 @@
+## 2.3.364（2026-12-21）
+
+- 传感器驱动更新提示：概览横幅与启动弹窗新增「忽略更新」（只忽略当前内置版本，App 升级后自动恢复；驱动更新页卡片内可「恢复提示」）。
+- 点「更新」/「去驱动更新」直接进入驱动更新页并滚动到「传感器驱动」卡片、短暂高亮。
+- 实时监控内存占用卡悬停浮层：移至整页最上层并改为不透明底色，不再被温度曲线压住。
+- 顶栏右上角原刷新图标改为「复制当前页面截图到剪贴板」（相机图标，截取 App 当前窗口，PNG/TIFF 写入剪贴板，成功后图标变对勾并提示）。
+- 操作说明书中英文与 UI 文案规范同步；验证：全量单测通过，fast x86_64 构建 2.3.364/510，三项改动均以真实窗口截图/剪贴板回读验证。
+
+- 荣耀 MagicBook 14 Pro 2023 风扇适配：AlienwareFanEC.kext 5.6 新增 HonorEC 后端（backend=8，ITE IT5570 扩展 EC RAM 0x0A00/0x0A02 转速，自动探测 0x0A18/0x0A19 档位与 0x0D20/0x0A0E 目标转速两套协议，写前备份/回读校验/失败还原/自动还原）；App 接通 backend 8，诊断包新增荣耀专段与 `fan.kextDebug`。
+- 原装 Intel Mac 风扇授权修复：免密规则安装脚本 visudo 路径由 `/usr/bin/visudo` 改为 `/usr/sbin/visudo`（含 `command -v visudo` 兜底）；单次操作直接走系统管理员授权完成，不再被规则安装结果拦死。
+- 华硕天选 6 Pro 酷睿版（FX608JM，i7-14650HX + RTX 5060）机型适配：新增机型档案（主板 1043:1084 唯一锁定，ModelCatalog 显示名「华硕天选 6 Pro 酷睿版」）；AlienwareFanEC.kext 5.7 新增 ASUS WMI 后端（backend=9，经 ATKD PNP0C14 的 WMxx 方法：DSTS 0x00110013/14 读双风扇转速 ×100 rpm，DEVS 0x00110024/25 写双路 8 点曲线，切回自动/租约超时/卸载时还原原性能模式，写入失败立即交还并停写）；App 接通 backend 9（五档/逐路手动）；诊断包新增 `FanAsusProbe / FanAsusRegs / FanAsusCtl` 与 ASUS 探针段。协议依据 G-Helper / AsusSMC 公开实现，未在 FX608JM 实机验证。
+- 顺带修正荣耀档案仍标「未适配」导致跳过风扇 kext 装载检查的问题。
+- 验证：全量单测通过；kext 5.7 合并构建通过（MD5 `bc20b669fdc2d2a9dfbc2e1a67a645ca`）；App fast x86_64 构建通过。
+
 ## 2.3.363（2026-12-21）
 
 - 修复联想拯救者 Y7000P 2020H 显示「未收录机型」：`ModelCatalog` 补入 `Y7000P2020H` 与 `MAGICBOOK14PRO2023`。

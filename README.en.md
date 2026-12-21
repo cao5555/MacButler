@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.363-green)
+![version](https://img.shields.io/badge/version-2.3.364-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,17 +16,17 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.363**](https://github.com/yimaochem/MacButler/releases/download/v2.3.363/MacButler-2.3.363.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.363) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.364**](https://github.com/yimaochem/MacButler/releases/download/v2.3.364/MacButler-2.3.364.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.364) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
 ---
 
-MacButler brings system monitoring, fan and performance control, AlienFX lighting, driver updates, phone mirroring and advanced system fixes into one app. It started with real-hardware tuning on Alienware laptops and is now available for Intel Hackintosh, genuine Intel Macs and Apple Silicon.
+MacButler is a native macOS system management and hardware control toolkit for Hackintosh, genuine Intel Macs and Apple Silicon. Fourteen focused pages cover **real-time monitoring, performance modes and fan control, AlienFX lighting, driver updates, one-click diagnosis, EFI backup and phone mirroring** — in one SwiftUI app with a customizable sidebar.
 
-Hardware varies widely across brands and models — fans, keyboard backlights, sensors, Wi-Fi cards, GPUs. Feature availability follows the machine and its driver stack: readings come from real channels, and unsupported items say why instead of pretending to work or filling in fake values. Feedback with device details and diagnostic bundles is welcome to help extend compatibility.
+It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU telemetry are read through real hardware channels wherever possible. What began as hands-on tuning on Alienware laptops now spans **19 model profiles** (Alienware, Lenovo Legion, Dell, HONOR, ASUS TUF, genuine Macs and desktops). Capabilities differ by machine — supported readings are shown as-is, and anything unavailable is labelled "Unavailable / Not applicable" with the reason instead of invented values. Reports with a one-click diagnostic bundle are welcome to extend coverage.
 
-**14** feature pages · **18** model profiles · **x86_64 + arm64** universal binary · full unit test suite passing
+**14** feature pages · **19** model profiles · **x86_64 + arm64** universal binary · full unit test suite passing
 
 > **Install tip**: if Gatekeeper blocks the first launch, right-click `Mac管家.app` → Open. The build is developer self-signed and not notarized. Full steps are in "Installation & first run" below.
 
@@ -37,7 +37,7 @@ Hardware varies widely across brands and models — fans, keyboard backlights, s
 | ![System Overview](docs/images/overview.png) | ![Performance Modes](docs/images/performance.png) | ![Lighting Control](docs/images/lighting.png) |
 | Whole-machine status at a glance | Five thermal modes with smart auto | AlienFX zone lighting and mouse settings |
 
-> The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are taken from the light theme on real hardware (1200×826).
+> The sidebar is grouped into **Monitor / Tune / Maintain / System**, with 14 pages in total; any page you do not need can be hidden with one click after unlocking the sidebar from the top-right lock button. All screenshots are captured from MacButler 2.3.364 on real hardware in the Black-Blue theme (1180×812), with no post-processing.
 
 ## Feature overview
 
@@ -56,23 +56,19 @@ Hardware varies widely across brands and models — fans, keyboard backlights, s
 | **Genuine Intel Mac** | General features + native SMC fans | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; native SMC Macs expose five modes and per-fan manual control (`FS!` / `F*Tg`); more real-hardware reports are welcome. |
 | **Apple Silicon** | General features | CPU / memory / disk / battery / load / network monitoring and Phone Connection are available; CPU frequency is not shown. |
 | **Alienware series** | General + exclusive | General features are available, plus AlienFX lighting, EC fan curves, discrete-GPU private telemetry and driver updates; baseline model: Alienware m15 R6 (i7-11800H + RTX 30 series). |
-| **Other models** | Progressive adaptation | Fan channels are auto-detected (native AppleSMC / Dell SMM / Lenovo Legion EC / NCT6687D / ThinkPad EC / Dell-Alienware EC); adapted models expose five modes or per-fan manual control, while unknown models stay in safe read-only mode and never show invented values. |
+| **Other models** | Progressive adaptation | Fan channels are auto-detected (native AppleSMC / NCT6686D / ThinkPad EC / Dell SMM / Dell-Alienware EC / Lenovo Legion EC / Honor EC / ASUS WMI); adapted models expose five modes or per-fan manual control, while unknown models stay in safe read-only mode and never show invented values. |
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.363
+## What's new in 2.3.364
 
-- **Lenovo Legion Y7000P 2020H (Hackintosh)**: added to the model catalog so it no longer shows as an unknown model; kext 5.5 accesses the IT8227 EC through the `0x4E/0x4F` port window used by current LenovoLegionLinux and reads back RPM registers 1–6 after writing. If probing fails it stays read-only and reports `LenovoLegionEC-unavailable` instead of falling back to legacy Alienware / MSI channels.
-- **Honor MagicBook 14 Pro 2023**: added to the model catalog with its display name; fan control stays read-only for now (the IT5570 write protocol is undocumented and the EC is not written blindly).
-- **Monitor · memory card hover popover**: the card keeps its original size; hovering reveals a "Memory specs" popover with DDR generation, rated speed, running speed and channel (single / dual · N×capacity). Any unavailable field shows "Unavailable" instead of 0; the SMBIOS Type17 Configured Memory Clock Speed offset is fixed to `0x20`.
-- **Profile isolation & diagnostics**: new models only extend their own profile, and fan parameters / curves of shipped models are locked by the `model_fan_snapshot.json` fixture test; diagnostics bundles add `33-风扇适配.json` with matched profile, channel probe, SMC key evidence and pending checks.
-- **Highlights from 2.3.339–2.3.362**:
-  - Dell Inspiron 15-5568: Dell SMM five-mode control (low / high / auto) plus per-fan manual control with read-back verification; fixed oversized fonts and ghosting in the menu-bar popover.
-  - Genuine Intel Macs: `FS!` bitmask + `F*Tg` unlocks five modes and per-fan manual control with a single narrow sudoers authorization.
-  - Desktops: Dell T5810 (four channels) and MSI Z690 (NCT6687D, three channels) share five-mode automatic curves plus per-fan manual control.
-  - Lenovo Legion Y7000P 2020H: Lenovo Legion EC upgraded to writable five modes / per-fan manual control (read-back, and the original curve is restored on lease expiry or unload).
-  - UI: Apple-style and macOS 26 Liquid Glass theme, Classic / Pink / Black-Blue theme packs, collapsible sidebar and traffic-light alignment, one-screen menu-bar panel; fixed periodic scroll jank on the Driver Update page.
-- **Verification**: full unit test suite passes; kext 5.5 builds and signs; release build and DMG checksum verified.
+- **ASUS TUF Gaming F16 / Tianxuan 6 Pro (FX608JM, i7-14650HX + RTX 5060)**: new model profile and **ASUS WMI** fan backend (kext 5.7) — reads CPU / GPU fan speeds (×100 rpm) through the ATKD `WMxx` methods and writes dual 8-point curves; five modes and per-fan manual control reuse the existing UI, restoring the original performance mode on auto / lease expiry / unload and releasing immediately if a write fails. Diagnostics add `FanAsusProbe / FanAsusRegs / FanAsusCtl`. Protocol follows the public G-Helper / AsusSMC implementations and is not yet verified on the FX608JM itself.
+- **HONOR MagicBook 14 Pro 2023**: new **HonorEC** backend in the kext (ITE IT5570 extended EC RAM RPM, auto-detects two five-mode / manual protocols, backs up before writing, verifies by read-back and restores on auto); the profile is now marked readable and controllable (not yet verified on hardware).
+- **Genuine Intel Mac fan control fix**: fixed the `visudo` path in the passwordless-rule installer (`/usr/bin/visudo` → `/usr/sbin/visudo`), which caused the "administrator authorization not granted" error; manual, auto and five-mode actions are no longer blocked by rule-install results and only need one admin prompt on first use.
+- **Sensor driver update prompts**: the overview banner and launch dialog gain "Ignore update" (ignores only the current bundled version until the app upgrades); clicking "Update" opens Driver Updates and scrolls straight to the sensor driver card.
+- **Real-time Monitor**: the memory card keeps its size and reveals a "Memory specs" hover popover (DDR generation, rated speed, running speed, dual-channel; shows "Unavailable" rather than 0), with the z-order fix so it stays on top; the top-right button is now "Copy current-page screenshot to clipboard".
+- **Adaptation & isolation**: new models only extend their own profile, while shipped models' fan parameters and curves are locked by the `model_fan_snapshot.json` fixture test; diagnostics keep adding per-channel probes (`33-风扇适配.json`, `fan.kextDebug`).
+- **Verification**: full unit test suite passes; kext 5.7 builds and signs; release build and DMG integrity verified. HonorEC, ASUS WMI and the genuine-Mac authorization fix still need real-hardware confirmation.
 
 ## Feature guide
 
@@ -129,7 +125,7 @@ Thermal profiles, fan speed control and the automatic mapping table.
 - **Smart auto**: follows the hotter of CPU / GPU across the five modes, with 5–6 ℃ hysteresis on downshifts and a two-tick hold to avoid oscillation.
 - **Fan speed control**: Auto / Max F1 toggle; live CPU / GPU rpm, max rpm and percentage, and fan driver version.
 - **Five-mode table**: temperature bands, duty ranges and the current mode.
-- Modes write SMC EC duty and rely on the AlienwareFanEC driver; when unavailable the UI says so. Changes explain their risk first and can return to firmware auto.
+- Modes are applied by the model-specific fan driver (Alienware EC / native AppleSMC / Dell SMM / Lenovo Legion EC / HonorEC / ASUS WMI, etc.); when unavailable the UI says so. Changes explain their risk first and can always return to firmware auto.
 
 #### Lighting Control
 
