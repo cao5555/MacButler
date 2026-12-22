@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.370-green)
+![version](https://img.shields.io/badge/version-2.3.371-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.370**](https://github.com/yimaochem/MacButler/releases/download/v2.3.370/MacButler-2.3.370.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.370) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.371**](https://github.com/yimaochem/MacButler/releases/download/v2.3.371/MacButler-2.3.371.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.371) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,11 +62,12 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.370
+## 本版更新 · 2.3.371
 
-- **传感器驱动 5.9.1：修复 5.9 在非 Legion/MSI/Honor 机型启动 panic**：5.9 的 `honorHwmiProbe()` 启动时对所有机器执行，其中的 `OSDynamicCast(IOACPIPlatformDevice, o)` 会读取 `IOACPIPlatformDevice::metaClass` 的 GOT 槽；因 `Info.plist` 未声明 `com.apple.iokit.IOACPIFamily` 依赖，该槽在启动早期为无效地址，Alienware 等机型走到即页错误崩溃。Legion 因 `legionDetected=true` 跳过 HWMI 分支所以 5.9 正常。
-- **5.9.1 修法**：`Fan.cpp` 改为先用 `IOService` 取对象，再用 `metaCast("IOACPIPlatformDevice")` 做运行时类名判断，不再引用 IOACPI 静态元类数据符号；`build-merged.sh` 与 `Info.plist` 补充 `com.apple.iokit.IOACPIFamily 1.4` 依赖。修复版 MD5 `02ec769b38057100795e4b4d7f20ec96`。
-- **本机实测**：Alienware M15R6 重启后 `kmutil showloaded` 确认为 `AlienwareFanEC (5.9.1)`，无新增 panic；`FanBackend=AlienwareEC`，双风扇转速正常，CPU 温度 / 频率 / 功耗与 GPU 温度均有读数。EFI 保留 5.7 回滚备份 `MacButler-2026-12-22T00-16-52Z`。
+- **机型识别证据链**：新增 `ModelMatcher` 置信度分级（高 / 中 / 低 / 未识别）与结构化证据链，硬证据优先锁定，同分不认机，未命中回退通用方案；新增传感器数据契约，读不到的项统一标「不可用」并说明原因，不显示假 0；新增适配状态分级，未实机验证的风扇通道保持只读。
+- **SMBIOS / DMI 识别补强**：解析 SMBIOS Type 0/1/2/3/11，支持厂商别名归一化与占位符过滤，新增机箱形态校验与 SMBIOS 覆盖检测（黑苹果不误用被覆盖字段）；诊断包升级 machine.json v2，附证据链、传感器状态与数据源映射。
+- **统一显卡驱动中心**：新增通用 Provider 与调度中心，统一独显直连 / 混合模式下 NVIDIA（NullMoth）、Intel 核显（原生 / WhateverXe）、AMD 独显（内置 / NootRX / 不支持）与 AMD APU 核显（NootedRed）的检测与升级；多卡合并、集中检查、顺序集中升级，支持注册扩展新机型；新增 CLI `macbutler drivers` 与 `drivers check`。既有安装链路、校验与回滚保持不变。
+- **验证**：全量单测（新增 71 项驱动中心断言）、`cli_smoke.sh` 12/12、双架构 release 构建与 DMG 打包校验通过；本机实测混合模式识别 NullMoth 3.4.1 与 WhateverXe 0.9.0 / 图形组件 0.4.6。
 
 ## 功能详解
 

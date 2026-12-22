@@ -1,3 +1,10 @@
+## 2.3.371（2026-12-22）
+
+- 统一显卡驱动中心：新增 `GPUDriverCenterModel` / `DriverUpgradeCenter`，统一独显直连与混合模式下 NVIDIA NullMoth、Intel 核显（原生 / WhateverXe）、AMD 独显（内置 / NootRX / 不支持）与 AMD APU 核显 NootedRed 的检测、状态和升级动作；支持合并多卡、集中检查、顺序集中升级与 `register(provider:)` 扩展；NootedRed 下载安装逻辑抽为共用入口；新增 CLI `drivers` / `drivers check`。
+- 机型识别层：新增 `ModelMatcher` 置信度与证据链（硬证据优先、同分不认机、未命中回退）、`SensorContract` 传感器数据契约、`AdaptationReadiness` 适配状态分级；诊断包升级 machine.json v2 并附数据源映射与回归夹具。
+- SMBIOS / DMI 补强：新增 `SystemIdentity` 解析 SMBIOS Type 0/1/2/3/11、占位符识别、厂商别名库 `vendor_aliases.json`、机箱形态闸门与 SMBIOS 覆盖校验；机型探测与诊断包输出整机 / 主板 / BIOS / 机箱及一致性提示。
+- App 版本 2.3.371 / build 517；传感器驱动保持 5.9.1。
+
 ## 2.3.370（2026-12-22）
 
 - 传感器驱动 5.9.1：修复 5.9 在非 Legion/MSI/Honor 机型（含 Alienware）启动时 panic。根因是 `honorHwmiProbe()` 中的 `OSDynamicCast(IOACPIPlatformDevice, o)` 通过 GOT 读取 `IOACPIPlatformDevice::metaClass`，而 5.9 的 `Info.plist` 未声明 `com.apple.iokit.IOACPIFamily` 依赖，该 GOT 槽启动早期为无效地址，触发页错误；Legion 因跳过 HWMI 分支未受影响。
