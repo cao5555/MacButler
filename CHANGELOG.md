@@ -1,3 +1,10 @@
+## 2.3.370（2026-12-22）
+
+- 传感器驱动 5.9.1：修复 5.9 在非 Legion/MSI/Honor 机型（含 Alienware）启动时 panic。根因是 `honorHwmiProbe()` 中的 `OSDynamicCast(IOACPIPlatformDevice, o)` 通过 GOT 读取 `IOACPIPlatformDevice::metaClass`，而 5.9 的 `Info.plist` 未声明 `com.apple.iokit.IOACPIFamily` 依赖，该 GOT 槽启动早期为无效地址，触发页错误；Legion 因跳过 HWMI 分支未受影响。
+- 5.9.1 改为先用 `IOService` 取对象，再用 `metaCast("IOACPIPlatformDevice")` 运行时类名判断，并在 `build-merged.sh` / `Info.plist` 补充 `com.apple.iokit.IOACPIFamily 1.4` 依赖；不再引用 IOACPI 静态元类数据符号。重建产物 MD5 `02ec769b38057100795e4b4d7f20ec96`。
+- 本机 Alienware M15R6 实测：EFI 写入 5.9.1（5.7 已备份在 `EFI/OC/Backups/MacButler-2026-12-22T00-16-52Z`）后重启成功；`kmutil showloaded` 显示 `AlienwareFanEC (5.9.1)`，无新增 panic；`FanBackend=AlienwareEC`，双风扇转速正常，CPU 温度 / 频率 / 功耗与 GPU 温度均有读数。
+- App 版本 2.3.370 / build 516。
+
 ## 2.3.369（2026-12-22）
 
 - 按已修好的 MacBook Pro 15-inch, 2016（MacBookPro13,3）白苹果路径收口 MacBook Air M1（MacBookAir10,1）：原装 Mac 直接采信原装 hw.model 命中机库档案（+130 高置信度），不再走硬件指纹推断；未收录白苹果保持 UNKNOWN 并注明原因；ModelDetection 来源 / 依据如实写「原装 Mac hw.model 直报」，诊断 21 号文件 SMBIOS 对白苹果标「可信」。

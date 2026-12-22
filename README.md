@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.369-green)
+![version](https://img.shields.io/badge/version-2.3.370-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.369**](https://github.com/yimaochem/MacButler/releases/download/v2.3.369/MacButler-2.3.369.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.369) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.370**](https://github.com/yimaochem/MacButler/releases/download/v2.3.370/MacButler-2.3.370.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.370) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,13 +62,11 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.369
+## 本版更新 · 2.3.370
 
-- **MacBook Air M1 收口（参考 2016 白苹果修法）**：原装 Mac 直接采信原装 `hw.model` 命中机库档案（+130 高置信度），诊断摘要与 `machine.json` 不再走指纹推断 / 显示 UNKNOWN；来源与依据如实写「原装 Mac hw.model 直报」。
-- **电池健康度**：`BatteryCapacityRules` 把 `AppleSmartBattery` 满充 / 设计容量统一归一到 mAh（顶层 `MaxCapacity` 为百分比时改用 `AppleRawMaxCapacity` / `FccComp1/2`，电量优先 `StateOfCharge`）；诊断包实测 3725/4382 → **85%**（原 2%）。
-- **无风扇机型口径**：白苹果档案 `fanCount = 0` 统一标「不适用（无风扇 · 被动散热）」——概览风扇卡、性能模式页、能力矩阵、doctor / status / sensors 与诊断包 `machine.json` 不再显示「不可用 / 未发现风扇通道」。
-- **档案对齐实测**：`MacBookAir10,1` 的 `gpuHints` 改为 `Apple GPU / Apple M1`、`batteryWh` 60–75Wh、温度键说明按实测 38 个 `Tp*/Te*/Tg*` 修正。
-- **验证**：全量单测、字阶 / 字体 / 资源检查、双架构 release 构建与 DMG 校验通过；模拟白苹果 M1 路径回归 CLI / 诊断包 / 概览快照。M1 真机电池与温度实时读数待复测，Apple Silicon 频率 / 功耗曲线本次未改。
+- **传感器驱动 5.9.1：修复 5.9 在非 Legion/MSI/Honor 机型启动 panic**：5.9 的 `honorHwmiProbe()` 启动时对所有机器执行，其中的 `OSDynamicCast(IOACPIPlatformDevice, o)` 会读取 `IOACPIPlatformDevice::metaClass` 的 GOT 槽；因 `Info.plist` 未声明 `com.apple.iokit.IOACPIFamily` 依赖，该槽在启动早期为无效地址，Alienware 等机型走到即页错误崩溃。Legion 因 `legionDetected=true` 跳过 HWMI 分支所以 5.9 正常。
+- **5.9.1 修法**：`Fan.cpp` 改为先用 `IOService` 取对象，再用 `metaCast("IOACPIPlatformDevice")` 做运行时类名判断，不再引用 IOACPI 静态元类数据符号；`build-merged.sh` 与 `Info.plist` 补充 `com.apple.iokit.IOACPIFamily 1.4` 依赖。修复版 MD5 `02ec769b38057100795e4b4d7f20ec96`。
+- **本机实测**：Alienware M15R6 重启后 `kmutil showloaded` 确认为 `AlienwareFanEC (5.9.1)`，无新增 panic；`FanBackend=AlienwareEC`，双风扇转速正常，CPU 温度 / 频率 / 功耗与 GPU 温度均有读数。EFI 保留 5.7 回滚备份 `MacButler-2026-12-22T00-16-52Z`。
 
 ## 功能详解
 

@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.369-green)
+![version](https://img.shields.io/badge/version-2.3.370-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.369**](https://github.com/yimaochem/MacButler/releases/download/v2.3.369/MacButler-2.3.369.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.369) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.370**](https://github.com/yimaochem/MacButler/releases/download/v2.3.370/MacButler-2.3.370.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.370) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,13 +62,11 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.369
+## What's new in 2.3.370
 
-- **MacBook Air M1 finalized (following the fixed MacBook Pro 15-inch, 2016 path)**: genuine Macs now trust the original `hw.model` to match a catalog profile directly (+130 high confidence) instead of fingerprint inference; diagnostic summary and `machine.json` report "Genuine Mac hw.model direct match" as both source and evidence, and unknown genuine models stay UNKNOWN with an explicit reason.
-- **Battery health**: new `BatteryCapacityRules` normalizes AppleSmartBattery max / design capacity to mAh (when the top-level `MaxCapacity` is a percentage, it falls back to `AppleRawMaxCapacity` → `BatteryData.FullChargeCapacity / FccComp1 / FccComp2`; charge prefers `StateOfCharge`, `CurrentCapacity` ≤ 100 is treated as a percentage). On the user's diagnostic bundle 3725/4382 now yields **85%** instead of 2%.
-- **Fanless Macs**: new `WhiteMacFanPolicy` — genuine Macs whose catalog profile has `fanCount == 0` consistently show "Not applicable (fanless · passive cooling)" in the overview fan card, Performance Mode page, capability matrix, doctor / status / sensors, and the diagnostic bundle (`00` summary, `machine.json`, fan adaptation checklist); no more "Unavailable" or "no writable fan channel".
-- **Profile aligned with measurements**: `MacBookAir10,1` `gpuHints` updated to `Apple GPU / Apple M1`, `batteryWh` to 60–75Wh, and the temperature-key note corrected to the measured 38 `Tp*/Te*/Tg*` keys.
-- **Verification**: full unit test suite, typography / font / resource checks, universal release build and DMG verification passed; the genuine-Mac M1 path was regression-tested via CLI, diagnostic bundle and overview snapshot with simulated platform/model hooks. Live battery and temperature readings on actual M1 hardware still need confirmation; Apple Silicon frequency / power curves are unchanged in this release.
+- **Sensor kext 5.9.1 fixes a boot panic introduced by 5.9 on non-Legion/MSI/Honor machines**: 5.9 ran `honorHwmiProbe()` at startup on every machine; its `OSDynamicCast(IOACPIPlatformDevice, o)` reads the GOT slot for `IOACPIPlatformDevice::metaClass`. Because `Info.plist` did not declare `com.apple.iokit.IOACPIFamily`, that slot held an invalid address early in boot, so Alienware and similar machines faulted as soon as the HWMI path ran. Legion machines set `legionDetected=true`, skip the HWMI branch, and therefore booted fine on 5.9.
+- **5.9.1 fix**: `Fan.cpp` now first casts to `IOService`, then checks `metaCast("IOACPIPlatformDevice")` by runtime class name instead of referencing the IOACPI static metaclass data symbol; `build-merged.sh` and `Info.plist` now declare the `com.apple.iokit.IOACPIFamily 1.4` dependency. Fixed build MD5: `02ec769b38057100795e4b4d7f20ec96`.
+- **Verified on hardware**: after rebooting the Alienware M15R6, `kmutil showloaded` reports `AlienwareFanEC (5.9.1)` and no new panic was recorded; `FanBackend=AlienwareEC`, both fan speeds read normally, and CPU temperature / frequency / power plus GPU temperature are available. EFI keeps a 5.7 rollback backup at `MacButler-2026-12-22T00-16-52Z`.
 
 ## Feature guide
 
