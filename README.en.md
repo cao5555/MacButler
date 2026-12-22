@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.372-green)
+![version](https://img.shields.io/badge/version-2.3.377-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.372**](https://github.com/yimaochem/MacButler/releases/download/v2.3.372/MacButler-2.3.372.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.372) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.377**](https://github.com/yimaochem/MacButler/releases/download/v2.3.377/MacButler-2.3.377.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.377) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,13 +62,14 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.372
+## What's new in 2.3.377
 
-- **Self-update mirror routing**: before downloading, the updater probes the direct origin and 7 GitHub mirror prefixes concurrently and picks the fastest healthy route; direct wins when within 115% of the fastest mirror, failed or invalid routes fall through automatically, and full size + SHA256 checks remain. Override the list with `MACBUTLER_UPDATE_MIRRORS`.
-- **Single classified diagnostic archive**: the Desktop now receives one `<Model> Diagnostic-<time>.zip` with `诊断报告 / 适配探针 / 页面截图 / EFI / 日志` folders; probe output is staged in a temporary directory and cleaned up, so no stray probe txt/json remains on the Desktop; `doctor profile` understands the new layout.
-- **Driver Updates visible on genuine Macs**: removed the automatic hide rule for white Macs and restored the page once for users hidden by older builds; the route now always opens the native driver view, hiding only the Hackintosh-only sensor kext card.
-- **Verification**: full unit tests (15 new mirror-policy assertions), `cli_smoke.sh` 12/12, universal fast/release builds and DMG verification passed; diagnostic layout, profile parsing, simulated white-Mac rendering and sidebar restoration were tested.
-
+- **One-click diagnostics fixed**: packaging now uses the built-in `bsdtar`; macOS Info-ZIP does not support `-UN=UTF8`, which previously made every export fail. Chinese paths keep their UTF-8 flag and the desktop still receives a single categorized zip.
+- **Menu bar numeric mode fixed**: two-line readings (value + short label + separator) are drawn column-by-column as one image, eliminating overlapping rows, clipped labels and misaligned metrics. Styles are strictly Numeric or Icon (Alienware breathing eye / 5GA), and the preview supports drag-to-reorder and × removal.
+- **Control panel cleanup**: on Intel Macs without real-time adapter input power, "unavailable channels" no longer lists Adapter Power; the available count reflects only visible metrics.
+- **Y7000P 2020H intermittent fan fix (sensor kext 5.9.4)**: Legion IT8227 retries channel probing for the first 60 seconds after boot and upgrades the backend when curve backup succeeds; other adapted backends are untouched.
+- **Thunderobot LieRen S support**: new Tongfang MIFS WMI read-only fan backend (backend 11: CPU/GPU/SYS RPM + CPU temperature) and a model profile locked by subsystem 1D05:5002.
+- **Model and driver rules**: expanded NCT6791D / ASUS NCT679BD / Legion fan handling and unified GPU driver upgrade rules for NVIDIA / Intel / AMD in discrete and hybrid modes.
 
 ## Feature guide
 

@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.372-green)
+![version](https://img.shields.io/badge/version-2.3.377-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.372**](https://github.com/yimaochem/MacButler/releases/download/v2.3.372/MacButler-2.3.372.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.372) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.377**](https://github.com/yimaochem/MacButler/releases/download/v2.3.377/MacButler-2.3.377.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.377) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,13 +62,14 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.372
+## 本版更新 · 2.3.377
 
-- **自更新国内镜像选路**：下载前并发探测直连与 7 个 GitHub 国内镜像，按实测速度选路；直连在最快镜像 115% 以内优先直连，当前线路失败或校验失败自动换下一条，保留完整大小与 SHA256 校验；支持 `MACBUTLER_UPDATE_MIRRORS` 自定义镜像。
-- **一键诊断包单文件归档**：桌面只保留一个 `<机型诊断包>-<时间>.zip`，包内按 `诊断报告 / 适配探针 / 页面截图 / EFI / 日志` 分类；探针改为临时目录写入并随包清理，桌面不再残留探针 txt / json；`doctor profile` 兼容新结构。
-- **白苹果驱动更新默认显示**：取消识别为白苹果就自动隐藏驱动更新的逻辑，旧版被自动隐藏的用户一次性恢复；驱动更新页统一进入原生页面，白苹果仅隐藏黑苹果传感器驱动卡。
-- **验证**：全量单测（镜像策略 15 项）通过，`cli_smoke.sh` 12/12，双架构 fast / release 构建及 DMG 打包校验通过；诊断包分类结构、机型档案解析、白苹果模拟渲染与侧栏恢复均实测通过。
-
+- **一键诊断包修复**：打包改用系统自带 `bsdtar`，修复 macOS 自带 `zip` 不支持 `-UN=UTF8` 导致必然报错的问题；中文目录/文件名保持 UTF-8 标志位，桌面只保留一个分类归档 zip。
+- **菜单栏数值模式修复**：两行读数（大号数值 + 小号短标签 + 细分隔线）改为按列整图绘制，修复两行重叠、短标签被裁切及多指标错位；状态栏样式仅保留「数值 / 图标（外星人呼吸灯 / 5GA）」，标题栏预览支持直接拖动排序与 × 关闭。
+- **控制面板提示清理**：Intel 平台读不到适配器实时输入功率时不再罗列「未接入的采集通道」；适配器功率默认仅在 Apple Silicon 启用，已选计数按实际可见项统计。
+- **Y7000P 2020H 风扇偶发不可用修复（传感器驱动 5.9.4）**：Legion IT8227 开机探测失败后，前 60 秒低频重试并接管通道，曲线备份失败自动重试升级；不影响其他已适配后端。
+- **雷神猎刃 S 适配**：新增同方 MIFS WMI 只读风扇通道（backend 11，CPU/GPU/SYS 转速 + CPU 温度）与「雷神猎刃 S」机型档案（子系统 1D05:5002）。
+- **机型与驱动规则沉淀**：扩充 NCT6791D / ASUS NCT679BD / Legion 风扇处理，统一独显与混合模式下的 NVIDIA / Intel / AMD 驱动升级规则库。
 
 ## 功能详解
 
