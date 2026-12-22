@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.381-green)
+![version](https://img.shields.io/badge/version-2.3.382-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.381**](https://github.com/yimaochem/MacButler/releases/download/v2.3.381/MacButler-2.3.381.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.381) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.382**](https://github.com/yimaochem/MacButler/releases/download/v2.3.382/MacButler-2.3.382.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.382) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -24,9 +24,9 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 MacButler is a native macOS system management and hardware control toolkit for Hackintosh, genuine Intel Macs and Apple Silicon. Fourteen focused pages cover **real-time monitoring, performance modes and fan control, AlienFX lighting, driver updates, one-click diagnosis, EFI backup and phone mirroring** — in one SwiftUI app with a customizable sidebar.
 
-It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU telemetry are read through real hardware channels wherever possible. What began as hands-on tuning on Alienware laptops now spans **22 model profiles** (Alienware, Lenovo Legion, Dell, HONOR, ASUS TUF, genuine Macs and desktops). Capabilities differ by machine — supported readings are shown as-is, and anything unavailable is labelled "Unavailable / Not applicable" with the reason instead of invented values. Reports with a one-click diagnostic bundle are welcome to extend coverage.
+It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU telemetry are read through real hardware channels wherever possible. What began as hands-on tuning on Alienware laptops now spans **24 model profiles** (Alienware, Lenovo Legion, Dell, HONOR, ASUS TUF, genuine Macs and desktops). Capabilities differ by machine — supported readings are shown as-is, and anything unavailable is labelled "Unavailable / Not applicable" with the reason instead of invented values. Reports with a one-click diagnostic bundle are welcome to extend coverage.
 
-**14** feature pages · **22** model profiles · **x86_64 + arm64** universal binary · full unit test suite passing
+**14** feature pages · **24** model profiles · **x86_64 + arm64** universal binary · full unit test suite passing
 
 > **Install tip**: if Gatekeeper blocks the first launch, right-click `Mac管家.app` → Open. The build is developer self-signed and not notarized. Full steps are in "Installation & first run" below.
 
@@ -62,11 +62,12 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.381
+## What's new in 2.3.382
 
-- **Intel iGPU name fix**: known Intel PCI IDs are now mapped; `8086:A788` displays as `Intel UHD Graphics` instead of a raw PCI ID. The amber no-Metal-acceleration warning remains because it reflects the real driver state.
-- **New Uniwill ACPI EC fan backend (sensor kext 5.9.8)**: detects the ACPI `INOU0000` device, reads both fans through `ECRR/ECRW` at `0x0464 / 0x046C`, and drives manual PWM via `0x0751 bit6 + 0x1804 / 0x1809` with read-back verification. Failed writes or a 60 s lease timeout hand control back to firmware; channels that cannot be verified stay read-only.
-- **Thunderobot LieRen S profile fix**: diagnostics showed no MIFS WMI; the profile moves from read-only backend 11 to the Uniwill ACPI EC backend 12, exposing both fans and manual speed control.
+- **Four new themes (seven in total)**: Warm Sand and Celadon are light themes, Forest and Dusk are dark themes. The theme picker is now a 4-column grid; themes with a locked appearance disable conflicting appearance buttons with a hint, and switching system appearance no longer resets the theme to Classic.
+- **Text contrast calibration**: tertiary text on card surfaces now reaches at least 4.5:1 in every theme; tertiary colors in Classic Light, Warm Sand and Celadon were darkened.
+- **Feature-page typography refinements**: the Performance page section title is now "Modes & Curves", the five-mode subtitles are shortened to one line, cards are tightened to 128pt, and footnotes/status lines use 13pt. The Monitor page fixes truncated frequency-trend ranges with a 96pt / 13pt range column. Overview shows idle GPU 0% in the regular secondary color instead of an alert color.
+- **Adaptation data layer**: adds channel verification state (`ChannelVerification`); the 14 existing writable profiles are explicitly marked `legacyProvisional` to keep their current capabilities, while new/unknown/unmatched models default to read-only and confirmation no longer unlocks writes. Five-mode cooling policies accept per-profile `fanCurves` overrides and expose them in the diagnostic bundle.
 
 ## Feature guide
 

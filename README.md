@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.381-green)
+![version](https://img.shields.io/badge/version-2.3.382-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.381**](https://github.com/yimaochem/MacButler/releases/download/v2.3.381/MacButler-2.3.381.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.381) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.382**](https://github.com/yimaochem/MacButler/releases/download/v2.3.382/MacButler-2.3.382.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.382) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -24,9 +24,9 @@
 
 Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple Silicon）的 macOS 系统管理与硬件控制工具，把最常用的系统能力收进一个原生 SwiftUI 应用：**实时监控、性能模式与风扇调速、灯光控制、驱动更新、一键诊断、EFI 备份、手机互联**，共 14 个功能页，侧栏可自定义显隐。
 
-它不只是外壳界面：风扇、传感器、键盘背光、电池与显卡遥测尽量直连真实硬件通道，项目从 Alienware 实机调校起步，现已扩展到 **22 个机型档案**（Alienware、联想拯救者、戴尔、荣耀、华硕天选、原装 Mac 及台式机）。不同机型能力不同——能读就如实显示，读不到就标「不可用 / 不适用」并说明原因，不伪装、不填假数据。欢迎其他机型用户通过「一键诊断」导出诊断包，一起把适配做全。
+它不只是外壳界面：风扇、传感器、键盘背光、电池与显卡遥测尽量直连真实硬件通道，项目从 Alienware 实机调校起步，现已扩展到 **24 个机型档案**（Alienware、联想拯救者、戴尔、荣耀、华硕天选、原装 Mac 及台式机）。不同机型能力不同——能读就如实显示，读不到就标「不可用 / 不适用」并说明原因，不伪装、不填假数据。欢迎其他机型用户通过「一键诊断」导出诊断包，一起把适配做全。
 
-**14** 个功能页 · **22** 个机型档案 · **x86_64 + arm64** 通用二进制 · 全量单元测试通过
+**14** 个功能页 · **24** 个机型档案 · **x86_64 + arm64** 通用二进制 · 全量单元测试通过
 
 > **安装提示**：首次打开若被 Gatekeeper 拦截，右键 `Mac管家.app` →「打开」即可；安装包为开发者自签名、未公证。详细步骤见下方「安装与首次使用」。
 
@@ -62,11 +62,12 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.381
+## 本版更新 · 2.3.382
 
-- **核显名称修正**：Intel 核显 PCI ID 名称表补齐 `A788` 等已知 ID，`8086:A788` 显示为 `Intel UHD Graphics`，不再直接显示裸 PCI ID；无 Metal 加速的告警状态照实保留。
-- **新增 Uniwill ACPI EC 风扇后端（传感器驱动 5.9.8）**：识别 ACPI `INOU0000`，经 `ECRR/ECRW` 读取双风扇转速 `0x0464 / 0x046C`，按 `0x0751 bit6 + 0x1804 / 0x1809` 写入手动 PWM（写后回读；失败或超时自动交还固件，未知通道保持只读）。
-- **雷神猎刃 S 适配修正**：诊断确认该机无 MIFS WMI，档案由只读的 backend 11 改为 Uniwill ACPI EC（backend 12），界面显示两路风扇并开放调节。
+- **新增 4 套主题（共 7 套）**：暖砂、青瓷为浅色主题，墨林、暮紫为深色主题；主题选择弹层改为 4 列网格，锁定浅色/深色主题会禁用冲突的外观按钮并显示提示，切换系统外观不再把主题重置为经典。
+- **文字对比度校准**：三级文字对卡片底色的对比度全部主题均 ≥ 4.5:1，经典浅色、暖砂、青瓷的三级文字色加深。
+- **功能页排版微调**：性能模式内页标题改为“档位与曲线”，五档副文案收为单行，卡片外框收紧至 128pt，脚注与状态行统一 13pt；实时监控修复频率趋势范围截断，范围列 96pt / 13pt；概览页 GPU 空闲 0% 改用常规次级文字色。
+- **适配数据层收口**：新增通道验证状态 `ChannelVerification`，既有 14 条可写档案显式标记 `legacyProvisional` 保留原能力，新/未知/不匹配机型缺省只读且确认不解锁；五档曲线支持档案级 `fanCurves` 断点覆盖并写入诊断包。
 
 ## 功能详解
 
