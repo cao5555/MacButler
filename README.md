@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.379-green)
+![version](https://img.shields.io/badge/version-2.3.380-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.379**](https://github.com/yimaochem/MacButler/releases/download/v2.3.379/MacButler-2.3.379.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.379) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.380**](https://github.com/yimaochem/MacButler/releases/download/v2.3.380/MacButler-2.3.380.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.380) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,11 +62,13 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.379
+## 本版更新 · 2.3.380
 
-- **全机型风扇能力自动探测（传感器驱动 5.9.6）**：kext 上报本机通道与可写位图，App 按后端协议自动识别风扇数量、通道、可读/可调范围，并据此生成五档策略；不再按机型写死，不再全机型共用固定占空比。
-- **微星 GE66 11UE 档位与回读修复**：MSI G2 静音走原生 `0xD4=0x1D`、全速走 `0x8D + 曲线表 100 + Cooler Boost 0x98.7`，自动恢复启动原曲线/模式/Boost 位；写后回读失败立即恢复并交还自动，不再假同步；kext 手动轮询提速到 250ms。
-- **五档卡片与探针**：去掉单机标定的转速估算，按本机能力显示原生档位或占空比；诊断包新增 `fanCapabilities`；探针支持原生档位对比并采用「末 3 次稳定 + 上升 ≥ max(150 rpm, 5%)」判定。
+- **无独显也能识别机型**：独显不可见时，按 CPU 世代 + 电池容量 + 内屏尺寸综合评分；同一 CPU 被多条档案共享时必须由电池/屏幕唯一消歧，证据不足保持未识别，不靠顺序硬套档案。Y7000P 2022 纯核显用户指纹现可识别为 Y7000P2022（75 分，高置信度）。
+- **Legion 风扇曲线校验容错与定位（传感器驱动 5.9.7）**：曲线备份校验对齐 LenovoLegionLinux，新增 `LegionCurveWhy` 记录具体失败步骤（点数异常 / 快照不一致 / 全 0xFF / 速度全零）；风扇控制不依赖 NVIDIA 驱动。
+- **统一指标与无效零拦截**：指标快照扩到 25 项，新增 CPU 核心数、内存/交换、风扇数量、电池电压/电流/功率/外接电源等；高负载下持续为 0 的 CPU 功耗与频率自动判为不可用；诊断包新增 `35-指标快照.json`。
+- **识别置信度与冲突保护**：识别结果带 0–100 证据分；EC 固件前缀 / 主板子系统 ID 冲突时强制未识别/只读。
+- **风扇五档能力驱动**：按本机可写范围 + 档案参数编译五档曲线，默认值保持原有档位，范围外钳制。
 
 ## 功能详解
 
