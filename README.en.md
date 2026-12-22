@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.377-green)
+![version](https://img.shields.io/badge/version-2.3.378-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.377**](https://github.com/yimaochem/MacButler/releases/download/v2.3.377/MacButler-2.3.377.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.377) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.378**](https://github.com/yimaochem/MacButler/releases/download/v2.3.378/MacButler-2.3.378.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.378) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,14 +62,11 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.377
+## What's new in 2.3.378
 
-- **One-click diagnostics fixed**: packaging now uses the built-in `bsdtar`; macOS Info-ZIP does not support `-UN=UTF8`, which previously made every export fail. Chinese paths keep their UTF-8 flag and the desktop still receives a single categorized zip.
-- **Menu bar numeric mode fixed**: two-line readings (value + short label + separator) are drawn column-by-column as one image, eliminating overlapping rows, clipped labels and misaligned metrics. Styles are strictly Numeric or Icon (Alienware breathing eye / 5GA), and the preview supports drag-to-reorder and × removal.
-- **Control panel cleanup**: on Intel Macs without real-time adapter input power, "unavailable channels" no longer lists Adapter Power; the available count reflects only visible metrics.
-- **Y7000P 2020H intermittent fan fix (sensor kext 5.9.4)**: Legion IT8227 retries channel probing for the first 60 seconds after boot and upgrades the backend when curve backup succeeds; other adapted backends are untouched.
-- **Thunderobot LieRen S support**: new Tongfang MIFS WMI read-only fan backend (backend 11: CPU/GPU/SYS RPM + CPU temperature) and a model profile locked by subsystem 1D05:5002.
-- **Model and driver rules**: expanded NCT6791D / ASUS NCT679BD / Legion fan handling and unified GPU driver upgrade rules for NVIDIA / Intel / AMD in discrete and hybrid modes.
+- **False "sensor driver outdated" warning fixed**: startup now distinguishes an outdated loaded driver from an outdated EFI-injected copy. A stale cached EFI version no longer triggers an outdated-driver alert when the loaded driver is current; the startup check mounts EFI and reads the real version temporarily, and only reports EFI drift when that is the actual issue.
+- **NCT6791D multi-channel fan write fixed (sensor kext 5.9.5)**: registered the missing `mbfanduty2/3/4` controls, fixing manual and automatic fan writes that failed on `F2Tg` with `SMC 调用失败：0x10000003`; the diagnostic probe now exercises all `F0–F4` channels.
+- **ASUS ROG STRIX B760-F GAMING WIFI profile**: locked by motherboard subsystem ID `1043:8882`, with the NCT679BD running the NCT6791D five-channel PWM backend; the Thunderobot LieRen S CPU fingerprint is narrowed to `13900HX` to prevent misidentifying 13900KF desktops.
 
 ## Feature guide
 

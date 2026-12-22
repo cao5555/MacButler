@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.377-green)
+![version](https://img.shields.io/badge/version-2.3.378-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.377**](https://github.com/yimaochem/MacButler/releases/download/v2.3.377/MacButler-2.3.377.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.377) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.378**](https://github.com/yimaochem/MacButler/releases/download/v2.3.378/MacButler-2.3.378.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.378) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,14 +62,11 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.377
+## 本版更新 · 2.3.378
 
-- **一键诊断包修复**：打包改用系统自带 `bsdtar`，修复 macOS 自带 `zip` 不支持 `-UN=UTF8` 导致必然报错的问题；中文目录/文件名保持 UTF-8 标志位，桌面只保留一个分类归档 zip。
-- **菜单栏数值模式修复**：两行读数（大号数值 + 小号短标签 + 细分隔线）改为按列整图绘制，修复两行重叠、短标签被裁切及多指标错位；状态栏样式仅保留「数值 / 图标（外星人呼吸灯 / 5GA）」，标题栏预览支持直接拖动排序与 × 关闭。
-- **控制面板提示清理**：Intel 平台读不到适配器实时输入功率时不再罗列「未接入的采集通道」；适配器功率默认仅在 Apple Silicon 启用，已选计数按实际可见项统计。
-- **Y7000P 2020H 风扇偶发不可用修复（传感器驱动 5.9.4）**：Legion IT8227 开机探测失败后，前 60 秒低频重试并接管通道，曲线备份失败自动重试升级；不影响其他已适配后端。
-- **雷神猎刃 S 适配**：新增同方 MIFS WMI 只读风扇通道（backend 11，CPU/GPU/SYS 转速 + CPU 温度）与「雷神猎刃 S」机型档案（子系统 1D05:5002）。
-- **机型与驱动规则沉淀**：扩充 NCT6791D / ASUS NCT679BD / Legion 风扇处理，统一独显与混合模式下的 NVIDIA / Intel / AMD 驱动升级规则库。
+- **传感器驱动旧版误报修复**：区分「当前加载版本旧」和「EFI 注入旧」，EFI 未挂载时不再用过期缓存告警；启动提醒临时挂载 EFI 实读版本，只有加载驱动确实旧才提示升级，仅 EFI 注入旧时改为提示同步 EFI。
+- **NCT6791D 多路风扇写入修复（传感器驱动 5.9.5）**：补注册 `mbfanduty2/3/4`，修复手动 / 自动写 `F2Tg` 失败并报 `SMC 调用失败：0x10000003`；诊断探针同步覆盖 `F0–F4` 五路写入与转速采集。
+- **华硕 ROG STRIX B760-F GAMING WIFI 机型档案**：按主板子系统 ID `1043:8882` 直接锁定，NCT679BD 走 NCT6791D 五路 PWM 后端；「雷神猎刃 S」CPU 指纹收紧为 `13900HX`，避免 13900KF 台式机误判。
 
 ## 功能详解
 
