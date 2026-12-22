@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.380-green)
+![version](https://img.shields.io/badge/version-2.3.381-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.380**](https://github.com/yimaochem/MacButler/releases/download/v2.3.380/MacButler-2.3.380.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.380) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.381**](https://github.com/yimaochem/MacButler/releases/download/v2.3.381/MacButler-2.3.381.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.381) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,13 +62,11 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.380
+## 本版更新 · 2.3.381
 
-- **无独显也能识别机型**：独显不可见时，按 CPU 世代 + 电池容量 + 内屏尺寸综合评分；同一 CPU 被多条档案共享时必须由电池/屏幕唯一消歧，证据不足保持未识别，不靠顺序硬套档案。Y7000P 2022 纯核显用户指纹现可识别为 Y7000P2022（75 分，高置信度）。
-- **Legion 风扇曲线校验容错与定位（传感器驱动 5.9.7）**：曲线备份校验对齐 LenovoLegionLinux，新增 `LegionCurveWhy` 记录具体失败步骤（点数异常 / 快照不一致 / 全 0xFF / 速度全零）；风扇控制不依赖 NVIDIA 驱动。
-- **统一指标与无效零拦截**：指标快照扩到 25 项，新增 CPU 核心数、内存/交换、风扇数量、电池电压/电流/功率/外接电源等；高负载下持续为 0 的 CPU 功耗与频率自动判为不可用；诊断包新增 `35-指标快照.json`。
-- **识别置信度与冲突保护**：识别结果带 0–100 证据分；EC 固件前缀 / 主板子系统 ID 冲突时强制未识别/只读。
-- **风扇五档能力驱动**：按本机可写范围 + 档案参数编译五档曲线，默认值保持原有档位，范围外钳制。
+- **核显名称修正**：Intel 核显 PCI ID 名称表补齐 `A788` 等已知 ID，`8086:A788` 显示为 `Intel UHD Graphics`，不再直接显示裸 PCI ID；无 Metal 加速的告警状态照实保留。
+- **新增 Uniwill ACPI EC 风扇后端（传感器驱动 5.9.8）**：识别 ACPI `INOU0000`，经 `ECRR/ECRW` 读取双风扇转速 `0x0464 / 0x046C`，按 `0x0751 bit6 + 0x1804 / 0x1809` 写入手动 PWM（写后回读；失败或超时自动交还固件，未知通道保持只读）。
+- **雷神猎刃 S 适配修正**：诊断确认该机无 MIFS WMI，档案由只读的 backend 11 改为 Uniwill ACPI EC（backend 12），界面显示两路风扇并开放调节。
 
 ## 功能详解
 

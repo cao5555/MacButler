@@ -1,3 +1,10 @@
+## 2.3.381（2026-12-22）
+
+- 修复雷神猎刃 S 核显名称显示为裸 PCI ID：Intel 名称表补 `A788` → `Intel UHD Graphics`（并收录 A780/A782/A783）；无 Metal 加速的橙色告警保留为真实状态。
+- 新增 Uniwill ACPI EC 风扇后端（kext 5.9.8，backend 12）：识别 ACPI `INOU0000`，经 `ECRR/ECRW` 读双风扇 `0x0464/0x046C`，按 `0x0751 bit6 + 0x1804/0x1809` 手动 PWM（0–200，写后回读；失败/60s 超时/卸载自动交还固件；无通道保持只读）。
+- 雷神猎刃 S 诊断显示 `FanBackend=none`、`no-MIFS-WMI`，档案由同方 MIFS WMI（backend 11 只读）改为 Uniwill ACPI EC（backend 12 双风扇/可调）。
+- App 2.3.381 / build 529；全量单测通过（FanCapability 45、PCIIDMatch 14、ModelMatcher 157）；kext 5.9.8 与正式构建通过；真机 PWM 响应待用户升级后诊断包复测。
+
 ## 2.3.380（2026-12-22）
 
 - 修复联想拯救者 Y7000P 2022 纯核显（无独显可见）无法识别机型：独显未命中时按 CPU 世代 +45、电池 +15、内屏 +15 综合评分；同一 CPU 被多条档案共享时，必须电池/屏幕额外命中且严格高于其他同 CPU 档案才认机，否则保持 UNKNOWN。该包指纹回归结果为 Y7000P2022 / 75 分 / 高置信度。
