@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.378-green)
+![version](https://img.shields.io/badge/version-2.3.379-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.378**](https://github.com/yimaochem/MacButler/releases/download/v2.3.378/MacButler-2.3.378.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.378) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.379**](https://github.com/yimaochem/MacButler/releases/download/v2.3.379/MacButler-2.3.379.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.379) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,11 +62,11 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.378
+## What's new in 2.3.379
 
-- **False "sensor driver outdated" warning fixed**: startup now distinguishes an outdated loaded driver from an outdated EFI-injected copy. A stale cached EFI version no longer triggers an outdated-driver alert when the loaded driver is current; the startup check mounts EFI and reads the real version temporarily, and only reports EFI drift when that is the actual issue.
-- **NCT6791D multi-channel fan write fixed (sensor kext 5.9.5)**: registered the missing `mbfanduty2/3/4` controls, fixing manual and automatic fan writes that failed on `F2Tg` with `SMC 调用失败：0x10000003`; the diagnostic probe now exercises all `F0–F4` channels.
-- **ASUS ROG STRIX B760-F GAMING WIFI profile**: locked by motherboard subsystem ID `1043:8882`, with the NCT679BD running the NCT6791D five-channel PWM backend; the Thunderobot LieRen S CPU fingerprint is narrowed to `13900HX` to prevent misidentifying 13900KF desktops.
+- **Automatic fan-capability detection on every model (sensor kext 5.9.6)**: the kext reports the machine's channel and writable bitmaps; the app derives fan count, channels, readable/writable ranges and the five-tier strategy from the backend protocol instead of per-model hardcoding or one fixed duty table for all machines.
+- **MSI GE66 11UE tier and readback fix**: Quiet uses the native `0xD4=0x1D` mode, Full Speed uses `0x8D + 100/100 tables + Cooler Boost 0x98 bit 7`, and Auto restores the original curve/mode/Boost bit captured at startup. Failed readback immediately restores and releases to firmware instead of showing a false applied state; manual polling is now 250 ms.
+- **Mode cards and probe**: removed the single-machine calibrated RPM estimate; cards now show native modes or capability-clamped duty. Diagnostic bundle adds `fanCapabilities`; the probe supports native tier comparison and passes only when the last 3 samples are stable and rise by at least max(150 rpm, 5%).
 
 ## Feature guide
 

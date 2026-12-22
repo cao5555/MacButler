@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.378-green)
+![version](https://img.shields.io/badge/version-2.3.379-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.378**](https://github.com/yimaochem/MacButler/releases/download/v2.3.378/MacButler-2.3.378.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.378) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.379**](https://github.com/yimaochem/MacButler/releases/download/v2.3.379/MacButler-2.3.379.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.379) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,11 +62,11 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.378
+## 本版更新 · 2.3.379
 
-- **传感器驱动旧版误报修复**：区分「当前加载版本旧」和「EFI 注入旧」，EFI 未挂载时不再用过期缓存告警；启动提醒临时挂载 EFI 实读版本，只有加载驱动确实旧才提示升级，仅 EFI 注入旧时改为提示同步 EFI。
-- **NCT6791D 多路风扇写入修复（传感器驱动 5.9.5）**：补注册 `mbfanduty2/3/4`，修复手动 / 自动写 `F2Tg` 失败并报 `SMC 调用失败：0x10000003`；诊断探针同步覆盖 `F0–F4` 五路写入与转速采集。
-- **华硕 ROG STRIX B760-F GAMING WIFI 机型档案**：按主板子系统 ID `1043:8882` 直接锁定，NCT679BD 走 NCT6791D 五路 PWM 后端；「雷神猎刃 S」CPU 指纹收紧为 `13900HX`，避免 13900KF 台式机误判。
+- **全机型风扇能力自动探测（传感器驱动 5.9.6）**：kext 上报本机通道与可写位图，App 按后端协议自动识别风扇数量、通道、可读/可调范围，并据此生成五档策略；不再按机型写死，不再全机型共用固定占空比。
+- **微星 GE66 11UE 档位与回读修复**：MSI G2 静音走原生 `0xD4=0x1D`、全速走 `0x8D + 曲线表 100 + Cooler Boost 0x98.7`，自动恢复启动原曲线/模式/Boost 位；写后回读失败立即恢复并交还自动，不再假同步；kext 手动轮询提速到 250ms。
+- **五档卡片与探针**：去掉单机标定的转速估算，按本机能力显示原生档位或占空比；诊断包新增 `fanCapabilities`；探针支持原生档位对比并采用「末 3 次稳定 + 上升 ≥ max(150 rpm, 5%)」判定。
 
 ## 功能详解
 
