@@ -8,7 +8,7 @@
 
 系统监控 · 性能与风扇 · AlienFX 灯效 · 驱动更新 · 手机互联
 
-![version](https://img.shields.io/badge/version-2.3.371-green)
+![version](https://img.shields.io/badge/version-2.3.372-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@
 
 [English](README.en.md) · [Releases 下载](https://github.com/yimaochem/MacButler/releases) · [Issues 反馈](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ 下载最新版 2.3.371**](https://github.com/yimaochem/MacButler/releases/download/v2.3.371/MacButler-2.3.371.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.371) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ 下载最新版 2.3.372**](https://github.com/yimaochem/MacButler/releases/download/v2.3.372/MacButler-2.3.372.dmg) · [更新说明](https://github.com/yimaochem/MacButler/releases/tag/v2.3.372) · [更新日志](CHANGELOG.md) · [QQ 群内下载](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,12 +62,13 @@ Mac 管家（MacButler）是一款面向黑苹果、原装 Mac（Intel / Apple S
 
 > **数据口径**：GPU 占用率 / 显存 / 编解码依赖对应驱动通道与系统 IOAccelerator；通道不可用时界面标「不可用 / 无读数」并说明原因，不显示假数值。
 
-## 本版更新 · 2.3.371
+## 本版更新 · 2.3.372
 
-- **机型识别证据链**：新增 `ModelMatcher` 置信度分级（高 / 中 / 低 / 未识别）与结构化证据链，硬证据优先锁定，同分不认机，未命中回退通用方案；新增传感器数据契约，读不到的项统一标「不可用」并说明原因，不显示假 0；新增适配状态分级，未实机验证的风扇通道保持只读。
-- **SMBIOS / DMI 识别补强**：解析 SMBIOS Type 0/1/2/3/11，支持厂商别名归一化与占位符过滤，新增机箱形态校验与 SMBIOS 覆盖检测（黑苹果不误用被覆盖字段）；诊断包升级 machine.json v2，附证据链、传感器状态与数据源映射。
-- **统一显卡驱动中心**：新增通用 Provider 与调度中心，统一独显直连 / 混合模式下 NVIDIA（NullMoth）、Intel 核显（原生 / WhateverXe）、AMD 独显（内置 / NootRX / 不支持）与 AMD APU 核显（NootedRed）的检测与升级；多卡合并、集中检查、顺序集中升级，支持注册扩展新机型；新增 CLI `macbutler drivers` 与 `drivers check`。既有安装链路、校验与回滚保持不变。
-- **验证**：全量单测（新增 71 项驱动中心断言）、`cli_smoke.sh` 12/12、双架构 release 构建与 DMG 打包校验通过；本机实测混合模式识别 NullMoth 3.4.1 与 WhateverXe 0.9.0 / 图形组件 0.4.6。
+- **自更新国内镜像选路**：下载前并发探测直连与 7 个 GitHub 国内镜像，按实测速度选路；直连在最快镜像 115% 以内优先直连，当前线路失败或校验失败自动换下一条，保留完整大小与 SHA256 校验；支持 `MACBUTLER_UPDATE_MIRRORS` 自定义镜像。
+- **一键诊断包单文件归档**：桌面只保留一个 `<机型诊断包>-<时间>.zip`，包内按 `诊断报告 / 适配探针 / 页面截图 / EFI / 日志` 分类；探针改为临时目录写入并随包清理，桌面不再残留探针 txt / json；`doctor profile` 兼容新结构。
+- **白苹果驱动更新默认显示**：取消识别为白苹果就自动隐藏驱动更新的逻辑，旧版被自动隐藏的用户一次性恢复；驱动更新页统一进入原生页面，白苹果仅隐藏黑苹果传感器驱动卡。
+- **验证**：全量单测（镜像策略 15 项）通过，`cli_smoke.sh` 12/12，双架构 fast / release 构建及 DMG 打包校验通过；诊断包分类结构、机型档案解析、白苹果模拟渲染与侧栏恢复均实测通过。
+
 
 ## 功能详解
 

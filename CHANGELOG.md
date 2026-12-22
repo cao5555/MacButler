@@ -1,3 +1,11 @@
+## 2.3.372（2026-12-22）
+
+- 自更新下载新增国内镜像并发测速选路：`UpdateMirrorPolicy` 内置 7 个 GitHub 镜像前缀，支持环境变量覆盖；下载前并发探测定速排序，直连在最快镜像 115% 以内优先直连，当前线路失败 / 校验失败自动换线，保留大小与 SHA256 校验；实测 2.3.371 DMG 自动选中 `gh.monlor.com`，11.71 秒下完 37.8 MB（约 3.2 MB/s）且校验通过。
+- 一键诊断包统一为桌面上单个 `<机型诊断包>-<时间>.zip`，包内按 `诊断报告/`、`适配探针/`、`页面截图/`、`EFI/`、`日志/` 分类存放；适配探针改为临时目录输出并随包清理，同时清理旧版桌面遗留探针临时文件；`doctor profile` 兼容 `诊断报告/machine.json` 与旧版结构。
+- 取消白苹果自动隐藏驱动更新：驱动更新页默认显示，旧版被自动隐藏的用户一次性恢复；`nvidia` 路由统一进入 `NvidiaView`，白苹果仅隐藏黑苹果专属传感器驱动卡（AlienwareFanEC）。
+- 验证：全量单测（`UpdateMirrorPolicyTests` 15 项）通过、`cli_smoke.sh` 12/12、双架构 fast / release 构建与 DMG 校验、诊断包结构 / 机型档案解析实测、白苹果模拟渲染与侧栏恢复实测通过。
+- App 版本 2.3.372 / build 518；传感器驱动保持 5.9.1。
+
 ## 2.3.371（2026-12-22）
 
 - 统一显卡驱动中心：新增 `GPUDriverCenterModel` / `DriverUpgradeCenter`，统一独显直连与混合模式下 NVIDIA NullMoth、Intel 核显（原生 / WhateverXe）、AMD 独显（内置 / NootRX / 不支持）与 AMD APU 核显 NootedRed 的检测、状态和升级动作；支持合并多卡、集中检查、顺序集中升级与 `register(provider:)` 扩展；NootedRed 下载安装逻辑抽为共用入口；新增 CLI `drivers` / `drivers check`。

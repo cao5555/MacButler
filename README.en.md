@@ -8,7 +8,7 @@
 
 System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Connection
 
-![version](https://img.shields.io/badge/version-2.3.371-green)
+![version](https://img.shields.io/badge/version-2.3.372-green)
 ![macOS](https://img.shields.io/badge/macOS-13.0+-9cf)
 ![arch](https://img.shields.io/badge/arch-universal%20x86__64%20%2B%20arm64-blue)
 ![UI](https://img.shields.io/badge/UI-SwiftUI-orange)
@@ -16,7 +16,7 @@ System Monitor · Fan Control · AlienFX Lighting · Driver Manager · Phone Con
 
 [简体中文](README.md) · [Releases](https://github.com/yimaochem/MacButler/releases) · [Issues](https://github.com/yimaochem/MacButler/issues)
 
-[**⬇️ Download 2.3.371**](https://github.com/yimaochem/MacButler/releases/download/v2.3.371/MacButler-2.3.371.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.371) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
+[**⬇️ Download 2.3.372**](https://github.com/yimaochem/MacButler/releases/download/v2.3.372/MacButler-2.3.372.dmg) · [Release notes](https://github.com/yimaochem/MacButler/releases/tag/v2.3.372) · [Changelog](CHANGELOG.md) · [QQ group download](https://qm.qq.com/q/ruk08zQTZg)
 
 </div>
 
@@ -62,12 +62,13 @@ It is more than a UI shell: fans, sensors, keyboard backlights, battery and GPU 
 
 > **Data note**: GPU utilization / VRAM / encode-decode metrics depend on the corresponding driver channel and system IOAccelerator statistics. When unavailable, the UI marks "Unavailable / No reading" with the reason instead of showing invented numbers.
 
-## What's new in 2.3.371
+## What's new in 2.3.372
 
-- **Model identification evidence chain**: `ModelMatcher` now reports confidence levels (high / medium / low / unrecognized) with a structured evidence chain; hard evidence wins, tied scores are not forced into a profile, and unknown machines fall back to the generic plan. A new sensor contract marks unreadable readings as "Unavailable" with a reason instead of showing fake zeros, and adaptation readiness keeps unverified fan channels read-only.
-- **SMBIOS / DMI identification**: parses SMBIOS Type 0/1/2/3/11, normalizes vendor aliases, filters placeholders, validates chassis form factor and detects overridden SMBIOS on Hackintosh; diagnostic bundles move to machine.json v2 with evidence chain, sensor states and a source map.
-- **Unified GPU driver center**: a generic provider protocol and coordinator cover NVIDIA (NullMoth), Intel iGPU (native / WhateverXe), AMD dGPU (built-in / NootRX / unsupported) and AMD APU (NootedRed) in both discrete-only and hybrid modes; multiple GPUs are merged, with centralized checks, sequential upgrades and `register(provider:)` for new models. New CLI commands: `macbutler drivers` and `drivers check`. Existing installers, verification and rollback paths are unchanged.
-- **Verification**: full unit tests (71 new driver-center assertions), `cli_smoke.sh` 12/12, universal release build and DMG verification passed; on the test machine hybrid mode detects NullMoth 3.4.1 and WhateverXe 0.9.0 with graphics component 0.4.6.
+- **Self-update mirror routing**: before downloading, the updater probes the direct origin and 7 GitHub mirror prefixes concurrently and picks the fastest healthy route; direct wins when within 115% of the fastest mirror, failed or invalid routes fall through automatically, and full size + SHA256 checks remain. Override the list with `MACBUTLER_UPDATE_MIRRORS`.
+- **Single classified diagnostic archive**: the Desktop now receives one `<Model> Diagnostic-<time>.zip` with `诊断报告 / 适配探针 / 页面截图 / EFI / 日志` folders; probe output is staged in a temporary directory and cleaned up, so no stray probe txt/json remains on the Desktop; `doctor profile` understands the new layout.
+- **Driver Updates visible on genuine Macs**: removed the automatic hide rule for white Macs and restored the page once for users hidden by older builds; the route now always opens the native driver view, hiding only the Hackintosh-only sensor kext card.
+- **Verification**: full unit tests (15 new mirror-policy assertions), `cli_smoke.sh` 12/12, universal fast/release builds and DMG verification passed; diagnostic layout, profile parsing, simulated white-Mac rendering and sidebar restoration were tested.
+
 
 ## Feature guide
 
