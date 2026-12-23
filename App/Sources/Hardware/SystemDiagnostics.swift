@@ -9,7 +9,7 @@ enum SystemDiagnostics {
         return formatter.string(from: Date())
     }
 
-    static func report(hardware: HardwareInfo, snapshot: SensorSnapshot, power: PowerSettings) -> [String: Any] {
+    static func report(hardware: HardwareInfo, snapshot: SensorSnapshot, power: PowerSettings, disks: [DiskHealthInfo] = []) -> [String: Any] {
         let smc = SMCEndpoint.shared
         let sensors = smc.allFloatSensors()
         var sensorMap: [String: Double] = [:]
@@ -24,7 +24,7 @@ enum SystemDiagnostics {
         }
         var report: [String: Any] = [
             "tool": "Mac管家 MacButler · Apple Silicon arm64 版",
-            "version": "3.0.0-arm64",
+            "version": "3.1.0-arm64",
             "generatedAt": ISO8601DateFormatter().string(from: Date()),
             "architecture": "arm64",
             "hardware": [
@@ -68,6 +68,30 @@ enum SystemDiagnostics {
                              "rendererUtilization": gpu.rendererUtilization,
                              "inUseMemory": gpu.inUseMemory, "allocatedMemory": gpu.allocatedMemory]
         }
+        if !disks.isEmpty {
+            report["diskHealth"] = disks.map { d -> [String: Any] in
+                var item: [String: Any] = [
+                    "device": d.device, "model": d.model, "capacityBytes": d.capacityBytes,
+                    "busProtocol": d.busProtocol, "isInternal": d.isInternal,
+                    "smartAvailable": d.smartAvailable, "smartStatus": d.smartStatusRaw,
+                    "level": d.level.rawValue, "dataSource": d.dataSource, "note": d.note
+                ]
+                if let v = d.smartPassed { item["smartPassed"] = v }
+                if let v = d.firmware { item["firmware"] = v }
+                if let v = d.temperature { item["temperatureC"] = v }
+                if let v = d.percentageUsed { item["percentageUsed"] = v }
+                if let v = d.availableSpare { item["availableSpare"] = v }
+                if let v = d.availableSpareThreshold { item["availableSpareThreshold"] = v }
+                if let v = d.criticalWarning { item["criticalWarning"] = v }
+                if let v = d.dataUnitsReadBytes { item["dataReadBytes"] = v }
+                if let v = d.dataUnitsWrittenBytes { item["dataWrittenBytes"] = v }
+                if let v = d.powerOnHours { item["powerOnHours"] = v }
+                if let v = d.powerCycles { item["powerCycles"] = v }
+                if let v = d.unsafeShutdowns { item["unsafeShutdowns"] = v }
+                if let v = d.mediaErrors { item["mediaErrors"] = v }
+                return item
+            }
+        }
         if snapshot.battery.present {
             let b = snapshot.battery
             report["battery"] = ["percentage": b.percentage, "isCharging": b.isCharging,
@@ -80,14 +104,14 @@ enum SystemDiagnostics {
         return report
     }
 
-    static func exportJSON(hardware: HardwareInfo, snapshot: SensorSnapshot, power: PowerSettings) -> URL? {
+    static func exportJSON(hardware: HardwareInfo, snapshot: SensorSnapshot, power: PowerSettings, disks: [DiskHealthInfo] = []) -> URL? {
         let panel = NSSavePanel()
         panel.title = "导出诊断包"
         panel.nameFieldStringValue = "MacButler-arm64-诊断-\(timestamp()).json"
         panel.allowedContentTypes = [.json]
         panel.directoryURL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
-        let dict = report(hardware: hardware, snapshot: snapshot, power: power)
+        let dict = report(hardware: hardware, snapshot: snapshot, power: power, disks: disks)
         guard let data = try? JSONSerialization.data(withJSONObject: dict, options: [.prettyPrinted, .sortedKeys]) else { return nil }
         do {
             try data.write(to: url, options: .atomic)
@@ -97,7 +121,7 @@ enum SystemDiagnostics {
         }
     }
 
-    static func summaryText(hardware: HardwareInfo, snapshot: SensorSnapshot, power: PowerSettings) -> String {
+    static func summaryText(hardware: HardwareInfo, snapshot: SensorSnapshot, power: PowerSettings, disks: [DiskHealthInfo] = []) -> String {
         var lines: [String] = []
         lines.append("Mac管家 · Apple Silicon arm64 诊断摘要")
         lines.append("机型: \(hardware.modelName) (\(hardware.modelIdentifier)) · \(hardware.chip)")
@@ -130,6 +154,18 @@ enum SystemDiagnostics {
         }
         lines.append("磁盘: \(snapshot.disk.name) 已用 \(formatBytes(snapshot.disk.used)) / \(formatBytes(snapshot.disk.total))")
         lines.append("网络: \(snapshot.net.interfaceName) \(snapshot.net.ipv4) ↓\(formatRate(snapshot.net.downloadBps)) ↑\(formatRate(snapshot.net.uploadBps))")
+        for d in disks {
+            if d.smartAvailable {
+                let temp = d.temperature.map { "\($0)°C" } ?? "-"
+                let used = d.percentageUsed.map { "\($0)%" } ?? "-"
+                let written = d.dataUnitsWrittenBytes.map(formatBytes) ?? "-"
+                let hours = d.powerOnHours.map(String.init) ?? "-"
+                let media = d.mediaErrors.map(String.init) ?? "-"
+                lines.append("硬盘 \(d.device) \(d.model): SMART \(d.smartStatusRaw) · 温度 \(temp) · 寿命已用 \(used) · 累计写入 \(written) · 通电 \(hours) 小时 · 介质错误 \(media)")
+            } else {
+                lines.append("硬盘 \(d.device) \(d.model): SMART 不可用（\(d.smartStatusRaw)）")
+            }
+        }
         lines.append("低电量模式: \(power.lowPowerMode.map { $0 ? "开启" : "关闭" } ?? "不可用")")
         return lines.joined(separator: "\n")
     }

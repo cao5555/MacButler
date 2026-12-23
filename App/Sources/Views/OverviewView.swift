@@ -3,6 +3,7 @@ import SwiftUI
 struct OverviewView: View {
     @ObservedObject var app: AppSettings
     @ObservedObject var store: MonitorStore
+    @ObservedObject var diskStore: DiskHealthStore
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -324,12 +325,13 @@ struct OverviewView: View {
                         Text("可用 \(formatBytes(d.available))")
                             .font(.system(size: 12, weight: .semibold, design: .monospaced))
                             .foregroundStyle(palette.textPrimary)
-                        Spacer(minLength: 4)
-                        Text(d.name)
-                            .font(.system(size: 10.5))
-                            .foregroundStyle(palette.textTertiary)
                             .lineLimit(1)
-                            .truncationMode(.middle)
+                        Spacer(minLength: 4)
+                        Text(diskHealthText)
+                            .font(.system(size: 10.5, weight: .medium, design: .monospaced))
+                            .foregroundStyle(diskHealthColor(palette))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                 }
             }
@@ -466,6 +468,20 @@ struct OverviewView: View {
                     .foregroundStyle(palette.textTertiary)
                 }
             }
+        }
+    }
+
+    private var diskHealthText: String {
+        diskStore.primaryDisk?.briefHealth ?? "SMART 检测中…"
+    }
+
+    private func diskHealthColor(_ palette: Palette) -> Color {
+        guard let disk = diskStore.primaryDisk else { return palette.textTertiary }
+        switch disk.level {
+        case .good: return palette.green
+        case .caution: return palette.orange
+        case .risk: return palette.red
+        case .unknown: return palette.textTertiary
         }
     }
 

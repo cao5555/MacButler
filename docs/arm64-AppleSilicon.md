@@ -6,7 +6,7 @@
 
 上游仓库 `main` 分支只有 `README`、`CHANGELOG` 与 `docs/` 说明文档，**不包含任何 App 源码、工程文件或构建脚本**，也没有 LICENSE；`Releases` 只提供已签名的 DMG 成品。因此无法在原有代码上做「删除 x86 代码 / 追加 arm64 功能」的修改。
 
-本分支的做法是：依据上游 README 与 2.3.x 更新说明中描述的能力边界，为 Apple Silicon 从零实现一个**只产出 arm64 的原生 SwiftUI 应用**（版本号 `3.0.0-arm64` / build `300`，Bundle ID `com.macbutler.applesilicon`）。功能取舍如下。
+本分支的做法是：依据上游 README 与 2.3.x 更新说明中描述的能力边界，为 Apple Silicon 从零实现一个**只产出 arm64 的原生 SwiftUI 应用**（版本号 `3.1.0-arm64` / build `300`，Bundle ID `com.macbutler.applesilicon`）。功能取舍如下。
 
 ## 二、删除了什么（x86 / 黑苹果 / Alienware 专属）
 
@@ -31,6 +31,7 @@
 - **系统诊断**：逐项检查 AppleSMC、温度簇、风扇、IOAccelerator、AppleSmartBattery、pmset、host 统计通道；导出 JSON 诊断包（含全部浮点 SMC 键值）或复制摘要；不包含序列号。
 - **存储清理**：扫描 `~/Library/Caches`、`~/Library/Logs`、`~/Library/Developer/Xcode/DerivedData`、`~/.npm/_cacache`、`~/.gradle/caches`，仅「移入废纸篓」，带路径白名单与危险目录黑名单。
 - **应用管理**：扫描 `/Applications` 与 `~/Applications`，按体积排序、搜索、访达定位、移入废纸篓卸载。
+- **硬盘健康**：只读读取 NVMe / SATA 的 SMART 健康日志（smartctl JSON），显示整体健康判定、温度、剩余寿命估算（100% − Percentage Used）、可用备用空间与阈值、累计读写量、通电时间与次数、不安全关机、介质错误、关键告警位与错误日志条目；外接盘或不支持 SMART 的接口回退显示 DiskArbitration 设备元数据并说明原因；概览页存储卡片同步显示内置盘 SMART 摘要。
 - **网络工具**：`getifaddrs` 网卡字节计数差分实时网速、公网 IP、Cloudflare 带宽测速（下载 25 MB / 上传 3 MB / 延迟）、逐项网络诊断（默认路由、DNS、网关、国内/国际连通、HTTPS、出口 IP）。
 - **菜单栏面板**：`MenuBarExtra` 常驻显示 CPU 温度 / 风扇转速 / 负载 / 网速，菜单内实时读数与风扇预设。
 - **设置**：深浅/跟随系统外观、5 种强调色、采样间隔（0.5/1/2/5 s）、高温告警阈值、登录时启动（`SMAppService.mainApp`）。
@@ -51,7 +52,9 @@
    解析 `pmset -g` 显示空闲睡眠、显示器睡眠、磁盘睡眠与低电量模式；切换低电量模式走管理员授权助手（`pmset -a lowpowermode 0|1`）并回读校验，并提供「打开系统设置 › 电池」入口。
 7. **统一内存与 GPU 统计**
    通过 `IOAccelerator` 的 `PerformanceStatistics` 读取 GPU 使用率、已用/已分配统一内存；内存采用 `host_statistics64` 计算应用内存、联动内存、压缩内存、缓存文件与交换用量。
-8. **菜单栏与故障隔离**
+8. **硬盘健康度查看（Apple Silicon 内置 SSD 免 root）**
+   通过 smartctl 7.4+ 读取 Apple Fabric 内置 NVMe 的 SMART / Health Log (0x02)，无需管理员权限：健康判定 PASSED/FAILED、温度、寿命消耗（Percentage Used）、可用备用空间与厂商阈值、累计读写量（NVMe 数据单元换算为字节）、主机读写命令数、通电时间/次数、不安全关机次数、介质与数据完整性错误、错误日志条目与 Critical Warning 位。剩余寿命按 100% − Percentage Used 计算并按 ≥80% 已用 / ≥95% 已用 / 备用空间低于阈值 / 介质错误 / 关键告警位分级为「良好 / 需关注 / 风险」。磁盘型号、容量、接口、内置/外接等元数据改用 DiskArbitration 读取，不探测卷内文件，因此不会触发「访问可移除宗卷」权限弹窗而卡住；未安装 smartctl 时给出 `brew install smartmontools` 安装提示与一键复制，外接 USB 硬盘盒未透传 SMART 时如实说明并展示设备信息。概览页存储卡片与诊断包同步包含硬盘健康摘要。
+9. **菜单栏与故障隔离**
    采样在独立串行队列执行，主线程只接收快照；所有采集通道失败时返回空值并在界面标注原因。
 
 ## 五、工程结构
@@ -71,6 +74,7 @@ App/Sources/
     MonitorStore.swift          定时采样、历史环形缓冲、进程采样调度
     ProcessSampler.swift        libproc 进程 CPU/内存采样
     PowerSettingsReader.swift   pmset 解析
+    DiskHealthReader.swift      SMART 读取、DiskArbitration 设备元数据、物理盘枚举与 DiskHealthStore
     PrivilegedHelper.swift      管理员授权执行与 root 子命令
     NetworkTool.swift           测速、ping、诊断、公网 IP
     CleanupEngine.swift         du 超时保护的缓存扫描与废纸篓清理
@@ -83,7 +87,7 @@ App/Sources/
     ContentView.swift           侧栏、页头、页面路由
     Components.swift            Card / Pill / RingGauge / Sparkline / CoreBars / InfoRow
     MenuBarContent.swift        菜单栏菜单与标题
-  Views/                        10 个功能页
+  Views/                        11 个功能页（含 DiskHealthView.swift）
 ```
 
 ## 六、构建与验证
@@ -92,7 +96,7 @@ App/Sources/
 
 ```bash
 ./build.sh
-# 产物：App/dist/Mac管家.app、MacButler-3.0.0-arm64.zip、MacButler-3.0.0-arm64.dmg
+# 产物：App/dist/Mac管家.app、MacButler-3.1.0-arm64.zip、MacButler-3.1.0-arm64.dmg
 ```
 
 脚本会自动寻找 `/Applications/Xcode*.app` 并设置 `DEVELOPER_DIR`，执行 `swift build -c release --arch arm64`，校验 `lipo -archs` 为 `arm64`，ad-hoc 签名后运行内置自检。
@@ -100,9 +104,10 @@ App/Sources/
 可用命令行自检：
 
 ```bash
-"App/dist/Mac管家.app/Contents/MacOS/MacButler" --version   # 3.0.0-arm64
+"App/dist/Mac管家.app/Contents/MacOS/MacButler" --version   # 3.1.0-arm64
 "App/dist/Mac管家.app/Contents/MacOS/MacButler" --selftest  # 真实硬件采集自检
 "App/dist/Mac管家.app/Contents/MacOS/MacButler" --cleantest # 仅扫描缓存，不删除
+"App/dist/Mac管家.app/Contents/MacOS/MacButler" --diskhealthtest # 只读查询硬盘 SMART
 "App/dist/Mac管家.app/Contents/MacOS/MacButler" --nettest   # 测速 + 网络诊断
 ```
 
@@ -111,7 +116,8 @@ App/Sources/
 - `--selftest`：SMC 打开、5 个温度簇、1 路风扇（999–1001 rpm，范围 1000–4900）、GPU、内存、磁盘、12 线程负载、en1 IPv4、pmset 全部 PASS。
 - `--cleantest`：扫描 5.5 秒，命中 20 项、5.2 GB；对单个超大/异常缓存目录使用 `du -x` 与超时终止，避免卡死。
 - `--nettest`：下载 13.0 Mbps、上传 93.7 Mbps、延迟 196 ms；默认路由/DNS/国内/国际/HTTPS/公网 IP 均通过，网关 ICMP 被拦截时如实给出 WARN。
-- 真机逐页截图核对了概览、实时监控、风扇与散热、电池与电源、存储清理、应用管理、网络工具、菜单栏面板、设置、系统诊断共 10 页的深色主题（清理页在改用 du 超时方案后再次复核），并核对了概览页的浅色主题。
+- `--diskhealthtest`：内置 APPLE SSD AP0256Z 读取到 SMART PASSED、温度 44–50°C、寿命已用 0%、备用空间 100%/阈值 99%、累计写入约 2.3 TB、通电 95 小时 / 120 次、不安全关机 7 次、介质错误 0；外接 Realtek RTL9210 NVMe（USB）识别为「USB 未透传」，仅展示设备信息并说明原因。
+- 真机逐页截图核对了概览、实时监控、风扇与散热、电池与电源、硬盘健康、存储清理、应用管理、网络工具、菜单栏面板、设置、系统诊断共 11 页的深色主题（清理页在改用 du 超时方案后再次复核），并核对了概览页的浅色主题；概览页存储卡片已显示「SMART 良好 · 温度」。
 - 显示面板含 4 个 CPU 温度簇、风扇转速、GPU、内存、磁盘、网络与负载柱状图，采样每秒刷新；进程列表每 2 秒更新。
 
 ## 七、已知边界
@@ -120,5 +126,6 @@ App/Sources/
 - **CPU 频率/功耗未显示**：Apple Silicon 需要私有 IOReport 才能拿到簇频率与功耗，未纳入本版；不显示假数据。
 - **登录时启动**：ad-hoc 签名的应用注册登录项可能被系统提示到「系统设置 › 通用 › 登录项」手动允许，界面会给出结果提示。
 - **清理缓存时个别目录可能被跳过**：`du` 超过 5 秒的目录会返回 0 并在列表中不出现，这是为了防止一个异常目录拖死整个扫描。
+- **硬盘 SMART 的边界**：完整健康字段依赖 smartctl（smartmontools），未安装时页面会提示安装命令；USB 硬盘盒 / 转接器通常不透传 SMART（本机外接 Realtek RTL9210 NVMe 即如此），此时仅显示容量、接口等设备信息并注明原因。ATA 属性表解析为兼容旧硬盘的尽力实现，本机（均为 NVMe）未实测；剩余寿命是厂商固件估算值，不等于保修判定；查询全程只读，不触发磁盘自检。
 - **本地网络权限**：首次启动时系统可能弹出「访问本地网络」授权（用于读取本机网卡/网关信息），已提供用途说明，拒绝后不影响核心监控功能。
 - 本应用为独立实现，不包含上游任何二进制或私有驱动，也未修改上游 `main` 分支文档与既有 Release。

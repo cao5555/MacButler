@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Page: String, CaseIterable, Identifiable {
-    case overview, monitor, diagnostics, thermal, power, cleanup, apps, network, menubar, settings
+    case overview, monitor, diagnostics, thermal, power, diskHealth, cleanup, apps, network, menubar, settings
 
     var id: String { rawValue }
 
@@ -12,6 +12,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .diagnostics: return "系统诊断"
         case .thermal: return "风扇与散热"
         case .power: return "电池与电源"
+        case .diskHealth: return "硬盘健康"
         case .cleanup: return "存储清理"
         case .apps: return "应用管理"
         case .network: return "网络工具"
@@ -27,6 +28,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .diagnostics: return "只读检查采集通道并导出诊断包"
         case .thermal: return "AppleSMC 温度簇与风扇控制"
         case .power: return "MacBook 电池健康与电源策略"
+        case .diskHealth: return "SMART 健康状态、温度、寿命消耗与累计读写量"
         case .cleanup: return "扫描用户级缓存与日志，移入废纸篓"
         case .apps: return "按体积查看、定位与卸载应用程序"
         case .network: return "实时网速、带宽测速与逐项网络诊断"
@@ -42,6 +44,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .diagnostics: return "stethoscope"
         case .thermal: return "fanblades"
         case .power: return "battery.75percent"
+        case .diskHealth: return "internaldrive"
         case .cleanup: return "trash"
         case .apps: return "square.grid.2x2"
         case .network: return "network"
@@ -53,7 +56,7 @@ enum Page: String, CaseIterable, Identifiable {
     static let groups: [(name: String, pages: [Page])] = [
         ("监控", [.overview, .monitor, .diagnostics]),
         ("调节", [.thermal, .power]),
-        ("维护", [.cleanup, .apps, .network]),
+        ("维护", [.diskHealth, .cleanup, .apps, .network]),
         ("系统", [.menubar, .settings])
     ]
 }
@@ -61,6 +64,7 @@ enum Page: String, CaseIterable, Identifiable {
 struct ContentView: View {
     @ObservedObject var app: AppSettings
     @ObservedObject var store: MonitorStore
+    @ObservedObject var diskStore: DiskHealthStore
     @Environment(\.colorScheme) private var scheme
     @State private var page: Page = Page(rawValue: ProcessInfo.processInfo.environment["MACBUTLER_PAGE"] ?? "") ?? .overview
 
@@ -141,11 +145,12 @@ struct ContentView: View {
     @ViewBuilder
     private var pageContent: some View {
         switch page {
-        case .overview: OverviewView(app: app, store: store)
+        case .overview: OverviewView(app: app, store: store, diskStore: diskStore)
         case .monitor: MonitorView(app: app, store: store)
-        case .diagnostics: DiagnosticsView(app: app, store: store)
+        case .diagnostics: DiagnosticsView(app: app, store: store, diskStore: diskStore)
         case .thermal: ThermalView(app: app, store: store)
         case .power: PowerView(app: app, store: store)
+        case .diskHealth: DiskHealthView(app: app, diskStore: diskStore)
         case .cleanup: CleanupView(app: app)
         case .apps: AppsView(app: app)
         case .network: NetworkView(app: app, store: store)
@@ -179,7 +184,7 @@ struct SidebarView: View {
                     Text("Mac管家")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(palette.textPrimary)
-                    Text("Apple Silicon · 3.0.0")
+                    Text("Apple Silicon · 3.1.0")
                         .font(.system(size: 9.5, weight: .medium))
                         .foregroundStyle(palette.textTertiary)
                 }

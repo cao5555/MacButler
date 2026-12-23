@@ -24,7 +24,7 @@
 
 > ## 🍎 arm64 原生分支（Apple Silicon / MacBook）
 >
-> 当前 `arm64` 分支是面向 Apple Silicon 的**独立原生实现**（`3.0.0-arm64`，仅 arm64，无 x86_64 切片与任何 OpenCore/kext 组件）：删除 AlienFX 灯效、EC 五档曲线与机型档案、驱动更新、高级修复、EFI 备份、手机互联；保留并重写概览、实时监控、诊断导出、清理、应用管理、网络工具、菜单栏与设置；新增 AppleSMC 温度簇直读、管理员授权风扇调速与回读校验、被动散热机型适配、MacBook 电池健康与充放电、低电量模式切换。
+> 当前 `arm64` 分支是面向 Apple Silicon 的**独立原生实现**（`3.1.0-arm64`，仅 arm64，无 x86_64 切片与任何 OpenCore/kext 组件）：删除 AlienFX 灯效、EC 五档曲线与机型档案、驱动更新、高级修复、EFI 备份、手机互联；保留并重写概览、实时监控、诊断导出、清理、应用管理、网络工具、菜单栏与设置；新增 AppleSMC 温度簇直读、管理员授权风扇调速与回读校验、被动散热机型适配、MacBook 电池健康与充放电、低电量模式切换、**硬盘健康（SMART 温度 / 寿命 / 累计读写 / 介质错误，外接 USB 盘优雅回退）**。共 11 个功能页。
 >
 > 详见 [docs/arm64-AppleSilicon.md](docs/arm64-AppleSilicon.md)，构建只需 `./build.sh`（需完整 Xcode，产物在 `App/dist/`）。
 >

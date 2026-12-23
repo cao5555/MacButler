@@ -4,6 +4,7 @@ import AppKit
 struct DiagnosticsView: View {
     @ObservedObject var app: AppSettings
     @ObservedObject var store: MonitorStore
+    @ObservedObject var diskStore: DiskHealthStore
     @Environment(\.colorScheme) private var scheme
     @State private var power: PowerSettings?
     @State private var message = ""
@@ -12,7 +13,7 @@ struct DiagnosticsView: View {
         let palette = app.palette(for: scheme)
         let s = store.snapshot
         let hw = store.hardware
-        let summary = SystemDiagnostics.summaryText(hardware: hw, snapshot: s, power: power ?? PowerSettingsReader.read())
+        let summary = SystemDiagnostics.summaryText(hardware: hw, snapshot: s, power: power ?? PowerSettingsReader.read(), disks: diskStore.disks)
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 14) {
                 Card("采集通道", icon: "stethoscope") {
@@ -27,6 +28,10 @@ struct DiagnosticsView: View {
                                    detail: s.gpu.map { "\($0.name) · 使用率 \(formatPercent($0.utilization))" } ?? "未返回性能统计")
                         channelRow(palette, "AppleSmartBattery", ok: s.battery.present,
                                    detail: s.battery.present ? "电量 \(formatPercent(s.battery.percentage)) · 循环 \(s.battery.cycleCount) 次" : "无内置电池（台式机型正常现象）")
+                        channelRow(palette, "硬盘 SMART", ok: diskStore.disks.contains(where: { $0.smartAvailable }),
+                                   detail: diskStore.disks.isEmpty ? "尚未读取到物理磁盘" : diskStore.disks.map { d in
+                                       d.smartAvailable ? "\(d.device) \(d.model) \(d.smartStatusRaw)" : "\(d.device) \(d.model) SMART 不可用"
+                                   }.joined(separator: " · "))
                         channelRow(palette, "pmset 电源策略", ok: power?.lowPowerMode != nil,
                                    detail: power?.lowPowerMode == nil ? "lowpowermode 键不可用" : "低电量模式 \(power?.lowPowerMode == true ? "开" : "关") · 睡眠 \(power?.sleepMinutes ?? 0) 分钟")
                         channelRow(palette, "host_processor_info / host_statistics64", ok: !s.perCoreLoad.isEmpty,
@@ -108,7 +113,7 @@ struct DiagnosticsView: View {
 
     private func exportReport() {
         let currentPower = power ?? PowerSettingsReader.read()
-        if let url = SystemDiagnostics.exportJSON(hardware: store.hardware, snapshot: store.snapshot, power: currentPower) {
+        if let url = SystemDiagnostics.exportJSON(hardware: store.hardware, snapshot: store.snapshot, power: currentPower, disks: diskStore.disks) {
             message = "已导出到 \(url.lastPathComponent)"
         } else {
             message = "已取消导出"

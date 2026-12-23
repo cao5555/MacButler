@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP_NAME="MacButler"
-VERSION="3.0.0"
+VERSION="3.1.0"
 BUILD_NUMBER="300"
 DIST_DIR="App/dist"
 APP_BUNDLE="${DIST_DIR}/Mac管家.app"

@@ -5,19 +5,23 @@ import AppKit
 struct MacButlerApp: App {
     @StateObject private var settings: AppSettings
     @StateObject private var store: MonitorStore
+    @StateObject private var diskStore: DiskHealthStore
 
     init() {
         MacButlerApp.handleCommandLineIfNeeded()
         let settings = AppSettings()
         let store = MonitorStore()
         store.start(interval: settings.sampleInterval)
+        let diskStore = DiskHealthStore()
+        diskStore.start()
         _settings = StateObject(wrappedValue: settings)
         _store = StateObject(wrappedValue: store)
+        _diskStore = StateObject(wrappedValue: diskStore)
     }
 
     var body: some Scene {
         WindowGroup("Mac管家", id: "main") {
-            ContentView(app: settings, store: store)
+            ContentView(app: settings, store: store, diskStore: diskStore)
         }
         .defaultSize(width: 1260, height: 880)
         .windowResizability(.contentMinSize)
@@ -49,8 +53,10 @@ struct MacButlerApp: App {
             exit(runNetTest())
         case "--cleantest":
             exit(runCleanTest())
+        case "--diskhealthtest":
+            exit(runDiskHealthTest())
         case "--version":
-            print("Mac管家 MacButler 3.0.0-arm64 (build 300)")
+            print("Mac管家 MacButler 3.1.0-arm64 (build 301)")
             exit(0)
         default:
             break
@@ -116,6 +122,39 @@ struct MacButlerApp: App {
         }
         _ = semaphore.wait(timeout: .now() + 120)
         return exitCode
+    }
+
+    private static func runDiskHealthTest() -> Int32 {
+        print("硬盘健康自检（仅只读查询 SMART）")
+        let smartctl = DiskHealthReader.smartctlPath()
+        print("[INFO] smartctl：" + (smartctl ?? "未检测到（将回退 diskutil）"))
+        let disks = DiskHealthReader.readAll()
+        if disks.isEmpty {
+            print("[FAIL] 未发现物理磁盘")
+            return 1
+        }
+        var failed = 0
+        for d in disks {
+            print("[INFO] \(d.device) \(d.model) · \(formatBytes(d.capacityBytes)) · \(d.locationLabel) · \(d.kindLabel) · 来源 \(d.dataSource)")
+            if d.smartAvailable {
+                let temp = d.temperature.map { "\($0)°C" } ?? "-"
+                let used = d.percentageUsed.map { "\($0)%" } ?? "-"
+                print(String(format: "[PASS] SMART %@ · 温度 %@ · 寿命已用 %@ · 备用 %@/%@%% · 写入 %@ · 通电 %@ 小时 · 通电次数 %@ · 不安全关机 %@ · 介质错误 %@",
+                             d.smartStatusRaw, temp, used,
+                             d.availableSpare.map(String.init) ?? "-",
+                             d.availableSpareThreshold.map(String.init) ?? "-",
+                             d.dataUnitsWrittenBytes.map(formatBytes) ?? "-",
+                             d.powerOnHours.map(String.init) ?? "-",
+                             d.powerCycles.map(String.init) ?? "-",
+                             d.unsafeShutdowns.map(String.init) ?? "-",
+                             d.mediaErrors.map(String.init) ?? "-"))
+                if d.level == .risk { failed += 1 }
+            } else {
+                print("[WARN] SMART 不可用（\(d.smartStatusRaw)）：\(d.note)")
+            }
+        }
+        print(failed == 0 ? "硬盘健康自检通过" : "硬盘健康自检发现 \(failed) 块风险磁盘")
+        return failed == 0 ? 0 : 1
     }
 
     private static func runCleanTest() -> Int32 {
