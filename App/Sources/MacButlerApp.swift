@@ -56,7 +56,7 @@ struct MacButlerApp: App {
         case "--diskhealthtest":
             exit(runDiskHealthTest())
         case "--version":
-            print("Mac管家 MacButler 3.1.0-arm64 (build 301)")
+            print("Mac管家 MacButler 3.2.0-arm64 (build 302)")
             exit(0)
         default:
             break

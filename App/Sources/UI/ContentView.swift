@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Page: String, CaseIterable, Identifiable {
-    case overview, monitor, diagnostics, thermal, power, diskHealth, cleanup, apps, network, menubar, settings
+    case overview, monitor, diagnostics, thermal, power, diskHealth, cleanup, apps, network, screenTest, menubar, settings
 
     var id: String { rawValue }
 
@@ -16,6 +16,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .cleanup: return "存储清理"
         case .apps: return "应用管理"
         case .network: return "网络工具"
+        case .screenTest: return "屏幕检测"
         case .menubar: return "菜单栏面板"
         case .settings: return "设置"
         }
@@ -32,6 +33,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .cleanup: return "扫描用户级缓存与日志，移入废纸篓"
         case .apps: return "按体积查看、定位与卸载应用程序"
         case .network: return "实时网速、带宽测速与逐项网络诊断"
+        case .screenTest: return "全屏纯色坏点、漏光与残影检查（含黑、白）"
         case .menubar: return "常驻菜单栏的实时读数与快捷操作"
         case .settings: return "外观、采样、告警与启动项"
         }
@@ -48,6 +50,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .cleanup: return "trash"
         case .apps: return "square.grid.2x2"
         case .network: return "network"
+        case .screenTest: return "display"
         case .menubar: return "menubar.rectangle"
         case .settings: return "gearshape"
         }
@@ -57,7 +60,7 @@ enum Page: String, CaseIterable, Identifiable {
         ("监控", [.overview, .monitor, .diagnostics]),
         ("调节", [.thermal, .power]),
         ("维护", [.diskHealth, .cleanup, .apps, .network]),
-        ("系统", [.menubar, .settings])
+        ("系统", [.screenTest, .menubar, .settings])
     ]
 }
 
@@ -154,6 +157,7 @@ struct ContentView: View {
         case .cleanup: CleanupView(app: app)
         case .apps: AppsView(app: app)
         case .network: NetworkView(app: app, store: store)
+        case .screenTest: ScreenTestView()
         case .menubar: MenuBarPanelView(app: app, store: store)
         case .settings: SettingsView(app: app, store: store)
         }
@@ -184,7 +188,7 @@ struct SidebarView: View {
                     Text("Mac管家")
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(palette.textPrimary)
-                    Text("Apple Silicon · 3.1.0")
+                    Text("Apple Silicon · 3.2.0")
                         .font(.system(size: 9.5, weight: .medium))
                         .foregroundStyle(palette.textTertiary)
                 }

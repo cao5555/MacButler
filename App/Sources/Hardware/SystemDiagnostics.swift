@@ -24,7 +24,7 @@ enum SystemDiagnostics {
         }
         var report: [String: Any] = [
             "tool": "Mac管家 MacButler · Apple Silicon arm64 版",
-            "version": "3.1.0-arm64",
+            "version": "3.2.0-arm64",
             "generatedAt": ISO8601DateFormatter().string(from: Date()),
             "architecture": "arm64",
             "hardware": [

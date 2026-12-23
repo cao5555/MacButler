@@ -6,7 +6,7 @@
 
 上游仓库 `main` 分支只有 `README`、`CHANGELOG` 与 `docs/` 说明文档，**不包含任何 App 源码、工程文件或构建脚本**，也没有 LICENSE；`Releases` 只提供已签名的 DMG 成品。因此无法在原有代码上做「删除 x86 代码 / 追加 arm64 功能」的修改。
 
-本分支的做法是：依据上游 README 与 2.3.x 更新说明中描述的能力边界，为 Apple Silicon 从零实现一个**只产出 arm64 的原生 SwiftUI 应用**（版本号 `3.1.0-arm64` / build `300`，Bundle ID `com.macbutler.applesilicon`）。功能取舍如下。
+本分支的做法是：依据上游 README 与 2.3.x 更新说明中描述的能力边界，为 Apple Silicon 从零实现一个**只产出 arm64 的原生 SwiftUI 应用**（版本号 `3.2.0-arm64` / build `300`，Bundle ID `com.macbutler.applesilicon`）。功能取舍如下。
 
 ## 二、删除了什么（x86 / 黑苹果 / Alienware 专属）
 
@@ -33,6 +33,7 @@
 - **应用管理**：扫描 `/Applications` 与 `~/Applications`，按体积排序、搜索、访达定位、移入废纸篓卸载。
 - **硬盘健康**：只读读取 NVMe / SATA 的 SMART 健康日志（smartctl JSON），显示整体健康判定、温度、剩余寿命估算（100% − Percentage Used）、可用备用空间与阈值、累计读写量、通电时间与次数、不安全关机、介质错误、关键告警位与错误日志条目；外接盘或不支持 SMART 的接口回退显示 DiskArbitration 设备元数据并说明原因；概览页存储卡片同步显示内置盘 SMART 摘要。
 - **网络工具**：`getifaddrs` 网卡字节计数差分实时网速、公网 IP、Cloudflare 带宽测速（下载 25 MB / 上传 3 MB / 延迟）、逐项网络诊断（默认路由、DNS、网关、国内/国际连通、HTTPS、出口 IP）。
+- **屏幕检测**：全屏纯色坏点 / 漏光 / 残影检查，内置 10 个色块：纯黑、纯白、纯红、纯绿、纯蓝、纯青、纯品红、纯黄、中灰、深灰；点击色块或「全屏开始检测（从纯黑开始）」进入覆盖所选显示器的无边框全屏窗口（`screenSaver` 层级、隐藏鼠标指针、阻止显示器与系统休眠、不修改分辨率）。按键与鼠标：Esc 退出，空格 / → / ↓ / 左键 / 中键下一色，← / ↑ / 右键 / 滚轮上一色，数字键 1–9、0 直达第 1–10 色，⌘Q 退出应用；多显示器时可选择目标屏幕。
 - **菜单栏面板**：`MenuBarExtra` 常驻显示 CPU 温度 / 风扇转速 / 负载 / 网速，菜单内实时读数与风扇预设。
 - **设置**：深浅/跟随系统外观、5 种强调色、采样间隔（0.5/1/2/5 s）、高温告警阈值、登录时启动（`SMAppService.mainApp`）。
 
@@ -54,7 +55,9 @@
    通过 `IOAccelerator` 的 `PerformanceStatistics` 读取 GPU 使用率、已用/已分配统一内存；内存采用 `host_statistics64` 计算应用内存、联动内存、压缩内存、缓存文件与交换用量。
 8. **硬盘健康度查看（Apple Silicon 内置 SSD 免 root）**
    通过 smartctl 7.4+ 读取 Apple Fabric 内置 NVMe 的 SMART / Health Log (0x02)，无需管理员权限：健康判定 PASSED/FAILED、温度、寿命消耗（Percentage Used）、可用备用空间与厂商阈值、累计读写量（NVMe 数据单元换算为字节）、主机读写命令数、通电时间/次数、不安全关机次数、介质与数据完整性错误、错误日志条目与 Critical Warning 位。剩余寿命按 100% − Percentage Used 计算并按 ≥80% 已用 / ≥95% 已用 / 备用空间低于阈值 / 介质错误 / 关键告警位分级为「良好 / 需关注 / 风险」。磁盘型号、容量、接口、内置/外接等元数据改用 DiskArbitration 读取，不探测卷内文件，因此不会触发「访问可移除宗卷」权限弹窗而卡住；未安装 smartctl 时给出 `brew install smartmontools` 安装提示与一键复制，外接 USB 硬盘盒未透传 SMART 时如实说明并展示设备信息。概览页存储卡片与诊断包同步包含硬盘健康摘要。
-9. **菜单栏与故障隔离**
+9. **屏幕坏点检测（纯色全屏）**
+   除控制页的 10 个色块外，全屏窗口使用独立 `NSWindow`（无边框、`screenSaver` 窗口层级、`canJoinAllSpaces + fullScreenAuxiliary`）铺满目标屏幕，用 Core Animation 图层直接填充纯色，因此纯黑/纯白都是精确的 `#000000` / `#FFFFFF`，没有 HUD、文字或半透明遮罩干扰像素判断；窗口内容视图直接处理键盘、鼠标与滚轮事件，退出后恢复鼠标指针、结束后台防休眠活动并把焦点交还主窗口。
+10. **菜单栏与故障隔离**
    采样在独立串行队列执行，主线程只接收快照；所有采集通道失败时返回空值并在界面标注原因。
 
 ## 五、工程结构
@@ -87,7 +90,7 @@ App/Sources/
     ContentView.swift           侧栏、页头、页面路由
     Components.swift            Card / Pill / RingGauge / Sparkline / CoreBars / InfoRow
     MenuBarContent.swift        菜单栏菜单与标题
-  Views/                        11 个功能页（含 DiskHealthView.swift）
+  Views/                        12 个功能页（含 DiskHealthView.swift、ScreenTestView.swift）
 ```
 
 ## 六、构建与验证
@@ -96,7 +99,7 @@ App/Sources/
 
 ```bash
 ./build.sh
-# 产物：App/dist/Mac管家.app、MacButler-3.1.0-arm64.zip、MacButler-3.1.0-arm64.dmg
+# 产物：App/dist/Mac管家.app、MacButler-3.2.0-arm64.zip、MacButler-3.2.0-arm64.dmg
 ```
 
 脚本会自动寻找 `/Applications/Xcode*.app` 并设置 `DEVELOPER_DIR`，执行 `swift build -c release --arch arm64`，校验 `lipo -archs` 为 `arm64`，ad-hoc 签名后运行内置自检。
@@ -104,7 +107,7 @@ App/Sources/
 可用命令行自检：
 
 ```bash
-"App/dist/Mac管家.app/Contents/MacOS/MacButler" --version   # 3.1.0-arm64
+"App/dist/Mac管家.app/Contents/MacOS/MacButler" --version   # 3.2.0-arm64
 "App/dist/Mac管家.app/Contents/MacOS/MacButler" --selftest  # 真实硬件采集自检
 "App/dist/Mac管家.app/Contents/MacOS/MacButler" --cleantest # 仅扫描缓存，不删除
 "App/dist/Mac管家.app/Contents/MacOS/MacButler" --diskhealthtest # 只读查询硬盘 SMART
@@ -117,7 +120,8 @@ App/Sources/
 - `--cleantest`：扫描 5.5 秒，命中 20 项、5.2 GB；对单个超大/异常缓存目录使用 `du -x` 与超时终止，避免卡死。
 - `--nettest`：下载 13.0 Mbps、上传 93.7 Mbps、延迟 196 ms；默认路由/DNS/国内/国际/HTTPS/公网 IP 均通过，网关 ICMP 被拦截时如实给出 WARN。
 - `--diskhealthtest`：内置 APPLE SSD AP0256Z 读取到 SMART PASSED、温度 44–50°C、寿命已用 0%、备用空间 100%/阈值 99%、累计写入约 2.3 TB、通电 95 小时 / 120 次、不安全关机 7 次、介质错误 0；外接 Realtek RTL9210 NVMe（USB）识别为「USB 未透传」，仅展示设备信息并说明原因。
-- 真机逐页截图核对了概览、实时监控、风扇与散热、电池与电源、硬盘健康、存储清理、应用管理、网络工具、菜单栏面板、设置、系统诊断共 11 页的深色主题（清理页在改用 du 超时方案后再次复核），并核对了概览页的浅色主题；概览页存储卡片已显示「SMART 良好 · 温度」。
+- 屏幕检测：通过 `MACBUTLER_PAGE=screenTest` 与 `MACBUTLER_SCREENTEST_START=<色块序号>` 自动化入口在真机核对——全屏窗口为 2560×1440（窗口层级 1000）覆盖整屏，纯白帧与纯黑帧均为无 HUD 的单色画面；控制页 10 个色块与按键说明截图核对通过。
+- 真机逐页截图核对了概览、实时监控、风扇与散热、电池与电源、硬盘健康、存储清理、应用管理、网络工具、屏幕检测、菜单栏面板、设置、系统诊断共 12 页的深色主题（清理页在改用 du 超时方案后再次复核），并核对了概览页的浅色主题；概览页存储卡片已显示「SMART 良好 · 温度」。
 - 显示面板含 4 个 CPU 温度簇、风扇转速、GPU、内存、磁盘、网络与负载柱状图，采样每秒刷新；进程列表每 2 秒更新。
 
 ## 七、已知边界

@@ -129,7 +129,7 @@ struct SettingsView: View {
                                 Text("Mac管家 MacButler · Apple Silicon arm64 版")
                                     .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(palette.textPrimary)
-                                Text("版本 3.1.0-arm64 · 构建 301 · 仅 arm64 原生（不再包含 x86_64 切片）")
+                                Text("版本 3.2.0-arm64 · 构建 302 · 仅 arm64 原生（不再包含 x86_64 切片）")
                                     .font(.system(size: 11))
                                     .foregroundStyle(palette.textSecondary)
                             }
