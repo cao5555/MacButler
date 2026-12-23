@@ -43,3 +43,10 @@ tools/*.zip
 Components/KBLFix/third_party/lilu/Lilu/Headers/hde32.h
 Components/KBLFix/third_party/lilu/Lilu/Headers/hde64.h
 Components/KBLFix/third_party/lilu/Lilu/Headers/capstone
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# AppIcon 由 build.sh 从 scripts/make_icon.swift 重建，不强制入库
+App/Resources/AppIcon.iconset/
